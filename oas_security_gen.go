@@ -156,6 +156,7 @@ var operationRolesBearerAuth = map[string][]string{
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostOperation: []string{},
 	APIOrganizationsNameSettingsRepositoriesGetOperation:                                []string{},
 	APIOrganizationsNameSettingsTokensGetOperation:                                      []string{},
+	APIOrganizationsNameSettingsTokensPostOperation:                                     []string{},
 	APIOrganizationsNameSocialsGetOperation:                                             []string{},
 	APIPapersGetOperation:                                                               []string{},
 	APIPapersIndexPostOperation:                                                         []string{},

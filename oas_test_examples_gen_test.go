@@ -9823,6 +9823,30 @@ func TestAPIOrganizationsNameSettingsTokensGetOKItemRole_EncodeDecode(t *testing
 	var typ2 APIOrganizationsNameSettingsTokensGetOKItemRole
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIOrganizationsNameSettingsTokensPostOK_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsTokensPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsTokensPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsTokensPostReq_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsTokensPostReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsTokensPostReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIOrganizationsNameSocialsGetOK_EncodeDecode(t *testing.T) {
 	var typ APIOrganizationsNameSocialsGetOK
 	typ.SetFake()

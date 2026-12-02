@@ -3738,6 +3738,11 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) SetFake() {
 			s.ContentType.SetFake()
 		}
 	}
+	{
+		{
+			s.Mode.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -4066,6 +4071,11 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) SetFake() {
 	{
 		{
 			s.ContentType.SetFake()
+		}
+	}
+	{
+		{
+			s.Mode.SetFake()
 		}
 	}
 }
@@ -4649,6 +4659,11 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) SetFake() {
 			s.ContentType.SetFake()
 		}
 	}
+	{
+		{
+			s.Mode.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -4977,6 +4992,11 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) SetFake() {
 	{
 		{
 			s.ContentType.SetFake()
+		}
+	}
+	{
+		{
+			s.Mode.SetFake()
 		}
 	}
 }
@@ -17920,6 +17940,44 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemRole) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *APIOrganizationsNameSettingsTokensPostOK) SetFake() {
+	{
+		{
+			s.EnforceFineGrained = true
+		}
+	}
+	{
+		{
+			s.RequiresApproval = true
+		}
+	}
+	{
+		{
+			s.RequiresRepoScope = true
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsTokensPostReq) SetFake() {
+	{
+		{
+			s.EnforceFineGrained = true
+		}
+	}
+	{
+		{
+			s.RequiresApproval.SetFake()
+		}
+	}
+	{
+		{
+			s.RequiresRepoScope.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
 func (s *APIOrganizationsNameSocialsGetOK) SetFake() {
 	{
 		{
@@ -24019,6 +24077,11 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) SetFake() {
 	}
 	{
 		{
+			s.SchedulingTimeoutSeconds.SetFake()
+		}
+	}
+	{
+		{
 			s.ResourceGroup.SetFake()
 		}
 	}
@@ -24483,6 +24546,11 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) SetFake() {
 	}
 	{
 		{
+			s.SchedulingTimeoutSeconds.SetFake()
+		}
+	}
+	{
+		{
 			s.ResourceGroup.SetFake()
 		}
 	}
@@ -24943,6 +25011,11 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) SetFake() {
 	{
 		{
 			s.Network.SetFake()
+		}
+	}
+	{
+		{
+			s.SchedulingTimeoutSeconds.SetFake()
 		}
 	}
 	{
@@ -25427,6 +25500,11 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) SetFake() {
 	{
 		{
 			s.Network.SetFake()
+		}
+	}
+	{
+		{
+			s.SchedulingTimeoutSeconds.SetFake()
 		}
 	}
 	{
@@ -29194,6 +29272,21 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) SetFake() {
 			s.UploadedAt = "string"
 		}
 	}
+	{
+		{
+			s.Mtime.SetFake()
+		}
+	}
+	{
+		{
+			s.MtimeNanos.SetFake()
+		}
+	}
+	{
+		{
+			s.Mode.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -29258,6 +29351,21 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) SetFake() {
 	{
 		{
 			s.UploadedAt = "string"
+		}
+	}
+	{
+		{
+			s.Mtime.SetFake()
+		}
+	}
+	{
+		{
+			s.MtimeNanos.SetFake()
+		}
+	}
+	{
+		{
+			s.Mode.SetFake()
 		}
 	}
 }
@@ -32107,6 +32215,15 @@ func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) 
 // SetFake set fake values.
 func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) SetFake() {
 	var elem APIOrganizationsNameSettingsTokensGetOKItemFineGrained
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIOrganizationsNameSettingsTokensPostReq) SetFake() {
+	var elem APIOrganizationsNameSettingsTokensPostReq
 	{
 		elem.SetFake()
 	}
