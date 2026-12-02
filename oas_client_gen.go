@@ -135,13 +135,19 @@ type Invoker interface {
 	APIBucketsNamespaceGet(ctx context.Context, params APIBucketsNamespaceGetParams, options ...RequestOption) ([]APIBucketsNamespaceGetOKItem, error)
 	// APIBucketsNamespaceRepoBatchPost invokes POST /api/buckets/{namespace}/{repo}/batch operation.
 	//
-	// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile
-	// instruction. All add/copy operations must come before all delete operations.
+	// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or
+	// deleteFile instruction. All add/copy/update operations must come before all delete operations.
+	//
+	// addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.
+	// updateMetadata only changes the metadata it is given, on an existing file, without touching its
+	// content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type
+	// bits, the file is a symlink whose content is the target.
 	//
 	// JSON-lines payload:
 	//
-	// 		'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
-	// 		'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
+	// 		'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+	// 		'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+	// 		'{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
 	// 		'{"type":"deleteFile","path":"..."}'
 	//
 	// POST /api/buckets/{namespace}/{repo}/batch
@@ -156,10 +162,11 @@ type Invoker interface {
 	//  - `ready`: `{"cursor"}` — replay (if any) is done, live changes follow. `cursor` may be absent if
 	//    the feed has seen no change yet.
 	//  - `changes`:
-	//    `{"cursor", "changes": [{"path", "op": "add" | "update" | "delete", "size"?, "xetHash"?, "uploadedAt"?, "mtime"?, "mtimeNanos"?}]}`
+	//    `{"cursor", "changes": [{"path", "op": "add" | "update" | "delete", "size"?, "xetHash"?, "uploadedAt"?, "mtime"?, "mtimeNanos"?, "mode"?, "contentType"?}]}`
 	//    — a batch of changes coalesced over ~200ms. An `update` only carries the fields that changed
-	//    (an identical re-upload has just `uploadedAt`); `mtime`/`mtimeNanos` are `null` when a re-upload
-	//    cleared them. `xetHash` is omitted without content read access.
+	//    (an identical re-upload has just `uploadedAt`, an `updateMetadata` just the metadata it changed);
+	//    `mtime`/`mtimeNanos`/`mode` are `null` when a re-upload cleared them. `contentType` is only sent
+	//    on an `update` that changed it. `xetHash` is omitted without content read access.
 	//  - `reset`: `{"reason": "cursor_too_old"}` — the requested `cursor`/`since` is older than what the
 	//    server buffers (about 15 minutes); the stream ends and the client must re-list. A `since` at or
 	//    after the bucket's `updatedAt` never resets, however old.
@@ -205,7 +212,8 @@ type Invoker interface {
 	APIBucketsNamespaceRepoResourceGroupGet(ctx context.Context, params APIBucketsNamespaceRepoResourceGroupGetParams, options ...RequestOption) (*APIBucketsNamespaceRepoResourceGroupGetOK, error)
 	// APIBucketsNamespaceRepoResourceGroupPost invokes POST /api/buckets/{namespace}/{repo}/resource-group operation.
 	//
-	// Add the repository to a resource group.
+	// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+	// unassign. User-owned repositories are not eligible.
 	//
 	// POST /api/buckets/{namespace}/{repo}/resource-group
 	APIBucketsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIBucketsNamespaceRepoResourceGroupPostReq, params APIBucketsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIBucketsNamespaceRepoResourceGroupPostOK, error)
@@ -267,13 +275,19 @@ type Invoker interface {
 	APIContainersNamespaceGet(ctx context.Context, params APIContainersNamespaceGetParams, options ...RequestOption) ([]APIContainersNamespaceGetOKItem, error)
 	// APIContainersNamespaceRepoBatchPost invokes POST /api/containers/{namespace}/{repo}/batch operation.
 	//
-	// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile
-	// instruction. All add/copy operations must come before all delete operations.
+	// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or
+	// deleteFile instruction. All add/copy/update operations must come before all delete operations.
+	//
+	// addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.
+	// updateMetadata only changes the metadata it is given, on an existing file, without touching its
+	// content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type
+	// bits, the file is a symlink whose content is the target.
 	//
 	// JSON-lines payload:
 	//
-	// 		'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
-	// 		'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
+	// 		'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+	// 		'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+	// 		'{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
 	// 		'{"type":"deleteFile","path":"..."}'
 	//
 	// POST /api/containers/{namespace}/{repo}/batch
@@ -304,7 +318,8 @@ type Invoker interface {
 	APIContainersNamespaceRepoResourceGroupGet(ctx context.Context, params APIContainersNamespaceRepoResourceGroupGetParams, options ...RequestOption) (*APIContainersNamespaceRepoResourceGroupGetOK, error)
 	// APIContainersNamespaceRepoResourceGroupPost invokes POST /api/containers/{namespace}/{repo}/resource-group operation.
 	//
-	// Add the repository to a resource group.
+	// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+	// unassign. User-owned repositories are not eligible.
 	//
 	// POST /api/containers/{namespace}/{repo}/resource-group
 	APIContainersNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIContainersNamespaceRepoResourceGroupPostReq, params APIContainersNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIContainersNamespaceRepoResourceGroupPostOK, error)
@@ -475,7 +490,8 @@ type Invoker interface {
 	APIDatasetsNamespaceRepoResourceGroupGet(ctx context.Context, params APIDatasetsNamespaceRepoResourceGroupGetParams, options ...RequestOption) (*APIDatasetsNamespaceRepoResourceGroupGetOK, error)
 	// APIDatasetsNamespaceRepoResourceGroupPost invokes POST /api/datasets/{namespace}/{repo}/resource-group operation.
 	//
-	// Add the repository to a resource group.
+	// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+	// unassign. User-owned repositories are not eligible.
 	//
 	// POST /api/datasets/{namespace}/{repo}/resource-group
 	APIDatasetsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIDatasetsNamespaceRepoResourceGroupPostReq, params APIDatasetsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIDatasetsNamespaceRepoResourceGroupPostOK, error)
@@ -743,7 +759,8 @@ type Invoker interface {
 	APIModelsNamespaceRepoResourceGroupGet(ctx context.Context, params APIModelsNamespaceRepoResourceGroupGetParams, options ...RequestOption) (*APIModelsNamespaceRepoResourceGroupGetOK, error)
 	// APIModelsNamespaceRepoResourceGroupPost invokes POST /api/models/{namespace}/{repo}/resource-group operation.
 	//
-	// Add the repository to a resource group.
+	// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+	// unassign. User-owned repositories are not eligible.
 	//
 	// POST /api/models/{namespace}/{repo}/resource-group
 	APIModelsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIModelsNamespaceRepoResourceGroupPostReq, params APIModelsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIModelsNamespaceRepoResourceGroupPostOK, error)
@@ -1150,6 +1167,15 @@ type Invoker interface {
 	//
 	// GET /api/organizations/{name}/settings/tokens
 	APIOrganizationsNameSettingsTokensGet(ctx context.Context, params APIOrganizationsNameSettingsTokensGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsTokensGetOKHeaders, error)
+	// APIOrganizationsNameSettingsTokensPost invokes POST /api/organizations/{name}/settings/tokens operation.
+	//
+	// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and
+	// whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and
+	// `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is
+	// false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+	//
+	// POST /api/organizations/{name}/settings/tokens
+	APIOrganizationsNameSettingsTokensPost(ctx context.Context, request OptAPIOrganizationsNameSettingsTokensPostReq, params APIOrganizationsNameSettingsTokensPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsTokensPostOK, error)
 	// APIOrganizationsNameSocialsGet invokes GET /api/organizations/{name}/socials operation.
 	//
 	// Get an organization's social media handles.
@@ -1521,7 +1547,8 @@ type Invoker interface {
 	APISpacesNamespaceRepoResourceGroupGet(ctx context.Context, params APISpacesNamespaceRepoResourceGroupGetParams, options ...RequestOption) (*APISpacesNamespaceRepoResourceGroupGetOK, error)
 	// APISpacesNamespaceRepoResourceGroupPost invokes POST /api/spaces/{namespace}/{repo}/resource-group operation.
 	//
-	// Add the repository to a resource group.
+	// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+	// unassign. User-owned repositories are not eligible.
 	//
 	// POST /api/spaces/{namespace}/{repo}/resource-group
 	APISpacesNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPISpacesNamespaceRepoResourceGroupPostReq, params APISpacesNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APISpacesNamespaceRepoResourceGroupPostOK, error)
@@ -2942,13 +2969,19 @@ func (c *Client) sendAPIBucketsNamespaceGet(ctx context.Context, params APIBucke
 
 // APIBucketsNamespaceRepoBatchPost invokes POST /api/buckets/{namespace}/{repo}/batch operation.
 //
-// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile
-// instruction. All add/copy operations must come before all delete operations.
+// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or
+// deleteFile instruction. All add/copy/update operations must come before all delete operations.
+//
+// addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.
+// updateMetadata only changes the metadata it is given, on an existing file, without touching its
+// content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type
+// bits, the file is a symlink whose content is the target.
 //
 // JSON-lines payload:
 //
-//	'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
-//	'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
+//	'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+//	'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+//	'{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
 //	'{"type":"deleteFile","path":"..."}'
 //
 // POST /api/buckets/{namespace}/{repo}/batch
@@ -3097,10 +3130,11 @@ func (c *Client) sendAPIBucketsNamespaceRepoBatchPost(ctx context.Context, param
 //   - `ready`: `{"cursor"}` — replay (if any) is done, live changes follow. `cursor` may be absent if
 //     the feed has seen no change yet.
 //   - `changes`:
-//     `{"cursor", "changes": [{"path", "op": "add" | "update" | "delete", "size"?, "xetHash"?, "uploadedAt"?, "mtime"?, "mtimeNanos"?}]}`
+//     `{"cursor", "changes": [{"path", "op": "add" | "update" | "delete", "size"?, "xetHash"?, "uploadedAt"?, "mtime"?, "mtimeNanos"?, "mode"?, "contentType"?}]}`
 //     — a batch of changes coalesced over ~200ms. An `update` only carries the fields that changed
-//     (an identical re-upload has just `uploadedAt`); `mtime`/`mtimeNanos` are `null` when a re-upload
-//     cleared them. `xetHash` is omitted without content read access.
+//     (an identical re-upload has just `uploadedAt`, an `updateMetadata` just the metadata it changed);
+//     `mtime`/`mtimeNanos`/`mode` are `null` when a re-upload cleared them. `contentType` is only sent
+//     on an `update` that changed it. `xetHash` is omitted without content read access.
 //   - `reset`: `{"reason": "cursor_too_old"}` — the requested `cursor`/`since` is older than what the
 //     server buffers (about 15 minutes); the stream ends and the client must re-list. A `since` at or
 //     after the bucket's `updatedAt` never resets, however old.
@@ -4042,7 +4076,8 @@ func (c *Client) sendAPIBucketsNamespaceRepoResourceGroupGet(ctx context.Context
 
 // APIBucketsNamespaceRepoResourceGroupPost invokes POST /api/buckets/{namespace}/{repo}/resource-group operation.
 //
-// Add the repository to a resource group.
+// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+// unassign. User-owned repositories are not eligible.
 //
 // POST /api/buckets/{namespace}/{repo}/resource-group
 func (c *Client) APIBucketsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIBucketsNamespaceRepoResourceGroupPostReq, params APIBucketsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIBucketsNamespaceRepoResourceGroupPostOK, error) {
@@ -5681,13 +5716,19 @@ func (c *Client) sendAPIContainersNamespaceGet(ctx context.Context, params APICo
 
 // APIContainersNamespaceRepoBatchPost invokes POST /api/containers/{namespace}/{repo}/batch operation.
 //
-// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile
-// instruction. All add/copy operations must come before all delete operations.
+// Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or
+// deleteFile instruction. All add/copy/update operations must come before all delete operations.
+//
+// addFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.
+// updateMetadata only changes the metadata it is given, on an existing file, without touching its
+// content or `uploadedAt`. `mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type
+// bits, the file is a symlink whose content is the target.
 //
 // JSON-lines payload:
 //
-//	'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
-//	'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"..."}' +
+//	'{"type":"addFile","path":"...","xetHash":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+//	'{"type":"copyFile","path":"...","xetHash":"...","sourceRepoType":"...","sourceRepoId":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
+//	'{"type":"updateMetadata","path":"...","mtime":...,"mtimeNanos":...,"contentType":"...","mode":...}' +
 //	'{"type":"deleteFile","path":"..."}'
 //
 // POST /api/containers/{namespace}/{repo}/batch
@@ -6424,7 +6465,8 @@ func (c *Client) sendAPIContainersNamespaceRepoResourceGroupGet(ctx context.Cont
 
 // APIContainersNamespaceRepoResourceGroupPost invokes POST /api/containers/{namespace}/{repo}/resource-group operation.
 //
-// Add the repository to a resource group.
+// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+// unassign. User-owned repositories are not eligible.
 //
 // POST /api/containers/{namespace}/{repo}/resource-group
 func (c *Client) APIContainersNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIContainersNamespaceRepoResourceGroupPostReq, params APIContainersNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIContainersNamespaceRepoResourceGroupPostOK, error) {
@@ -9669,7 +9711,8 @@ func (c *Client) sendAPIDatasetsNamespaceRepoResourceGroupGet(ctx context.Contex
 
 // APIDatasetsNamespaceRepoResourceGroupPost invokes POST /api/datasets/{namespace}/{repo}/resource-group operation.
 //
-// Add the repository to a resource group.
+// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+// unassign. User-owned repositories are not eligible.
 //
 // POST /api/datasets/{namespace}/{repo}/resource-group
 func (c *Client) APIDatasetsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIDatasetsNamespaceRepoResourceGroupPostReq, params APIDatasetsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIDatasetsNamespaceRepoResourceGroupPostOK, error) {
@@ -15171,7 +15214,8 @@ func (c *Client) sendAPIModelsNamespaceRepoResourceGroupGet(ctx context.Context,
 
 // APIModelsNamespaceRepoResourceGroupPost invokes POST /api/models/{namespace}/{repo}/resource-group operation.
 //
-// Add the repository to a resource group.
+// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+// unassign. User-owned repositories are not eligible.
 //
 // POST /api/models/{namespace}/{repo}/resource-group
 func (c *Client) APIModelsNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPIModelsNamespaceRepoResourceGroupPostReq, params APIModelsNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APIModelsNamespaceRepoResourceGroupPostOK, error) {
@@ -24547,6 +24591,133 @@ func (c *Client) sendAPIOrganizationsNameSettingsTokensGet(ctx context.Context, 
 	return result, nil
 }
 
+// APIOrganizationsNameSettingsTokensPost invokes POST /api/organizations/{name}/settings/tokens operation.
+//
+// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and
+// whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and
+// `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is
+// false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+//
+// POST /api/organizations/{name}/settings/tokens
+func (c *Client) APIOrganizationsNameSettingsTokensPost(ctx context.Context, request OptAPIOrganizationsNameSettingsTokensPostReq, params APIOrganizationsNameSettingsTokensPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsTokensPostOK, error) {
+	res, err := c.sendAPIOrganizationsNameSettingsTokensPost(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameSettingsTokensPost(ctx context.Context, request OptAPIOrganizationsNameSettingsTokensPostReq, params APIOrganizationsNameSettingsTokensPostParams, requestOptions ...RequestOption) (res *APIOrganizationsNameSettingsTokensPostOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/settings/tokens"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIOrganizationsNameSettingsTokensPostRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameSettingsTokensPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameSettingsTokensPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // APIOrganizationsNameSocialsGet invokes GET /api/organizations/{name}/socials operation.
 //
 // Get an organization's social media handles.
@@ -32670,7 +32841,8 @@ func (c *Client) sendAPISpacesNamespaceRepoResourceGroupGet(ctx context.Context,
 
 // APISpacesNamespaceRepoResourceGroupPost invokes POST /api/spaces/{namespace}/{repo}/resource-group operation.
 //
-// Add the repository to a resource group.
+// Assign, move, or unassign an organization-owned repository to a resource group. Pass null to
+// unassign. User-owned repositories are not eligible.
 //
 // POST /api/spaces/{namespace}/{repo}/resource-group
 func (c *Client) APISpacesNamespaceRepoResourceGroupPost(ctx context.Context, request OptAPISpacesNamespaceRepoResourceGroupPostReq, params APISpacesNamespaceRepoResourceGroupPostParams, options ...RequestOption) (*APISpacesNamespaceRepoResourceGroupPostOK, error) {

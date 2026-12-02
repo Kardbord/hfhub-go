@@ -9590,6 +9590,9 @@ type APIBucketsNamespaceRepoPathsInfoPostOKItem struct {
 	MtimeNanos  OptInt    `json:"mtimeNanos"`
 	UploadedAt  time.Time `json:"uploadedAt"`
 	ContentType OptString `json:"contentType"`
+	// POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a
+	// symlink whose content is the target.
+	Mode OptInt `json:"mode"`
 }
 
 // GetType returns the value of Type.
@@ -9632,6 +9635,11 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) GetContentType() OptString 
 	return s.ContentType
 }
 
+// GetMode returns the value of Mode.
+func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) GetMode() OptInt {
+	return s.Mode
+}
+
 // SetType sets the value of Type.
 func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) SetType(val APIBucketsNamespaceRepoPathsInfoPostOKItemType) {
 	s.Type = val
@@ -9670,6 +9678,11 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) SetUploadedAt(val time.Time
 // SetContentType sets the value of ContentType.
 func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) SetContentType(val OptString) {
 	s.ContentType = val
+}
+
+// SetMode sets the value of Mode.
+func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) SetMode(val OptInt) {
+	s.Mode = val
 }
 
 type APIBucketsNamespaceRepoPathsInfoPostOKItemType string
@@ -10294,8 +10307,8 @@ func (s *APIBucketsNamespaceRepoResourceGroupPostOKType) UnmarshalText(data []by
 }
 
 type APIBucketsNamespaceRepoResourceGroupPostReq struct {
-	// The resource group to add the repository to, if null, the repository will be removed from the
-	// resource group.
+	// The resource group to assign the repository to. If null, the repository is removed from any resource
+	// group.
 	ResourceGroupId NilString `json:"resourceGroupId"`
 }
 
@@ -10641,6 +10654,9 @@ type APIBucketsNamespaceRepoTreePathGetOKItem struct {
 	MtimeNanos  OptInt    `json:"mtimeNanos"`
 	UploadedAt  time.Time `json:"uploadedAt"`
 	ContentType OptString `json:"contentType"`
+	// POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a
+	// symlink whose content is the target.
+	Mode OptInt `json:"mode"`
 }
 
 // GetType returns the value of Type.
@@ -10683,6 +10699,11 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) GetContentType() OptString {
 	return s.ContentType
 }
 
+// GetMode returns the value of Mode.
+func (s *APIBucketsNamespaceRepoTreePathGetOKItem) GetMode() OptInt {
+	return s.Mode
+}
+
 // SetType sets the value of Type.
 func (s *APIBucketsNamespaceRepoTreePathGetOKItem) SetType(val APIBucketsNamespaceRepoTreePathGetOKItemType) {
 	s.Type = val
@@ -10721,6 +10742,11 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) SetUploadedAt(val time.Time) 
 // SetContentType sets the value of ContentType.
 func (s *APIBucketsNamespaceRepoTreePathGetOKItem) SetContentType(val OptString) {
 	s.ContentType = val
+}
+
+// SetMode sets the value of Mode.
+func (s *APIBucketsNamespaceRepoTreePathGetOKItem) SetMode(val OptInt) {
+	s.Mode = val
 }
 
 type APIBucketsNamespaceRepoTreePathGetOKItemType string
@@ -12093,6 +12119,9 @@ type APIContainersNamespaceRepoPathsInfoPostOKItem struct {
 	MtimeNanos  OptInt    `json:"mtimeNanos"`
 	UploadedAt  time.Time `json:"uploadedAt"`
 	ContentType OptString `json:"contentType"`
+	// POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a
+	// symlink whose content is the target.
+	Mode OptInt `json:"mode"`
 }
 
 // GetType returns the value of Type.
@@ -12135,6 +12164,11 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) GetContentType() OptStri
 	return s.ContentType
 }
 
+// GetMode returns the value of Mode.
+func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) GetMode() OptInt {
+	return s.Mode
+}
+
 // SetType sets the value of Type.
 func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) SetType(val APIContainersNamespaceRepoPathsInfoPostOKItemType) {
 	s.Type = val
@@ -12173,6 +12207,11 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) SetUploadedAt(val time.T
 // SetContentType sets the value of ContentType.
 func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) SetContentType(val OptString) {
 	s.ContentType = val
+}
+
+// SetMode sets the value of Mode.
+func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) SetMode(val OptInt) {
+	s.Mode = val
 }
 
 type APIContainersNamespaceRepoPathsInfoPostOKItemType string
@@ -12797,8 +12836,8 @@ func (s *APIContainersNamespaceRepoResourceGroupPostOKType) UnmarshalText(data [
 }
 
 type APIContainersNamespaceRepoResourceGroupPostReq struct {
-	// The resource group to add the repository to, if null, the repository will be removed from the
-	// resource group.
+	// The resource group to assign the repository to. If null, the repository is removed from any resource
+	// group.
 	ResourceGroupId NilString `json:"resourceGroupId"`
 }
 
@@ -13144,6 +13183,9 @@ type APIContainersNamespaceRepoTreePathGetOKItem struct {
 	MtimeNanos  OptInt    `json:"mtimeNanos"`
 	UploadedAt  time.Time `json:"uploadedAt"`
 	ContentType OptString `json:"contentType"`
+	// POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a
+	// symlink whose content is the target.
+	Mode OptInt `json:"mode"`
 }
 
 // GetType returns the value of Type.
@@ -13186,6 +13228,11 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) GetContentType() OptString
 	return s.ContentType
 }
 
+// GetMode returns the value of Mode.
+func (s *APIContainersNamespaceRepoTreePathGetOKItem) GetMode() OptInt {
+	return s.Mode
+}
+
 // SetType sets the value of Type.
 func (s *APIContainersNamespaceRepoTreePathGetOKItem) SetType(val APIContainersNamespaceRepoTreePathGetOKItemType) {
 	s.Type = val
@@ -13224,6 +13271,11 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) SetUploadedAt(val time.Tim
 // SetContentType sets the value of ContentType.
 func (s *APIContainersNamespaceRepoTreePathGetOKItem) SetContentType(val OptString) {
 	s.ContentType = val
+}
+
+// SetMode sets the value of Mode.
+func (s *APIContainersNamespaceRepoTreePathGetOKItem) SetMode(val OptInt) {
+	s.Mode = val
 }
 
 type APIContainersNamespaceRepoTreePathGetOKItemType string
@@ -19113,8 +19165,8 @@ func (s *APIDatasetsNamespaceRepoResourceGroupPostOKType) UnmarshalText(data []b
 }
 
 type APIDatasetsNamespaceRepoResourceGroupPostReq struct {
-	// The resource group to add the repository to, if null, the repository will be removed from the
-	// resource group.
+	// The resource group to assign the repository to. If null, the repository is removed from any resource
+	// group.
 	ResourceGroupId NilString `json:"resourceGroupId"`
 }
 
@@ -29668,8 +29720,8 @@ func (s *APIModelsNamespaceRepoResourceGroupPostOKType) UnmarshalText(data []byt
 }
 
 type APIModelsNamespaceRepoResourceGroupPostReq struct {
-	// The resource group to add the repository to, if null, the repository will be removed from the
-	// resource group.
+	// The resource group to assign the repository to. If null, the repository is removed from any resource
+	// group.
 	ResourceGroupId NilString `json:"resourceGroupId"`
 }
 
@@ -33730,6 +33782,8 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestAuthorized APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_approval.authorization_request.authorized"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestRevoked    APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_approval.authorization_request.revoked"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied     APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_approval.authorization_request.denied"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled                       APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.enabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled                      APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.disabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport                              APIOrganizationsNameAuditLogExportGetOKItemType = "org.audit_log.export"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport                         APIOrganizationsNameAuditLogExportGetOKItemType = "org.repo_analytics.export"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgBlogAnalyticsExport                         APIOrganizationsNameAuditLogExportGetOKItemType = "org.blog_analytics.export"
@@ -33759,6 +33813,8 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveStorage                            APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.remove_storage"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSetVolumes                               APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.set_volumes"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes                            APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.remove_volumes"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode                            APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.update_dev_mode"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess                                APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.ssh_access"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware                           APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.update_hardware"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateSleepTime                          APIOrganizationsNameAuditLogExportGetOKItemType = "spaces.update_sleep_time"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeResourceGroupCreate                            APIOrganizationsNameAuditLogExportGetOKItemType = "resource_group.create"
@@ -33773,6 +33829,7 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeJobsCancel                                     APIOrganizationsNameAuditLogExportGetOKItemType = "jobs.cancel"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateLabels                               APIOrganizationsNameAuditLogExportGetOKItemType = "jobs.update_labels"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose                               APIOrganizationsNameAuditLogExportGetOKItemType = "jobs.update_expose"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess                                  APIOrganizationsNameAuditLogExportGetOKItemType = "jobs.ssh_access"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate                             APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.create"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobDelete                             APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.delete"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobResume                             APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.resume"
@@ -33873,6 +33930,8 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestAuthorized,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestRevoked,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgBlogAnalyticsExport,
@@ -33902,6 +33961,8 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveStorage,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSetVolumes,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateSleepTime,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeResourceGroupCreate,
@@ -33916,6 +33977,7 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeJobsCancel,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateLabels,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobDelete,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobResume,
@@ -34085,6 +34147,10 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied:
 		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
+		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport:
@@ -34143,6 +34209,10 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes:
 		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess:
+		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateSleepTime:
@@ -34170,6 +34240,8 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateLabels:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate:
 		return []byte(s), nil
@@ -34437,6 +34509,12 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied
 		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
+		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport
 		return nil
@@ -34524,6 +34602,12 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes
 		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess
+		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware
 		return nil
@@ -34565,6 +34649,9 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate
@@ -48572,6 +48659,78 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemRole) UnmarshalText(data []b
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+type APIOrganizationsNameSettingsTokensPostOK struct {
+	EnforceFineGrained bool `json:"enforceFineGrained"`
+	RequiresApproval   bool `json:"requiresApproval"`
+	RequiresRepoScope  bool `json:"requiresRepoScope"`
+}
+
+// GetEnforceFineGrained returns the value of EnforceFineGrained.
+func (s *APIOrganizationsNameSettingsTokensPostOK) GetEnforceFineGrained() bool {
+	return s.EnforceFineGrained
+}
+
+// GetRequiresApproval returns the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsTokensPostOK) GetRequiresApproval() bool {
+	return s.RequiresApproval
+}
+
+// GetRequiresRepoScope returns the value of RequiresRepoScope.
+func (s *APIOrganizationsNameSettingsTokensPostOK) GetRequiresRepoScope() bool {
+	return s.RequiresRepoScope
+}
+
+// SetEnforceFineGrained sets the value of EnforceFineGrained.
+func (s *APIOrganizationsNameSettingsTokensPostOK) SetEnforceFineGrained(val bool) {
+	s.EnforceFineGrained = val
+}
+
+// SetRequiresApproval sets the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsTokensPostOK) SetRequiresApproval(val bool) {
+	s.RequiresApproval = val
+}
+
+// SetRequiresRepoScope sets the value of RequiresRepoScope.
+func (s *APIOrganizationsNameSettingsTokensPostOK) SetRequiresRepoScope(val bool) {
+	s.RequiresRepoScope = val
+}
+
+type APIOrganizationsNameSettingsTokensPostReq struct {
+	EnforceFineGrained bool    `json:"enforceFineGrained"`
+	RequiresApproval   OptBool `json:"requiresApproval"`
+	RequiresRepoScope  OptBool `json:"requiresRepoScope"`
+}
+
+// GetEnforceFineGrained returns the value of EnforceFineGrained.
+func (s *APIOrganizationsNameSettingsTokensPostReq) GetEnforceFineGrained() bool {
+	return s.EnforceFineGrained
+}
+
+// GetRequiresApproval returns the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsTokensPostReq) GetRequiresApproval() OptBool {
+	return s.RequiresApproval
+}
+
+// GetRequiresRepoScope returns the value of RequiresRepoScope.
+func (s *APIOrganizationsNameSettingsTokensPostReq) GetRequiresRepoScope() OptBool {
+	return s.RequiresRepoScope
+}
+
+// SetEnforceFineGrained sets the value of EnforceFineGrained.
+func (s *APIOrganizationsNameSettingsTokensPostReq) SetEnforceFineGrained(val bool) {
+	s.EnforceFineGrained = val
+}
+
+// SetRequiresApproval sets the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsTokensPostReq) SetRequiresApproval(val OptBool) {
+	s.RequiresApproval = val
+}
+
+// SetRequiresRepoScope sets the value of RequiresRepoScope.
+func (s *APIOrganizationsNameSettingsTokensPostReq) SetRequiresRepoScope(val OptBool) {
+	s.RequiresRepoScope = val
 }
 
 type APIOrganizationsNameSocialsGetOK struct {
@@ -64985,11 +65144,12 @@ type APIScheduledJobsNamespaceGetOKItemJobSpec struct {
 	// Ports exposed through the jobs proxy (see `status.exposeUrls` for the reachable URLs).
 	Expose OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose `json:"expose"`
 	// Network group the job belongs to.
-	Network       OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork       `json:"network"`
-	ResourceGroup OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup `json:"resourceGroup"`
-	Secrets       []string                                                  `json:"secrets"`
-	Labels        OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels        `json:"labels"`
-	HfToken       OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken       `json:"hfToken"`
+	Network                  OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork       `json:"network"`
+	SchedulingTimeoutSeconds OptFloat64                                                `json:"schedulingTimeoutSeconds"`
+	ResourceGroup            OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup `json:"resourceGroup"`
+	Secrets                  []string                                                  `json:"secrets"`
+	Labels                   OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels        `json:"labels"`
+	HfToken                  OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken       `json:"hfToken"`
 }
 
 // GetSpaceId returns the value of SpaceId.
@@ -65070,6 +65230,11 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) GetExpose() OptAPIScheduledJ
 // GetNetwork returns the value of Network.
 func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) GetNetwork() OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork {
 	return s.Network
+}
+
+// GetSchedulingTimeoutSeconds returns the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) GetSchedulingTimeoutSeconds() OptFloat64 {
+	return s.SchedulingTimeoutSeconds
 }
 
 // GetResourceGroup returns the value of ResourceGroup.
@@ -65170,6 +65335,11 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) SetExpose(val OptAPISchedule
 // SetNetwork sets the value of Network.
 func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) SetNetwork(val OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork) {
 	s.Network = val
+}
+
+// SetSchedulingTimeoutSeconds sets the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) SetSchedulingTimeoutSeconds(val OptFloat64) {
+	s.SchedulingTimeoutSeconds = val
 }
 
 // SetResourceGroup sets the value of ResourceGroup.
@@ -66162,11 +66332,12 @@ type APIScheduledJobsNamespaceJobIdGetOKJobSpec struct {
 	// Ports exposed through the jobs proxy (see `status.exposeUrls` for the reachable URLs).
 	Expose OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose `json:"expose"`
 	// Network group the job belongs to.
-	Network       OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork       `json:"network"`
-	ResourceGroup OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup `json:"resourceGroup"`
-	Secrets       []string                                                   `json:"secrets"`
-	Labels        OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels        `json:"labels"`
-	HfToken       OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken       `json:"hfToken"`
+	Network                  OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork       `json:"network"`
+	SchedulingTimeoutSeconds OptFloat64                                                 `json:"schedulingTimeoutSeconds"`
+	ResourceGroup            OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup `json:"resourceGroup"`
+	Secrets                  []string                                                   `json:"secrets"`
+	Labels                   OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels        `json:"labels"`
+	HfToken                  OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken       `json:"hfToken"`
 }
 
 // GetSpaceId returns the value of SpaceId.
@@ -66247,6 +66418,11 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) GetExpose() OptAPIScheduled
 // GetNetwork returns the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) GetNetwork() OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork {
 	return s.Network
+}
+
+// GetSchedulingTimeoutSeconds returns the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) GetSchedulingTimeoutSeconds() OptFloat64 {
+	return s.SchedulingTimeoutSeconds
 }
 
 // GetResourceGroup returns the value of ResourceGroup.
@@ -66347,6 +66523,11 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) SetExpose(val OptAPISchedul
 // SetNetwork sets the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) SetNetwork(val OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork) {
 	s.Network = val
+}
+
+// SetSchedulingTimeoutSeconds sets the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) SetSchedulingTimeoutSeconds(val OptFloat64) {
+	s.SchedulingTimeoutSeconds = val
 }
 
 // SetResourceGroup sets the value of ResourceGroup.
@@ -67339,11 +67520,12 @@ type APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec struct {
 	// Ports exposed through the jobs proxy (see `status.exposeUrls` for the reachable URLs).
 	Expose OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose `json:"expose"`
 	// Network group the job belongs to.
-	Network       OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork       `json:"network"`
-	ResourceGroup OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup `json:"resourceGroup"`
-	Secrets       []string                                                         `json:"secrets"`
-	Labels        OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels        `json:"labels"`
-	HfToken       OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken       `json:"hfToken"`
+	Network                  OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork       `json:"network"`
+	SchedulingTimeoutSeconds OptFloat64                                                       `json:"schedulingTimeoutSeconds"`
+	ResourceGroup            OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup `json:"resourceGroup"`
+	Secrets                  []string                                                         `json:"secrets"`
+	Labels                   OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels        `json:"labels"`
+	HfToken                  OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken       `json:"hfToken"`
 }
 
 // GetSpaceId returns the value of SpaceId.
@@ -67424,6 +67606,11 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) GetExpose() OptAPISch
 // GetNetwork returns the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) GetNetwork() OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork {
 	return s.Network
+}
+
+// GetSchedulingTimeoutSeconds returns the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) GetSchedulingTimeoutSeconds() OptFloat64 {
+	return s.SchedulingTimeoutSeconds
 }
 
 // GetResourceGroup returns the value of ResourceGroup.
@@ -67524,6 +67711,11 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) SetExpose(val OptAPIS
 // SetNetwork sets the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) SetNetwork(val OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork) {
 	s.Network = val
+}
+
+// SetSchedulingTimeoutSeconds sets the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) SetSchedulingTimeoutSeconds(val OptFloat64) {
+	s.SchedulingTimeoutSeconds = val
 }
 
 // SetResourceGroup sets the value of ResourceGroup.
@@ -68543,11 +68735,12 @@ type APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec struct {
 	// Ports exposed through the jobs proxy (see `status.exposeUrls` for the reachable URLs).
 	Expose OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose `json:"expose"`
 	// Network group the job belongs to.
-	Network       OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork       `json:"network"`
-	ResourceGroup OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup `json:"resourceGroup"`
-	Secrets       []string                                                            `json:"secrets"`
-	Labels        OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels        `json:"labels"`
-	HfToken       OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken       `json:"hfToken"`
+	Network                  OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork       `json:"network"`
+	SchedulingTimeoutSeconds OptFloat64                                                          `json:"schedulingTimeoutSeconds"`
+	ResourceGroup            OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup `json:"resourceGroup"`
+	Secrets                  []string                                                            `json:"secrets"`
+	Labels                   OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels        `json:"labels"`
+	HfToken                  OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken       `json:"hfToken"`
 }
 
 // GetSpaceId returns the value of SpaceId.
@@ -68628,6 +68821,11 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) GetExpose() OptAPI
 // GetNetwork returns the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) GetNetwork() OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork {
 	return s.Network
+}
+
+// GetSchedulingTimeoutSeconds returns the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) GetSchedulingTimeoutSeconds() OptFloat64 {
+	return s.SchedulingTimeoutSeconds
 }
 
 // GetResourceGroup returns the value of ResourceGroup.
@@ -68728,6 +68926,11 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) SetExpose(val OptA
 // SetNetwork sets the value of Network.
 func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) SetNetwork(val OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork) {
 	s.Network = val
+}
+
+// SetSchedulingTimeoutSeconds sets the value of SchedulingTimeoutSeconds.
+func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) SetSchedulingTimeoutSeconds(val OptFloat64) {
+	s.SchedulingTimeoutSeconds = val
 }
 
 // SetResourceGroup sets the value of ResourceGroup.
@@ -74097,8 +74300,8 @@ func (s *APISpacesNamespaceRepoResourceGroupPostOKType) UnmarshalText(data []byt
 }
 
 type APISpacesNamespaceRepoResourceGroupPostReq struct {
-	// The resource group to add the repository to, if null, the repository will be removed from the
-	// resource group.
+	// The resource group to assign the repository to. If null, the repository is removed from any resource
+	// group.
 	ResourceGroupId NilString `json:"resourceGroupId"`
 }
 
@@ -78895,6 +79098,12 @@ type BucketsNamespaceRepoResolvePathGetOK struct {
 	ContentType OptString `json:"contentType"`
 	// ISO 8601 timestamp of when the file was added to the bucket.
 	UploadedAt string `json:"uploadedAt"`
+	// ISO 8601 original file modification time, when set by the uploader.
+	Mtime OptString `json:"mtime"`
+	// Sub-millisecond remainder of mtime, in nanoseconds (0–999_999).
+	MtimeNanos OptFloat64 `json:"mtimeNanos"`
+	// POSIX st_mode of the file, when set by the uploader.
+	Mode OptFloat64 `json:"mode"`
 }
 
 // GetHash returns the value of Hash.
@@ -78932,6 +79141,21 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) GetUploadedAt() string {
 	return s.UploadedAt
 }
 
+// GetMtime returns the value of Mtime.
+func (s *BucketsNamespaceRepoResolvePathGetOK) GetMtime() OptString {
+	return s.Mtime
+}
+
+// GetMtimeNanos returns the value of MtimeNanos.
+func (s *BucketsNamespaceRepoResolvePathGetOK) GetMtimeNanos() OptFloat64 {
+	return s.MtimeNanos
+}
+
+// GetMode returns the value of Mode.
+func (s *BucketsNamespaceRepoResolvePathGetOK) GetMode() OptFloat64 {
+	return s.Mode
+}
+
 // SetHash sets the value of Hash.
 func (s *BucketsNamespaceRepoResolvePathGetOK) SetHash(val string) {
 	s.Hash = val
@@ -78965,6 +79189,21 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) SetContentType(val OptString) {
 // SetUploadedAt sets the value of UploadedAt.
 func (s *BucketsNamespaceRepoResolvePathGetOK) SetUploadedAt(val string) {
 	s.UploadedAt = val
+}
+
+// SetMtime sets the value of Mtime.
+func (s *BucketsNamespaceRepoResolvePathGetOK) SetMtime(val OptString) {
+	s.Mtime = val
+}
+
+// SetMtimeNanos sets the value of MtimeNanos.
+func (s *BucketsNamespaceRepoResolvePathGetOK) SetMtimeNanos(val OptFloat64) {
+	s.MtimeNanos = val
+}
+
+// SetMode sets the value of Mode.
+func (s *BucketsNamespaceRepoResolvePathGetOK) SetMode(val OptFloat64) {
+	s.Mode = val
 }
 
 func (*BucketsNamespaceRepoResolvePathGetOK) bucketsNamespaceRepoResolvePathGetRes() {}
@@ -79021,6 +79260,12 @@ type ContainersNamespaceRepoResolvePathGetOK struct {
 	ContentType OptString `json:"contentType"`
 	// ISO 8601 timestamp of when the file was added to the bucket.
 	UploadedAt string `json:"uploadedAt"`
+	// ISO 8601 original file modification time, when set by the uploader.
+	Mtime OptString `json:"mtime"`
+	// Sub-millisecond remainder of mtime, in nanoseconds (0–999_999).
+	MtimeNanos OptFloat64 `json:"mtimeNanos"`
+	// POSIX st_mode of the file, when set by the uploader.
+	Mode OptFloat64 `json:"mode"`
 }
 
 // GetHash returns the value of Hash.
@@ -79058,6 +79303,21 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) GetUploadedAt() string {
 	return s.UploadedAt
 }
 
+// GetMtime returns the value of Mtime.
+func (s *ContainersNamespaceRepoResolvePathGetOK) GetMtime() OptString {
+	return s.Mtime
+}
+
+// GetMtimeNanos returns the value of MtimeNanos.
+func (s *ContainersNamespaceRepoResolvePathGetOK) GetMtimeNanos() OptFloat64 {
+	return s.MtimeNanos
+}
+
+// GetMode returns the value of Mode.
+func (s *ContainersNamespaceRepoResolvePathGetOK) GetMode() OptFloat64 {
+	return s.Mode
+}
+
 // SetHash sets the value of Hash.
 func (s *ContainersNamespaceRepoResolvePathGetOK) SetHash(val string) {
 	s.Hash = val
@@ -79091,6 +79351,21 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) SetContentType(val OptString) 
 // SetUploadedAt sets the value of UploadedAt.
 func (s *ContainersNamespaceRepoResolvePathGetOK) SetUploadedAt(val string) {
 	s.UploadedAt = val
+}
+
+// SetMtime sets the value of Mtime.
+func (s *ContainersNamespaceRepoResolvePathGetOK) SetMtime(val OptString) {
+	s.Mtime = val
+}
+
+// SetMtimeNanos sets the value of MtimeNanos.
+func (s *ContainersNamespaceRepoResolvePathGetOK) SetMtimeNanos(val OptFloat64) {
+	s.MtimeNanos = val
+}
+
+// SetMode sets the value of Mode.
+func (s *ContainersNamespaceRepoResolvePathGetOK) SetMode(val OptFloat64) {
+	s.Mode = val
 }
 
 func (*ContainersNamespaceRepoResolvePathGetOK) containersNamespaceRepoResolvePathGetRes() {}
@@ -92755,6 +93030,52 @@ func (o OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) Get() (v APIO
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) Or(d APIOrganizationsNameSettingsTokensGetOKItemFineGrained) APIOrganizationsNameSettingsTokensGetOKItemFineGrained {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIOrganizationsNameSettingsTokensPostReq returns new OptAPIOrganizationsNameSettingsTokensPostReq with value set to v.
+func NewOptAPIOrganizationsNameSettingsTokensPostReq(v APIOrganizationsNameSettingsTokensPostReq) OptAPIOrganizationsNameSettingsTokensPostReq {
+	return OptAPIOrganizationsNameSettingsTokensPostReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameSettingsTokensPostReq is optional APIOrganizationsNameSettingsTokensPostReq.
+type OptAPIOrganizationsNameSettingsTokensPostReq struct {
+	Value APIOrganizationsNameSettingsTokensPostReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameSettingsTokensPostReq was set.
+func (o OptAPIOrganizationsNameSettingsTokensPostReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameSettingsTokensPostReq) Reset() {
+	var v APIOrganizationsNameSettingsTokensPostReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameSettingsTokensPostReq) SetTo(v APIOrganizationsNameSettingsTokensPostReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameSettingsTokensPostReq) Get() (v APIOrganizationsNameSettingsTokensPostReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameSettingsTokensPostReq) Or(d APIOrganizationsNameSettingsTokensPostReq) APIOrganizationsNameSettingsTokensPostReq {
 	if v, ok := o.Get(); ok {
 		return v
 	}

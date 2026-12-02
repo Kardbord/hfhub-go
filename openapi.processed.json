@@ -85,6 +85,9 @@
           "timeout": {
             "type": "number"
           },
+          "pendingTimeout": {
+            "type": "number"
+          },
           "environment": {
             "type": "object",
             "propertyNames": {
@@ -1208,6 +1211,12 @@
                                   }
                                 ]
                               },
+                              "schedulingTimeoutSeconds": {
+                                "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                "type": "integer",
+                                "minimum": 5,
+                                "maximum": 86400
+                              },
                               "labels": {
                                 "type": "object",
                                 "propertyNames": {
@@ -1326,6 +1335,12 @@
                                     "type": "null"
                                   }
                                 ]
+                              },
+                              "schedulingTimeoutSeconds": {
+                                "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                "type": "integer",
+                                "minimum": 5,
+                                "maximum": 86400
                               },
                               "labels": {
                                 "type": "object",
@@ -1594,6 +1609,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -1843,6 +1864,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -2141,6 +2168,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -2259,6 +2292,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -2499,6 +2538,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -2617,6 +2662,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -2901,6 +2952,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -3150,6 +3207,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -3448,6 +3511,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -3566,6 +3635,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -3848,6 +3923,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -3966,6 +4047,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -4733,6 +4820,91 @@
             "position": "before"
           }
         ]
+      },
+      "post": {
+        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
+        "summary": "Update token policy",
+        "tags": [
+          "orgs"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "enforceFineGrained": {
+                    "type": "boolean"
+                  },
+                  "requiresApproval": {
+                    "type": "boolean"
+                  },
+                  "requiresRepoScope": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enforceFineGrained"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "enforceFineGrained": {
+                      "type": "boolean"
+                    },
+                    "requiresApproval": {
+                      "type": "boolean"
+                    },
+                    "requiresRepoScope": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "enforceFineGrained",
+                    "requiresApproval",
+                    "requiresRepoScope"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The organization's token policy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
       }
     },
     "/api/organizations/{name}/settings/repositories": {
@@ -5064,6 +5236,8 @@
                           "org.token_approval.authorization_request.authorized",
                           "org.token_approval.authorization_request.revoked",
                           "org.token_approval.authorization_request.denied",
+                          "org.token_repo_scope.enabled",
+                          "org.token_repo_scope.disabled",
                           "org.audit_log.export",
                           "org.repo_analytics.export",
                           "org.blog_analytics.export",
@@ -5093,6 +5267,8 @@
                           "spaces.remove_storage",
                           "spaces.set_volumes",
                           "spaces.remove_volumes",
+                          "spaces.update_dev_mode",
+                          "spaces.ssh_access",
                           "spaces.update_hardware",
                           "spaces.update_sleep_time",
                           "resource_group.create",
@@ -5107,6 +5283,7 @@
                           "jobs.cancel",
                           "jobs.update_labels",
                           "jobs.update_expose",
+                          "jobs.ssh_access",
                           "scheduled_job.create",
                           "scheduled_job.delete",
                           "scheduled_job.resume",
@@ -31495,8 +31672,8 @@
     },
     "/api/models/{namespace}/{repo}/resource-group": {
       "post": {
-        "description": "Add the repository to a resource group",
-        "summary": "Add resource group",
+        "description": "Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible.",
+        "summary": "Assign resource group",
         "tags": [
           "models"
         ],
@@ -31519,7 +31696,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The resource group to add the repository to, if null, the repository will be removed from the resource group"
+                    "description": "The resource group to assign the repository to. If null, the repository is removed from any resource group."
                   }
                 },
                 "required": [
@@ -31650,8 +31827,8 @@
     },
     "/api/spaces/{namespace}/{repo}/resource-group": {
       "post": {
-        "description": "Add the repository to a resource group",
-        "summary": "Add resource group",
+        "description": "Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible.",
+        "summary": "Assign resource group",
         "tags": [
           "spaces"
         ],
@@ -31674,7 +31851,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The resource group to add the repository to, if null, the repository will be removed from the resource group"
+                    "description": "The resource group to assign the repository to. If null, the repository is removed from any resource group."
                   }
                 },
                 "required": [
@@ -31805,8 +31982,8 @@
     },
     "/api/datasets/{namespace}/{repo}/resource-group": {
       "post": {
-        "description": "Add the repository to a resource group",
-        "summary": "Add resource group",
+        "description": "Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible.",
+        "summary": "Assign resource group",
         "tags": [
           "datasets"
         ],
@@ -31829,7 +32006,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The resource group to add the repository to, if null, the repository will be removed from the resource group"
+                    "description": "The resource group to assign the repository to. If null, the repository is removed from any resource group."
                   }
                 },
                 "required": [
@@ -31960,8 +32137,8 @@
     },
     "/api/buckets/{namespace}/{repo}/resource-group": {
       "post": {
-        "description": "Add the repository to a resource group",
-        "summary": "Add resource group",
+        "description": "Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible.",
+        "summary": "Assign resource group",
         "tags": [
           "buckets"
         ],
@@ -31984,7 +32161,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The resource group to add the repository to, if null, the repository will be removed from the resource group"
+                    "description": "The resource group to assign the repository to. If null, the repository is removed from any resource group."
                   }
                 },
                 "required": [
@@ -32115,8 +32292,8 @@
     },
     "/api/containers/{namespace}/{repo}/resource-group": {
       "post": {
-        "description": "Add the repository to a resource group",
-        "summary": "Add resource group",
+        "description": "Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible.",
+        "summary": "Assign resource group",
         "tags": [
           "containers"
         ],
@@ -32139,7 +32316,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The resource group to add the repository to, if null, the repository will be removed from the resource group"
+                    "description": "The resource group to assign the repository to. If null, the repository is removed from any resource group."
                   }
                 },
                 "required": [
@@ -47796,18 +47973,16 @@
                                               "type": "string",
                                               "enum": [
                                                 "baseten",
-                                                "cerebras",
                                                 "cohere",
+                                                "cerebras",
                                                 "deepinfra",
                                                 "fal-ai",
                                                 "featherless-ai",
                                                 "fireworks-ai",
                                                 "groq",
                                                 "hf-inference",
-                                                "humain-ai",
                                                 "novita",
                                                 "nscale",
-                                                "openai",
                                                 "openrouter",
                                                 "ovhcloud",
                                                 "publicai",
@@ -47835,6 +48010,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "deepseek",
                                                 "liquid",
                                                 "mistral",
                                                 "moonshotai",
@@ -47842,14 +48018,6 @@
                                                 "tencent"
                                               ]
                                             }
-                                          ]
-                                        },
-                                        "providerStatus": {
-                                          "type": "string",
-                                          "enum": [
-                                            "live",
-                                            "staging",
-                                            "error"
                                           ]
                                         },
                                         "modelStatus": {
@@ -47965,7 +48133,6 @@
                                       },
                                       "required": [
                                         "provider",
-                                        "providerStatus",
                                         "modelStatus",
                                         "providerId",
                                         "task",
@@ -54310,18 +54477,16 @@
                                       "type": "string",
                                       "enum": [
                                         "baseten",
-                                        "cerebras",
                                         "cohere",
+                                        "cerebras",
                                         "deepinfra",
                                         "fal-ai",
                                         "featherless-ai",
                                         "fireworks-ai",
                                         "groq",
                                         "hf-inference",
-                                        "humain-ai",
                                         "novita",
                                         "nscale",
-                                        "openai",
                                         "openrouter",
                                         "ovhcloud",
                                         "publicai",
@@ -54349,6 +54514,7 @@
                                         "nebius",
                                         "parasail",
                                         "primeintellect",
+                                        "deepseek",
                                         "liquid",
                                         "mistral",
                                         "moonshotai",
@@ -54356,14 +54522,6 @@
                                         "tencent"
                                       ]
                                     }
-                                  ]
-                                },
-                                "providerStatus": {
-                                  "type": "string",
-                                  "enum": [
-                                    "live",
-                                    "staging",
-                                    "error"
                                   ]
                                 },
                                 "modelStatus": {
@@ -54479,7 +54637,6 @@
                               },
                               "required": [
                                 "provider",
-                                "providerStatus",
                                 "modelStatus",
                                 "providerId",
                                 "task",
@@ -59168,18 +59325,16 @@
                                           "type": "string",
                                           "enum": [
                                             "baseten",
-                                            "cerebras",
                                             "cohere",
+                                            "cerebras",
                                             "deepinfra",
                                             "fal-ai",
                                             "featherless-ai",
                                             "fireworks-ai",
                                             "groq",
                                             "hf-inference",
-                                            "humain-ai",
                                             "novita",
                                             "nscale",
-                                            "openai",
                                             "openrouter",
                                             "ovhcloud",
                                             "publicai",
@@ -59207,6 +59362,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "deepseek",
                                             "liquid",
                                             "mistral",
                                             "moonshotai",
@@ -59214,14 +59370,6 @@
                                             "tencent"
                                           ]
                                         }
-                                      ]
-                                    },
-                                    "providerStatus": {
-                                      "type": "string",
-                                      "enum": [
-                                        "live",
-                                        "staging",
-                                        "error"
                                       ]
                                     },
                                     "modelStatus": {
@@ -59337,7 +59485,6 @@
                                   },
                                   "required": [
                                     "provider",
-                                    "providerStatus",
                                     "modelStatus",
                                     "providerId",
                                     "task",
@@ -61768,18 +61915,16 @@
                                               "type": "string",
                                               "enum": [
                                                 "baseten",
-                                                "cerebras",
                                                 "cohere",
+                                                "cerebras",
                                                 "deepinfra",
                                                 "fal-ai",
                                                 "featherless-ai",
                                                 "fireworks-ai",
                                                 "groq",
                                                 "hf-inference",
-                                                "humain-ai",
                                                 "novita",
                                                 "nscale",
-                                                "openai",
                                                 "openrouter",
                                                 "ovhcloud",
                                                 "publicai",
@@ -61807,6 +61952,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "deepseek",
                                                 "liquid",
                                                 "mistral",
                                                 "moonshotai",
@@ -61814,14 +61960,6 @@
                                                 "tencent"
                                               ]
                                             }
-                                          ]
-                                        },
-                                        "providerStatus": {
-                                          "type": "string",
-                                          "enum": [
-                                            "live",
-                                            "staging",
-                                            "error"
                                           ]
                                         },
                                         "modelStatus": {
@@ -61937,7 +62075,6 @@
                                       },
                                       "required": [
                                         "provider",
-                                        "providerStatus",
                                         "modelStatus",
                                         "providerId",
                                         "task",
@@ -64207,18 +64344,16 @@
                                           "type": "string",
                                           "enum": [
                                             "baseten",
-                                            "cerebras",
                                             "cohere",
+                                            "cerebras",
                                             "deepinfra",
                                             "fal-ai",
                                             "featherless-ai",
                                             "fireworks-ai",
                                             "groq",
                                             "hf-inference",
-                                            "humain-ai",
                                             "novita",
                                             "nscale",
-                                            "openai",
                                             "openrouter",
                                             "ovhcloud",
                                             "publicai",
@@ -64246,6 +64381,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "deepseek",
                                             "liquid",
                                             "mistral",
                                             "moonshotai",
@@ -64253,14 +64389,6 @@
                                             "tencent"
                                           ]
                                         }
-                                      ]
-                                    },
-                                    "providerStatus": {
-                                      "type": "string",
-                                      "enum": [
-                                        "live",
-                                        "staging",
-                                        "error"
                                       ]
                                     },
                                     "modelStatus": {
@@ -64376,7 +64504,6 @@
                                   },
                                   "required": [
                                     "provider",
-                                    "providerStatus",
                                     "modelStatus",
                                     "providerId",
                                     "task",
@@ -66799,18 +66926,16 @@
                                               "type": "string",
                                               "enum": [
                                                 "baseten",
-                                                "cerebras",
                                                 "cohere",
+                                                "cerebras",
                                                 "deepinfra",
                                                 "fal-ai",
                                                 "featherless-ai",
                                                 "fireworks-ai",
                                                 "groq",
                                                 "hf-inference",
-                                                "humain-ai",
                                                 "novita",
                                                 "nscale",
-                                                "openai",
                                                 "openrouter",
                                                 "ovhcloud",
                                                 "publicai",
@@ -66838,6 +66963,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "deepseek",
                                                 "liquid",
                                                 "mistral",
                                                 "moonshotai",
@@ -66845,14 +66971,6 @@
                                                 "tencent"
                                               ]
                                             }
-                                          ]
-                                        },
-                                        "providerStatus": {
-                                          "type": "string",
-                                          "enum": [
-                                            "live",
-                                            "staging",
-                                            "error"
                                           ]
                                         },
                                         "modelStatus": {
@@ -66968,7 +67086,6 @@
                                       },
                                       "required": [
                                         "provider",
-                                        "providerStatus",
                                         "modelStatus",
                                         "providerId",
                                         "task",
@@ -69273,18 +69390,16 @@
                                           "type": "string",
                                           "enum": [
                                             "baseten",
-                                            "cerebras",
                                             "cohere",
+                                            "cerebras",
                                             "deepinfra",
                                             "fal-ai",
                                             "featherless-ai",
                                             "fireworks-ai",
                                             "groq",
                                             "hf-inference",
-                                            "humain-ai",
                                             "novita",
                                             "nscale",
-                                            "openai",
                                             "openrouter",
                                             "ovhcloud",
                                             "publicai",
@@ -69312,6 +69427,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "deepseek",
                                             "liquid",
                                             "mistral",
                                             "moonshotai",
@@ -69319,14 +69435,6 @@
                                             "tencent"
                                           ]
                                         }
-                                      ]
-                                    },
-                                    "providerStatus": {
-                                      "type": "string",
-                                      "enum": [
-                                        "live",
-                                        "staging",
-                                        "error"
                                       ]
                                     },
                                     "modelStatus": {
@@ -69442,7 +69550,6 @@
                                   },
                                   "required": [
                                     "provider",
-                                    "providerStatus",
                                     "modelStatus",
                                     "providerId",
                                     "task",
@@ -71748,18 +71855,16 @@
                                           "type": "string",
                                           "enum": [
                                             "baseten",
-                                            "cerebras",
                                             "cohere",
+                                            "cerebras",
                                             "deepinfra",
                                             "fal-ai",
                                             "featherless-ai",
                                             "fireworks-ai",
                                             "groq",
                                             "hf-inference",
-                                            "humain-ai",
                                             "novita",
                                             "nscale",
-                                            "openai",
                                             "openrouter",
                                             "ovhcloud",
                                             "publicai",
@@ -71787,6 +71892,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "deepseek",
                                             "liquid",
                                             "mistral",
                                             "moonshotai",
@@ -71794,14 +71900,6 @@
                                             "tencent"
                                           ]
                                         }
-                                      ]
-                                    },
-                                    "providerStatus": {
-                                      "type": "string",
-                                      "enum": [
-                                        "live",
-                                        "staging",
-                                        "error"
                                       ]
                                     },
                                     "modelStatus": {
@@ -71917,7 +72015,6 @@
                                   },
                                   "required": [
                                     "provider",
-                                    "providerStatus",
                                     "modelStatus",
                                     "providerId",
                                     "task",
@@ -74234,18 +74331,16 @@
                                           "type": "string",
                                           "enum": [
                                             "baseten",
-                                            "cerebras",
                                             "cohere",
+                                            "cerebras",
                                             "deepinfra",
                                             "fal-ai",
                                             "featherless-ai",
                                             "fireworks-ai",
                                             "groq",
                                             "hf-inference",
-                                            "humain-ai",
                                             "novita",
                                             "nscale",
-                                            "openai",
                                             "openrouter",
                                             "ovhcloud",
                                             "publicai",
@@ -74273,6 +74368,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "deepseek",
                                             "liquid",
                                             "mistral",
                                             "moonshotai",
@@ -74280,14 +74376,6 @@
                                             "tencent"
                                           ]
                                         }
-                                      ]
-                                    },
-                                    "providerStatus": {
-                                      "type": "string",
-                                      "enum": [
-                                        "live",
-                                        "staging",
-                                        "error"
                                       ]
                                     },
                                     "modelStatus": {
@@ -74403,7 +74491,6 @@
                                   },
                                   "required": [
                                     "provider",
-                                    "providerStatus",
                                     "modelStatus",
                                     "providerId",
                                     "task",
@@ -76659,18 +76746,16 @@
                                                 "type": "string",
                                                 "enum": [
                                                   "baseten",
-                                                  "cerebras",
                                                   "cohere",
+                                                  "cerebras",
                                                   "deepinfra",
                                                   "fal-ai",
                                                   "featherless-ai",
                                                   "fireworks-ai",
                                                   "groq",
                                                   "hf-inference",
-                                                  "humain-ai",
                                                   "novita",
                                                   "nscale",
-                                                  "openai",
                                                   "openrouter",
                                                   "ovhcloud",
                                                   "publicai",
@@ -76698,6 +76783,7 @@
                                                   "nebius",
                                                   "parasail",
                                                   "primeintellect",
+                                                  "deepseek",
                                                   "liquid",
                                                   "mistral",
                                                   "moonshotai",
@@ -76705,14 +76791,6 @@
                                                   "tencent"
                                                 ]
                                               }
-                                            ]
-                                          },
-                                          "providerStatus": {
-                                            "type": "string",
-                                            "enum": [
-                                              "live",
-                                              "staging",
-                                              "error"
                                             ]
                                           },
                                           "modelStatus": {
@@ -76828,7 +76906,6 @@
                                         },
                                         "required": [
                                           "provider",
-                                          "providerStatus",
                                           "modelStatus",
                                           "providerId",
                                           "task",
@@ -80154,6 +80231,18 @@
                     "uploadedAt": {
                       "type": "string",
                       "description": "ISO 8601 timestamp of when the file was added to the bucket"
+                    },
+                    "mtime": {
+                      "description": "ISO 8601 original file modification time, when set by the uploader",
+                      "type": "string"
+                    },
+                    "mtimeNanos": {
+                      "description": "Sub-millisecond remainder of mtime, in nanoseconds (0–999_999)",
+                      "type": "number"
+                    },
+                    "mode": {
+                      "description": "POSIX st_mode of the file, when set by the uploader",
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -80318,6 +80407,18 @@
                     "uploadedAt": {
                       "type": "string",
                       "description": "ISO 8601 timestamp of when the file was added to the bucket"
+                    },
+                    "mtime": {
+                      "description": "ISO 8601 original file modification time, when set by the uploader",
+                      "type": "string"
+                    },
+                    "mtimeNanos": {
+                      "description": "Sub-millisecond remainder of mtime, in nanoseconds (0–999_999)",
+                      "type": "number"
+                    },
+                    "mode": {
+                      "description": "POSIX st_mode of the file, when set by the uploader",
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -80442,7 +80543,7 @@
     },
     "/api/buckets/{namespace}/{repo}/batch": {
       "post": {
-        "description": "Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile instruction.\nAll add/copy operations must come before all delete operations.\n\nJSON-lines payload:\n```json\n\t'{\"type\":\"addFile\",\"path\":\"...\",\"xetHash\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\"}' +\n\t'{\"type\":\"copyFile\",\"path\":\"...\",\"xetHash\":\"...\",\"sourceRepoType\":\"...\",\"sourceRepoId\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\"}' +\n\t'{\"type\":\"deleteFile\",\"path\":\"...\"}'\n```",
+        "description": "Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or deleteFile instruction.\nAll add/copy/update operations must come before all delete operations.\n\naddFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.\nupdateMetadata only changes the metadata it is given, on an existing file, without touching its content or `uploadedAt`.\n`mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type bits, the file is a symlink whose content is the target.\n\nJSON-lines payload:\n```json\n\t'{\"type\":\"addFile\",\"path\":\"...\",\"xetHash\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"copyFile\",\"path\":\"...\",\"xetHash\":\"...\",\"sourceRepoType\":\"...\",\"sourceRepoId\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"updateMetadata\",\"path\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"deleteFile\",\"path\":\"...\"}'\n```",
         "summary": "Batch file operations",
         "tags": [
           "buckets"
@@ -80587,7 +80688,7 @@
     },
     "/api/containers/{namespace}/{repo}/batch": {
       "post": {
-        "description": "Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, or deleteFile instruction.\nAll add/copy operations must come before all delete operations.\n\nJSON-lines payload:\n```json\n\t'{\"type\":\"addFile\",\"path\":\"...\",\"xetHash\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\"}' +\n\t'{\"type\":\"copyFile\",\"path\":\"...\",\"xetHash\":\"...\",\"sourceRepoType\":\"...\",\"sourceRepoId\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\"}' +\n\t'{\"type\":\"deleteFile\",\"path\":\"...\"}'\n```",
+        "description": "Accepts NDJSON (newline-delimited JSON) where each line is an addFile, copyFile, updateMetadata, or deleteFile instruction.\nAll add/copy/update operations must come before all delete operations.\n\naddFile and copyFile set the whole state of the file: `mtime` and `mode` are cleared when omitted.\nupdateMetadata only changes the metadata it is given, on an existing file, without touching its content or `uploadedAt`.\n`mode` is the POSIX st_mode (decimal integer); with the S_IFLNK file type bits, the file is a symlink whose content is the target.\n\nJSON-lines payload:\n```json\n\t'{\"type\":\"addFile\",\"path\":\"...\",\"xetHash\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"copyFile\",\"path\":\"...\",\"xetHash\":\"...\",\"sourceRepoType\":\"...\",\"sourceRepoId\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"updateMetadata\",\"path\":\"...\",\"mtime\":...,\"mtimeNanos\":...,\"contentType\":\"...\",\"mode\":...}' +\n\t'{\"type\":\"deleteFile\",\"path\":\"...\"}'\n```",
         "summary": "Batch file operations",
         "tags": [
           "containers"
@@ -80783,6 +80884,12 @@
                       },
                       "contentType": {
                         "type": "string"
+                      },
+                      "mode": {
+                        "description": "POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target",
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       }
                     },
                     "required": [
@@ -80956,6 +81063,12 @@
                       },
                       "contentType": {
                         "type": "string"
+                      },
+                      "mode": {
+                        "description": "POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target",
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       }
                     },
                     "required": [
@@ -81078,7 +81191,7 @@
     },
     "/api/buckets/{namespace}/{repo}/events": {
       "get": {
-        "description": "Server-sent events (`Accept: text/event-stream`) of the bucket's file changes, so clients can stop polling `/tree`.\n\nEvents:\n- `ready`: `{\"cursor\"}` — replay (if any) is done, live changes follow. `cursor` may be absent if the feed has seen no change yet.\n- `changes`: `{\"cursor\", \"changes\": [{\"path\", \"op\": \"add\" | \"update\" | \"delete\", \"size\"?, \"xetHash\"?, \"uploadedAt\"?, \"mtime\"?, \"mtimeNanos\"?}]}` — a batch of changes coalesced over ~200ms. An `update` only carries the fields that changed (an identical re-upload has just `uploadedAt`); `mtime`/`mtimeNanos` are `null` when a re-upload cleared them. `xetHash` is omitted without content read access.\n- `reset`: `{\"reason\": \"cursor_too_old\"}` — the requested `cursor`/`since` is older than what the server buffers (about 15 minutes); the stream ends and the client must re-list. A `since` at or after the bucket's `updatedAt` never resets, however old.\n- `reconnect`: `{\"cursor\"}` — sent after 20 minutes or when the server shuts down (deploys), then the stream ends; reconnect with that cursor. Treat any other end of the stream the same way: reconnect with the last cursor you received.\n\nA `: ping` comment is sent every 30s. Resume with `?cursor=` (exclusive) or `?since=` (inclusive); without either, only live changes are sent.",
+        "description": "Server-sent events (`Accept: text/event-stream`) of the bucket's file changes, so clients can stop polling `/tree`.\n\nEvents:\n- `ready`: `{\"cursor\"}` — replay (if any) is done, live changes follow. `cursor` may be absent if the feed has seen no change yet.\n- `changes`: `{\"cursor\", \"changes\": [{\"path\", \"op\": \"add\" | \"update\" | \"delete\", \"size\"?, \"xetHash\"?, \"uploadedAt\"?, \"mtime\"?, \"mtimeNanos\"?, \"mode\"?, \"contentType\"?}]}` — a batch of changes coalesced over ~200ms. An `update` only carries the fields that changed (an identical re-upload has just `uploadedAt`, an `updateMetadata` just the metadata it changed); `mtime`/`mtimeNanos`/`mode` are `null` when a re-upload cleared them. `contentType` is only sent on an `update` that changed it. `xetHash` is omitted without content read access.\n- `reset`: `{\"reason\": \"cursor_too_old\"}` — the requested `cursor`/`since` is older than what the server buffers (about 15 minutes); the stream ends and the client must re-list. A `since` at or after the bucket's `updatedAt` never resets, however old.\n- `reconnect`: `{\"cursor\"}` — sent after 20 minutes or when the server shuts down (deploys), then the stream ends; reconnect with that cursor. Treat any other end of the stream the same way: reconnect with the last cursor you received.\n\nA `: ping` comment is sent every 30s. Resume with `?cursor=` (exclusive) or `?since=` (inclusive); without either, only live changes are sent.",
         "summary": "Follow changes",
         "tags": [
           "buckets"
@@ -81227,6 +81340,12 @@
                       },
                       "contentType": {
                         "type": "string"
+                      },
+                      "mode": {
+                        "description": "POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target",
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       }
                     },
                     "required": [
@@ -81344,6 +81463,12 @@
                       },
                       "contentType": {
                         "type": "string"
+                      },
+                      "mode": {
+                        "description": "POSIX st_mode, when set by the uploader. With the S_IFLNK type bits (0o120000), the file is a symlink whose content is the target",
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       }
                     },
                     "required": [
@@ -81720,6 +81845,9 @@
                       "type": {
                         "type": "string",
                         "const": "job"
+                      },
+                      "schedulingTimeoutSeconds": {
+                        "type": "number"
                       },
                       "owner": {
                         "type": "object",
@@ -82193,6 +82321,12 @@
                           }
                         ]
                       },
+                      "schedulingTimeoutSeconds": {
+                        "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 86400
+                      },
                       "attempts": {
                         "default": 1,
                         "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -82442,6 +82576,12 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "schedulingTimeoutSeconds": {
+                        "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 86400
                       },
                       "attempts": {
                         "default": 1,
@@ -82817,6 +82957,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -83403,6 +83546,9 @@
                       "type": "string",
                       "const": "job"
                     },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
+                    },
                     "owner": {
                       "type": "object",
                       "properties": {
@@ -83920,6 +84066,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -84439,6 +84588,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -84987,6 +85139,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -85541,6 +85696,9 @@
                       "type": "string",
                       "const": "job"
                     },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
+                    },
                     "owner": {
                       "type": "object",
                       "properties": {
@@ -85948,6 +86106,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -86197,6 +86361,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -86697,6 +86867,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -87142,6 +87315,9 @@
                               "aliases"
                             ],
                             "additionalProperties": false
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "type": "number"
                           },
                           "resourceGroup": {
                             "type": "object",
@@ -87599,6 +87775,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -87949,6 +88128,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -88612,6 +88794,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -89094,6 +89279,9 @@
                             "aliases"
                           ],
                           "additionalProperties": false
+                        },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
                         },
                         "resourceGroup": {
                           "type": "object",

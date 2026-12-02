@@ -145,6 +145,7 @@ const (
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostOperation OperationName = "APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePost"
 	APIOrganizationsNameSettingsRepositoriesGetOperation                                OperationName = "APIOrganizationsNameSettingsRepositoriesGet"
 	APIOrganizationsNameSettingsTokensGetOperation                                      OperationName = "APIOrganizationsNameSettingsTokensGet"
+	APIOrganizationsNameSettingsTokensPostOperation                                     OperationName = "APIOrganizationsNameSettingsTokensPost"
 	APIOrganizationsNameSocialsGetOperation                                             OperationName = "APIOrganizationsNameSocialsGet"
 	APIPapersGetOperation                                                               OperationName = "APIPapersGet"
 	APIPapersIndexPostOperation                                                         OperationName = "APIPapersIndexPost"

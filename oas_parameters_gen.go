@@ -952,6 +952,11 @@ type APIOrganizationsNameSettingsTokensGetParams struct {
 	Q      OptString `json:",omitempty,omitzero"`
 }
 
+// APIOrganizationsNameSettingsTokensPostParams is parameters of POST /api/organizations/{name}/settings/tokens operation.
+type APIOrganizationsNameSettingsTokensPostParams struct {
+	Name string
+}
+
 // APIOrganizationsNameSocialsGetParams is parameters of GET /api/organizations/{name}/socials operation.
 type APIOrganizationsNameSocialsGetParams struct {
 	Name string

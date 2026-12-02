@@ -20089,9 +20089,15 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) encodeFields(e *jx.Encoder)
 			s.ContentType.Encode(e)
 		}
 	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIBucketsNamespaceRepoPathsInfoPostOKItem = [8]string{
+var jsonFieldsNameOfAPIBucketsNamespaceRepoPathsInfoPostOKItem = [9]string{
 	0: "type",
 	1: "path",
 	2: "size",
@@ -20100,6 +20106,7 @@ var jsonFieldsNameOfAPIBucketsNamespaceRepoPathsInfoPostOKItem = [8]string{
 	5: "mtimeNanos",
 	6: "uploadedAt",
 	7: "contentType",
+	8: "mode",
 }
 
 // Decode decodes APIBucketsNamespaceRepoPathsInfoPostOKItem from json.
@@ -20107,7 +20114,7 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) error
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBucketsNamespaceRepoPathsInfoPostOKItem to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -20195,6 +20202,16 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) error
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"contentType\"")
 			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -20204,8 +20221,9 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) error
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01000011,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -22146,9 +22164,15 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) encodeFields(e *jx.Encoder) {
 			s.ContentType.Encode(e)
 		}
 	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIBucketsNamespaceRepoTreePathGetOKItem = [8]string{
+var jsonFieldsNameOfAPIBucketsNamespaceRepoTreePathGetOKItem = [9]string{
 	0: "type",
 	1: "path",
 	2: "size",
@@ -22157,6 +22181,7 @@ var jsonFieldsNameOfAPIBucketsNamespaceRepoTreePathGetOKItem = [8]string{
 	5: "mtimeNanos",
 	6: "uploadedAt",
 	7: "contentType",
+	8: "mode",
 }
 
 // Decode decodes APIBucketsNamespaceRepoTreePathGetOKItem from json.
@@ -22164,7 +22189,7 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBucketsNamespaceRepoTreePathGetOKItem to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -22252,6 +22277,16 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"contentType\"")
 			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -22261,8 +22296,9 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01000011,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -25563,9 +25599,15 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) encodeFields(e *jx.Encod
 			s.ContentType.Encode(e)
 		}
 	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIContainersNamespaceRepoPathsInfoPostOKItem = [8]string{
+var jsonFieldsNameOfAPIContainersNamespaceRepoPathsInfoPostOKItem = [9]string{
 	0: "type",
 	1: "path",
 	2: "size",
@@ -25574,6 +25616,7 @@ var jsonFieldsNameOfAPIContainersNamespaceRepoPathsInfoPostOKItem = [8]string{
 	5: "mtimeNanos",
 	6: "uploadedAt",
 	7: "contentType",
+	8: "mode",
 }
 
 // Decode decodes APIContainersNamespaceRepoPathsInfoPostOKItem from json.
@@ -25581,7 +25624,7 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) er
 	if s == nil {
 		return errors.New("invalid: unable to decode APIContainersNamespaceRepoPathsInfoPostOKItem to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -25669,6 +25712,16 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) er
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"contentType\"")
 			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -25678,8 +25731,9 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) Decode(d *jx.Decoder) er
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01000011,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -27620,9 +27674,15 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) encodeFields(e *jx.Encoder
 			s.ContentType.Encode(e)
 		}
 	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIContainersNamespaceRepoTreePathGetOKItem = [8]string{
+var jsonFieldsNameOfAPIContainersNamespaceRepoTreePathGetOKItem = [9]string{
 	0: "type",
 	1: "path",
 	2: "size",
@@ -27631,6 +27691,7 @@ var jsonFieldsNameOfAPIContainersNamespaceRepoTreePathGetOKItem = [8]string{
 	5: "mtimeNanos",
 	6: "uploadedAt",
 	7: "contentType",
+	8: "mode",
 }
 
 // Decode decodes APIContainersNamespaceRepoTreePathGetOKItem from json.
@@ -27638,7 +27699,7 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode APIContainersNamespaceRepoTreePathGetOKItem to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -27726,6 +27787,16 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) erro
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"contentType\"")
 			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -27735,8 +27806,9 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) Decode(d *jx.Decoder) erro
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01000011,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -68437,6 +68509,10 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestRevoked
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport:
@@ -68495,6 +68571,10 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSetVolumes
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesRemoveVolumes
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateDevMode
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesSSHAccess
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateHardware
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeSpacesUpdateSleepTime:
@@ -68523,6 +68603,8 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateLabels
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeJobsUpdateExpose
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeJobsSSHAccess
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobCreate
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobDelete:
@@ -100639,6 +100721,266 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemRole) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIOrganizationsNameSettingsTokensGetOKItemRole) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsTokensPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsTokensPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("enforceFineGrained")
+		e.Bool(s.EnforceFineGrained)
+	}
+	{
+		e.FieldStart("requiresApproval")
+		e.Bool(s.RequiresApproval)
+	}
+	{
+		e.FieldStart("requiresRepoScope")
+		e.Bool(s.RequiresRepoScope)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostOK = [3]string{
+	0: "enforceFineGrained",
+	1: "requiresApproval",
+	2: "requiresRepoScope",
+}
+
+// Decode decodes APIOrganizationsNameSettingsTokensPostOK from json.
+func (s *APIOrganizationsNameSettingsTokensPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsTokensPostOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "enforceFineGrained":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.EnforceFineGrained = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"enforceFineGrained\"")
+			}
+		case "requiresApproval":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.RequiresApproval = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresApproval\"")
+			}
+		case "requiresRepoScope":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.RequiresRepoScope = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresRepoScope\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsTokensPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostOK) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsTokensPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsTokensPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsTokensPostReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsTokensPostReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("enforceFineGrained")
+		e.Bool(s.EnforceFineGrained)
+	}
+	{
+		if s.RequiresApproval.Set {
+			e.FieldStart("requiresApproval")
+			s.RequiresApproval.Encode(e)
+		}
+	}
+	{
+		if s.RequiresRepoScope.Set {
+			e.FieldStart("requiresRepoScope")
+			s.RequiresRepoScope.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostReq = [3]string{
+	0: "enforceFineGrained",
+	1: "requiresApproval",
+	2: "requiresRepoScope",
+}
+
+// Decode decodes APIOrganizationsNameSettingsTokensPostReq from json.
+func (s *APIOrganizationsNameSettingsTokensPostReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsTokensPostReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "enforceFineGrained":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.EnforceFineGrained = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"enforceFineGrained\"")
+			}
+		case "requiresApproval":
+			if err := func() error {
+				s.RequiresApproval.Reset()
+				if err := s.RequiresApproval.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresApproval\"")
+			}
+		case "requiresRepoScope":
+			if err := func() error {
+				s.RequiresRepoScope.Reset()
+				if err := s.RequiresRepoScope.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresRepoScope\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsTokensPostReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostReq) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsTokensPostReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsTokensPostReq) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -133188,6 +133530,12 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) encodeFields(e *jx.Encoder) 
 		}
 	}
 	{
+		if s.SchedulingTimeoutSeconds.Set {
+			e.FieldStart("schedulingTimeoutSeconds")
+			s.SchedulingTimeoutSeconds.Encode(e)
+		}
+	}
+	{
 		if s.ResourceGroup.Set {
 			e.FieldStart("resourceGroup")
 			s.ResourceGroup.Encode(e)
@@ -133217,7 +133565,7 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) encodeFields(e *jx.Encoder) 
 	}
 }
 
-var jsonFieldsNameOfAPIScheduledJobsNamespaceGetOKItemJobSpec = [20]string{
+var jsonFieldsNameOfAPIScheduledJobsNamespaceGetOKItemJobSpec = [21]string{
 	0:  "spaceId",
 	1:  "dockerImage",
 	2:  "timeout",
@@ -133234,10 +133582,11 @@ var jsonFieldsNameOfAPIScheduledJobsNamespaceGetOKItemJobSpec = [20]string{
 	13: "volumes",
 	14: "expose",
 	15: "network",
-	16: "resourceGroup",
-	17: "secrets",
-	18: "labels",
-	19: "hfToken",
+	16: "schedulingTimeoutSeconds",
+	17: "resourceGroup",
+	18: "secrets",
+	19: "labels",
+	20: "hfToken",
 }
 
 // Decode decodes APIScheduledJobsNamespaceGetOKItemJobSpec from json.
@@ -133433,6 +133782,16 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) Decode(d *jx.Decoder) error 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"network\"")
+			}
+		case "schedulingTimeoutSeconds":
+			if err := func() error {
+				s.SchedulingTimeoutSeconds.Reset()
+				if err := s.SchedulingTimeoutSeconds.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"schedulingTimeoutSeconds\"")
 			}
 		case "resourceGroup":
 			if err := func() error {
@@ -135634,6 +135993,12 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) encodeFields(e *jx.Encoder)
 		}
 	}
 	{
+		if s.SchedulingTimeoutSeconds.Set {
+			e.FieldStart("schedulingTimeoutSeconds")
+			s.SchedulingTimeoutSeconds.Encode(e)
+		}
+	}
+	{
 		if s.ResourceGroup.Set {
 			e.FieldStart("resourceGroup")
 			s.ResourceGroup.Encode(e)
@@ -135663,7 +136028,7 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) encodeFields(e *jx.Encoder)
 	}
 }
 
-var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdGetOKJobSpec = [20]string{
+var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdGetOKJobSpec = [21]string{
 	0:  "spaceId",
 	1:  "dockerImage",
 	2:  "timeout",
@@ -135680,10 +136045,11 @@ var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdGetOKJobSpec = [20]string{
 	13: "volumes",
 	14: "expose",
 	15: "network",
-	16: "resourceGroup",
-	17: "secrets",
-	18: "labels",
-	19: "hfToken",
+	16: "schedulingTimeoutSeconds",
+	17: "resourceGroup",
+	18: "secrets",
+	19: "labels",
+	20: "hfToken",
 }
 
 // Decode decodes APIScheduledJobsNamespaceJobIdGetOKJobSpec from json.
@@ -135879,6 +136245,16 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) Decode(d *jx.Decoder) error
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"network\"")
+			}
+		case "schedulingTimeoutSeconds":
+			if err := func() error {
+				s.SchedulingTimeoutSeconds.Reset()
+				if err := s.SchedulingTimeoutSeconds.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"schedulingTimeoutSeconds\"")
 			}
 		case "resourceGroup":
 			if err := func() error {
@@ -138080,6 +138456,12 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) encodeFields(e *jx.En
 		}
 	}
 	{
+		if s.SchedulingTimeoutSeconds.Set {
+			e.FieldStart("schedulingTimeoutSeconds")
+			s.SchedulingTimeoutSeconds.Encode(e)
+		}
+	}
+	{
 		if s.ResourceGroup.Set {
 			e.FieldStart("resourceGroup")
 			s.ResourceGroup.Encode(e)
@@ -138109,7 +138491,7 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) encodeFields(e *jx.En
 	}
 }
 
-var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec = [20]string{
+var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec = [21]string{
 	0:  "spaceId",
 	1:  "dockerImage",
 	2:  "timeout",
@@ -138126,10 +138508,11 @@ var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec = [20]strin
 	13: "volumes",
 	14: "expose",
 	15: "network",
-	16: "resourceGroup",
-	17: "secrets",
-	18: "labels",
-	19: "hfToken",
+	16: "schedulingTimeoutSeconds",
+	17: "resourceGroup",
+	18: "secrets",
+	19: "labels",
+	20: "hfToken",
 }
 
 // Decode decodes APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec from json.
@@ -138325,6 +138708,16 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) Decode(d *jx.Decoder)
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"network\"")
+			}
+		case "schedulingTimeoutSeconds":
+			if err := func() error {
+				s.SchedulingTimeoutSeconds.Reset()
+				if err := s.SchedulingTimeoutSeconds.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"schedulingTimeoutSeconds\"")
 			}
 		case "resourceGroup":
 			if err := func() error {
@@ -140676,6 +141069,12 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) encodeFields(e *jx
 		}
 	}
 	{
+		if s.SchedulingTimeoutSeconds.Set {
+			e.FieldStart("schedulingTimeoutSeconds")
+			s.SchedulingTimeoutSeconds.Encode(e)
+		}
+	}
+	{
 		if s.ResourceGroup.Set {
 			e.FieldStart("resourceGroup")
 			s.ResourceGroup.Encode(e)
@@ -140705,7 +141104,7 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) encodeFields(e *jx
 	}
 }
 
-var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec = [20]string{
+var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec = [21]string{
 	0:  "spaceId",
 	1:  "dockerImage",
 	2:  "timeout",
@@ -140722,10 +141121,11 @@ var jsonFieldsNameOfAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec = [20]st
 	13: "volumes",
 	14: "expose",
 	15: "network",
-	16: "resourceGroup",
-	17: "secrets",
-	18: "labels",
-	19: "hfToken",
+	16: "schedulingTimeoutSeconds",
+	17: "resourceGroup",
+	18: "secrets",
+	19: "labels",
+	20: "hfToken",
 }
 
 // Decode decodes APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec from json.
@@ -140921,6 +141321,16 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) Decode(d *jx.Decod
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"network\"")
+			}
+		case "schedulingTimeoutSeconds":
+			if err := func() error {
+				s.SchedulingTimeoutSeconds.Reset()
+				if err := s.SchedulingTimeoutSeconds.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"schedulingTimeoutSeconds\"")
 			}
 		case "resourceGroup":
 			if err := func() error {
@@ -162618,9 +163028,27 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) encodeFields(e *jx.Encoder) {
 		e.FieldStart("uploadedAt")
 		e.Str(s.UploadedAt)
 	}
+	{
+		if s.Mtime.Set {
+			e.FieldStart("mtime")
+			s.Mtime.Encode(e)
+		}
+	}
+	{
+		if s.MtimeNanos.Set {
+			e.FieldStart("mtimeNanos")
+			s.MtimeNanos.Encode(e)
+		}
+	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfBucketsNamespaceRepoResolvePathGetOK = [7]string{
+var jsonFieldsNameOfBucketsNamespaceRepoResolvePathGetOK = [10]string{
 	0: "hash",
 	1: "refreshUrl",
 	2: "reconstructionUrl",
@@ -162628,6 +163056,9 @@ var jsonFieldsNameOfBucketsNamespaceRepoResolvePathGetOK = [7]string{
 	4: "size",
 	5: "contentType",
 	6: "uploadedAt",
+	7: "mtime",
+	8: "mtimeNanos",
+	9: "mode",
 }
 
 // Decode decodes BucketsNamespaceRepoResolvePathGetOK from json.
@@ -162635,7 +163066,7 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode BucketsNamespaceRepoResolvePathGetOK to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -162721,6 +163152,36 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"uploadedAt\"")
 			}
+		case "mtime":
+			if err := func() error {
+				s.Mtime.Reset()
+				if err := s.Mtime.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mtime\"")
+			}
+		case "mtimeNanos":
+			if err := func() error {
+				s.MtimeNanos.Reset()
+				if err := s.MtimeNanos.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mtimeNanos\"")
+			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -162730,8 +163191,9 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01011111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -163050,9 +163512,27 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) encodeFields(e *jx.Encoder) {
 		e.FieldStart("uploadedAt")
 		e.Str(s.UploadedAt)
 	}
+	{
+		if s.Mtime.Set {
+			e.FieldStart("mtime")
+			s.Mtime.Encode(e)
+		}
+	}
+	{
+		if s.MtimeNanos.Set {
+			e.FieldStart("mtimeNanos")
+			s.MtimeNanos.Encode(e)
+		}
+	}
+	{
+		if s.Mode.Set {
+			e.FieldStart("mode")
+			s.Mode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfContainersNamespaceRepoResolvePathGetOK = [7]string{
+var jsonFieldsNameOfContainersNamespaceRepoResolvePathGetOK = [10]string{
 	0: "hash",
 	1: "refreshUrl",
 	2: "reconstructionUrl",
@@ -163060,6 +163540,9 @@ var jsonFieldsNameOfContainersNamespaceRepoResolvePathGetOK = [7]string{
 	4: "size",
 	5: "contentType",
 	6: "uploadedAt",
+	7: "mtime",
+	8: "mtimeNanos",
+	9: "mode",
 }
 
 // Decode decodes ContainersNamespaceRepoResolvePathGetOK from json.
@@ -163067,7 +163550,7 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ContainersNamespaceRepoResolvePathGetOK to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -163153,6 +163636,36 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"uploadedAt\"")
 			}
+		case "mtime":
+			if err := func() error {
+				s.Mtime.Reset()
+				if err := s.Mtime.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mtime\"")
+			}
+		case "mtimeNanos":
+			if err := func() error {
+				s.MtimeNanos.Reset()
+				if err := s.MtimeNanos.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mtimeNanos\"")
+			}
+		case "mode":
+			if err := func() error {
+				s.Mode.Reset()
+				if err := s.Mode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mode\"")
+			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
@@ -163162,8 +163675,9 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b01011111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -174828,6 +175342,39 @@ func (s OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsTokensPostReq as json.
+func (o OptAPIOrganizationsNameSettingsTokensPostReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameSettingsTokensPostReq from json.
+func (o *OptAPIOrganizationsNameSettingsTokensPostReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameSettingsTokensPostReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameSettingsTokensPostReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameSettingsTokensPostReq) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

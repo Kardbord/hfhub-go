@@ -4799,6 +4799,34 @@ func (s *APIBucketsNamespaceRepoPathsInfoPostOKItem) Validate() error {
 			Error: err,
 		})
 	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Int{
+					MinSet:        true,
+					Min:           -9007199254740991,
+					MaxSet:        true,
+					Max:           9007199254740991,
+					MinExclusive:  false,
+					MaxExclusive:  false,
+					MultipleOfSet: false,
+					MultipleOf:    0,
+					Pattern:       nil,
+				}).Validate(int64(value)); err != nil {
+					return errors.Wrap(err, "int")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
@@ -5586,6 +5614,34 @@ func (s *APIBucketsNamespaceRepoTreePathGetOKItem) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "mtimeNanos",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Int{
+					MinSet:        true,
+					Min:           -9007199254740991,
+					MaxSet:        true,
+					Max:           9007199254740991,
+					MinExclusive:  false,
+					MaxExclusive:  false,
+					MultipleOfSet: false,
+					MultipleOf:    0,
+					Pattern:       nil,
+				}).Validate(int64(value)); err != nil {
+					return errors.Wrap(err, "int")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
 			Error: err,
 		})
 	}
@@ -6524,6 +6580,34 @@ func (s *APIContainersNamespaceRepoPathsInfoPostOKItem) Validate() error {
 			Error: err,
 		})
 	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Int{
+					MinSet:        true,
+					Min:           -9007199254740991,
+					MaxSet:        true,
+					Max:           9007199254740991,
+					MinExclusive:  false,
+					MaxExclusive:  false,
+					MultipleOfSet: false,
+					MultipleOf:    0,
+					Pattern:       nil,
+				}).Validate(int64(value)); err != nil {
+					return errors.Wrap(err, "int")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
@@ -7311,6 +7395,34 @@ func (s *APIContainersNamespaceRepoTreePathGetOKItem) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "mtimeNanos",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Int{
+					MinSet:        true,
+					Min:           -9007199254740991,
+					MaxSet:        true,
+					Max:           9007199254740991,
+					MinExclusive:  false,
+					MaxExclusive:  false,
+					MultipleOfSet: false,
+					MultipleOf:    0,
+					Pattern:       nil,
+				}).Validate(int64(value)); err != nil {
+					return errors.Wrap(err, "int")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
 			Error: err,
 		})
 	}
@@ -18034,6 +18146,10 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) Validate() error {
 		return nil
 	case "org.token_approval.authorization_request.denied":
 		return nil
+	case "org.token_repo_scope.enabled":
+		return nil
+	case "org.token_repo_scope.disabled":
+		return nil
 	case "org.audit_log.export":
 		return nil
 	case "org.repo_analytics.export":
@@ -18092,6 +18208,10 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) Validate() error {
 		return nil
 	case "spaces.remove_volumes":
 		return nil
+	case "spaces.update_dev_mode":
+		return nil
+	case "spaces.ssh_access":
+		return nil
 	case "spaces.update_hardware":
 		return nil
 	case "spaces.update_sleep_time":
@@ -18119,6 +18239,8 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) Validate() error {
 	case "jobs.update_labels":
 		return nil
 	case "jobs.update_expose":
+		return nil
+	case "jobs.ssh_access":
 		return nil
 	case "scheduled_job.create":
 		return nil
@@ -35628,6 +35750,24 @@ func (s *APIScheduledJobsNamespaceGetOKItemJobSpec) Validate() error {
 		})
 	}
 	if err := func() error {
+		if value, ok := s.SchedulingTimeoutSeconds.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schedulingTimeoutSeconds",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		if value, ok := s.ResourceGroup.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
@@ -36416,6 +36556,24 @@ func (s *APIScheduledJobsNamespaceJobIdGetOKJobSpec) Validate() error {
 		})
 	}
 	if err := func() error {
+		if value, ok := s.SchedulingTimeoutSeconds.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schedulingTimeoutSeconds",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		if value, ok := s.ResourceGroup.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
@@ -37200,6 +37358,24 @@ func (s *APIScheduledJobsNamespaceJobIdLabelsPutOKJobSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "network",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.SchedulingTimeoutSeconds.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schedulingTimeoutSeconds",
 			Error: err,
 		})
 	}
@@ -38045,6 +38221,24 @@ func (s *APIScheduledJobsNamespaceJobIdSchedulePostOKJobSpec) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "network",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.SchedulingTimeoutSeconds.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schedulingTimeoutSeconds",
 			Error: err,
 		})
 	}
@@ -44226,6 +44420,42 @@ func (s *BucketsNamespaceRepoResolvePathGetOK) Validate() error {
 			Error: err,
 		})
 	}
+	if err := func() error {
+		if value, ok := s.MtimeNanos.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mtimeNanos",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
@@ -44246,6 +44476,42 @@ func (s *ContainersNamespaceRepoResolvePathGetOK) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "size",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.MtimeNanos.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mtimeNanos",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Mode.Get(); ok {
+			if err := func() error {
+				if err := (validate.Float{}).Validate(float64(value)); err != nil {
+					return errors.Wrap(err, "float")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "mode",
 			Error: err,
 		})
 	}
