@@ -3955,6 +3955,11 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) SetFake() {
 	}
 	{
 		{
+			s.Description.SetFake()
+		}
+	}
+	{
+		{
 			s.CdnRegions = nil
 			for i := 0; i < 0; i++ {
 				var elem APIBucketsNamespaceRepoSettingsPutOKCdnRegionsItem
@@ -3993,6 +3998,11 @@ func (s *APIBucketsNamespaceRepoSettingsPutOKCdnRegionsItemRegion) SetFake() {
 
 // SetFake set fake values.
 func (s *APIBucketsNamespaceRepoSettingsPutReq) SetFake() {
+	{
+		{
+			s.Description.SetFake()
+		}
+	}
 	{
 		{
 			s.CdnRegions = nil
@@ -4876,6 +4886,11 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) SetFake() {
 	}
 	{
 		{
+			s.Description.SetFake()
+		}
+	}
+	{
+		{
 			s.CdnRegions = nil
 			for i := 0; i < 0; i++ {
 				var elem APIContainersNamespaceRepoSettingsPutOKCdnRegionsItem
@@ -4914,6 +4929,11 @@ func (s *APIContainersNamespaceRepoSettingsPutOKCdnRegionsItemRegion) SetFake() 
 
 // SetFake set fake values.
 func (s *APIContainersNamespaceRepoSettingsPutReq) SetFake() {
+	{
+		{
+			s.Description.SetFake()
+		}
+	}
 	{
 		{
 			s.CdnRegions = nil
@@ -6532,9 +6552,40 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -6602,9 +6653,40 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -6672,9 +6754,40 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -6742,9 +6855,40 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -6817,9 +6961,40 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -7391,9 +7566,40 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) S
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -7461,9 +7667,40 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -7531,9 +7768,40 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -7601,9 +7869,40 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -7676,9 +7975,40 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -8411,6 +8741,11 @@ func (s *APIJobsHardwareGetOKItem) SetFake() {
 			s.UnitLabel = "string"
 		}
 	}
+	{
+		{
+			s.Availability.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -8450,6 +8785,11 @@ func (s *APIJobsHardwareGetOKItemAcceleratorManufacturer) SetFake() {
 // SetFake set fake values.
 func (s *APIJobsHardwareGetOKItemAcceleratorType) SetFake() {
 	*s = APIJobsHardwareGetOKItemAcceleratorTypeGpu
+}
+
+// SetFake set fake values.
+func (s *APIJobsHardwareGetOKItemAvailability) SetFake() {
+	*s = APIJobsHardwareGetOKItemAvailabilityAvailable
 }
 
 // SetFake set fake values.
@@ -10036,9 +10376,40 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) S
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10106,9 +10477,40 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10176,9 +10578,40 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10246,9 +10679,40 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10321,9 +10785,40 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10895,9 +11390,40 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Set
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -10965,9 +11491,40 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -11035,9 +11592,40 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -11105,9 +11693,40 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -11180,9 +11799,40 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -13837,6 +14487,58 @@ func (s *APIOrganizationsNameResourceGroupsSettingsPostReq) SetFake() {
 // SetFake set fake values.
 func (s *APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) SetFake() {
 	*s = APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreateAdmin
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Role.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) SetFake() {
+	*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Role.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) SetFake() {
+	*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) SetFake() {
+	{
+		{
+			s.Role.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) SetFake() {
+	*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin
 }
 
 // SetFake set fake values.
@@ -17706,6 +18408,147 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotateP
 			s.Last4.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) SetFake() {
+	{
+		{
+			s.App.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Requested.SetFake()
+		}
+	}
+	{
+		{
+			s.Decided.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.ClientId = "string"
+		}
+	}
+	{
+		{
+			s.URL.SetFake()
+		}
+	}
+	{
+		{
+			s.LogoUrl.SetFake()
+		}
+	}
+	{
+		{
+			s.Scope = nil
+			for i := 0; i < 0; i++ {
+				var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem
+				{
+					elem.SetFake()
+				}
+				s.Scope = append(s.Scope, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) SetFake() {
+	*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) SetFake() {
+	{
+		{
+			s.By.SetFake()
+		}
+	}
+	{
+		{
+			s.At = time.Now()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) SetFake() {
+	{
+		{
+			s.By.SetFake()
+		}
+	}
+	{
+		{
+			s.At = time.Now()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) SetFake() {
+	*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending
 }
 
 // SetFake set fake values.
@@ -26016,13 +26859,13 @@ func (s *APISettingsBillingUsageJobsGetOKUsageJobDetailsItem) SetFake() {
 func (s *APISettingsMcpGetOK) SetFake() {
 	{
 		{
-			s.BuiltInTools = nil
+			s.Experimental = nil
 			for i := 0; i < 0; i++ {
 				var elem string
 				{
 					elem = "string"
 				}
-				s.BuiltInTools = append(s.BuiltInTools, elem)
+				s.Experimental = append(s.Experimental, elem)
 			}
 		}
 	}
@@ -26060,6 +26903,90 @@ func (s *APISettingsMcpGetOKSpaceToolsItem) SetFake() {
 	{
 		{
 			s.Subdomain = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISettingsMcpPutOK) SetFake() {
+	{
+		{
+			s.Experimental = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Experimental = append(s.Experimental, elem)
+			}
+		}
+	}
+	{
+		{
+			s.SpaceTools = nil
+			for i := 0; i < 0; i++ {
+				var elem APISettingsMcpPutOKSpaceToolsItem
+				{
+					elem.SetFake()
+				}
+				s.SpaceTools = append(s.SpaceTools, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISettingsMcpPutOKSpaceToolsItem) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Disabled.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISettingsMcpPutReq) SetFake() {
+	{
+		{
+			s.Experimental = nil
+			for i := 0; i < 0; i++ {
+				var elem jx.Raw
+				{
+					elem = []byte("null")
+				}
+				s.Experimental = append(s.Experimental, elem)
+			}
+		}
+	}
+	{
+		{
+			s.SpaceTools = nil
+			for i := 0; i < 0; i++ {
+				var elem APISettingsMcpPutReqSpaceToolsItem
+				{
+					elem.SetFake()
+				}
+				s.SpaceTools = append(s.SpaceTools, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISettingsMcpPutReqSpaceToolsItem) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Disabled.SetFake()
 		}
 	}
 }
@@ -26851,9 +27778,40 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) S
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -26921,9 +27879,40 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -26991,9 +27980,40 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27061,9 +28081,40 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27136,9 +28187,40 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27740,9 +28822,40 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Set
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27810,9 +28923,40 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27880,9 +29024,40 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -27950,9 +29125,40 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -28025,9 +29231,40 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	}
 	{
 		{
+			s.ChatTemplateFindings = nil
+			for i := 0; i < 0; i++ {
+				var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+				{
+					elem.SetFake()
+				}
+				s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+			}
+		}
+	}
+	{
+		{
 			s.Version.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetFake() {
+	{
+		{
+			s.Marker = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) SetFake() {
+	*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
 }
 
 // SetFake set fake values.
@@ -31430,6 +32667,15 @@ func (s *OptAPIDocsSearchFullTextGetOKHitsItemFormatted) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptAPIJobsHardwareGetOKItemAvailability) SetFake() {
+	var elem APIJobsHardwareGetOKItemAvailability
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData) SetFake() {
 	var elem APIKernelsNamespaceRepoGetOKAuthorData
 	{
@@ -31970,6 +33216,15 @@ func (s *OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Se
 }
 
 // SetFake set fake values.
+func (s *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) SetFake() {
+	var elem APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) SetFake() {
 	var elem APIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq
 	{
@@ -32188,6 +33443,33 @@ func (s *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq) Se
 // SetFake set fake values.
 func (s *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) SetFake() {
 	var elem APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) SetFake() {
+	var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetFake() {
+	var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetFake() {
+	var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
 	{
 		elem.SetFake()
 	}
@@ -33691,6 +34973,15 @@ func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostReq) SetFake() {
 // SetFake set fake values.
 func (s *OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) SetFake() {
 	var elem APISettingsBillingPrepaidCreditsPurchaseLinkPostReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPISettingsMcpPutReq) SetFake() {
+	var elem APISettingsMcpPutReq
 	{
 		elem.SetFake()
 	}

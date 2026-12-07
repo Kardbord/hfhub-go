@@ -10323,13 +10323,20 @@ func (s *APIBucketsNamespaceRepoResourceGroupPostReq) SetResourceGroupId(val Nil
 }
 
 type APIBucketsNamespaceRepoSettingsPutOK struct {
-	Private    OptBool                                              `json:"private"`
-	CdnRegions []APIBucketsNamespaceRepoSettingsPutOKCdnRegionsItem `json:"cdnRegions"`
+	Private OptBool `json:"private"`
+	// Free-text description. An empty string removes it.
+	Description OptString                                            `json:"description"`
+	CdnRegions  []APIBucketsNamespaceRepoSettingsPutOKCdnRegionsItem `json:"cdnRegions"`
 }
 
 // GetPrivate returns the value of Private.
 func (s *APIBucketsNamespaceRepoSettingsPutOK) GetPrivate() OptBool {
 	return s.Private
+}
+
+// GetDescription returns the value of Description.
+func (s *APIBucketsNamespaceRepoSettingsPutOK) GetDescription() OptString {
+	return s.Description
 }
 
 // GetCdnRegions returns the value of CdnRegions.
@@ -10340,6 +10347,11 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) GetCdnRegions() []APIBucketsNames
 // SetPrivate sets the value of Private.
 func (s *APIBucketsNamespaceRepoSettingsPutOK) SetPrivate(val OptBool) {
 	s.Private = val
+}
+
+// SetDescription sets the value of Description.
+func (s *APIBucketsNamespaceRepoSettingsPutOK) SetDescription(val OptString) {
+	s.Description = val
 }
 
 // SetCdnRegions sets the value of CdnRegions.
@@ -10455,12 +10467,24 @@ func (s *APIBucketsNamespaceRepoSettingsPutOKCdnRegionsItemRegion) UnmarshalText
 }
 
 type APIBucketsNamespaceRepoSettingsPutReq struct {
-	CdnRegions []APIBucketsNamespaceRepoSettingsPutReqCdnRegionsItem `json:"cdnRegions"`
+	// Free-text description. An empty string removes it.
+	Description OptString                                             `json:"description"`
+	CdnRegions  []APIBucketsNamespaceRepoSettingsPutReqCdnRegionsItem `json:"cdnRegions"`
+}
+
+// GetDescription returns the value of Description.
+func (s *APIBucketsNamespaceRepoSettingsPutReq) GetDescription() OptString {
+	return s.Description
 }
 
 // GetCdnRegions returns the value of CdnRegions.
 func (s *APIBucketsNamespaceRepoSettingsPutReq) GetCdnRegions() []APIBucketsNamespaceRepoSettingsPutReqCdnRegionsItem {
 	return s.CdnRegions
+}
+
+// SetDescription sets the value of Description.
+func (s *APIBucketsNamespaceRepoSettingsPutReq) SetDescription(val OptString) {
+	s.Description = val
 }
 
 // SetCdnRegions sets the value of CdnRegions.
@@ -12852,13 +12876,20 @@ func (s *APIContainersNamespaceRepoResourceGroupPostReq) SetResourceGroupId(val 
 }
 
 type APIContainersNamespaceRepoSettingsPutOK struct {
-	Private    OptBool                                                 `json:"private"`
-	CdnRegions []APIContainersNamespaceRepoSettingsPutOKCdnRegionsItem `json:"cdnRegions"`
+	Private OptBool `json:"private"`
+	// Free-text description. An empty string removes it.
+	Description OptString                                               `json:"description"`
+	CdnRegions  []APIContainersNamespaceRepoSettingsPutOKCdnRegionsItem `json:"cdnRegions"`
 }
 
 // GetPrivate returns the value of Private.
 func (s *APIContainersNamespaceRepoSettingsPutOK) GetPrivate() OptBool {
 	return s.Private
+}
+
+// GetDescription returns the value of Description.
+func (s *APIContainersNamespaceRepoSettingsPutOK) GetDescription() OptString {
+	return s.Description
 }
 
 // GetCdnRegions returns the value of CdnRegions.
@@ -12869,6 +12900,11 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) GetCdnRegions() []APIContainer
 // SetPrivate sets the value of Private.
 func (s *APIContainersNamespaceRepoSettingsPutOK) SetPrivate(val OptBool) {
 	s.Private = val
+}
+
+// SetDescription sets the value of Description.
+func (s *APIContainersNamespaceRepoSettingsPutOK) SetDescription(val OptString) {
+	s.Description = val
 }
 
 // SetCdnRegions sets the value of CdnRegions.
@@ -12984,12 +13020,24 @@ func (s *APIContainersNamespaceRepoSettingsPutOKCdnRegionsItemRegion) UnmarshalT
 }
 
 type APIContainersNamespaceRepoSettingsPutReq struct {
-	CdnRegions []APIContainersNamespaceRepoSettingsPutReqCdnRegionsItem `json:"cdnRegions"`
+	// Free-text description. An empty string removes it.
+	Description OptString                                                `json:"description"`
+	CdnRegions  []APIContainersNamespaceRepoSettingsPutReqCdnRegionsItem `json:"cdnRegions"`
+}
+
+// GetDescription returns the value of Description.
+func (s *APIContainersNamespaceRepoSettingsPutReq) GetDescription() OptString {
+	return s.Description
 }
 
 // GetCdnRegions returns the value of CdnRegions.
 func (s *APIContainersNamespaceRepoSettingsPutReq) GetCdnRegions() []APIContainersNamespaceRepoSettingsPutReqCdnRegionsItem {
 	return s.CdnRegions
+}
+
+// SetDescription sets the value of Description.
+func (s *APIContainersNamespaceRepoSettingsPutReq) SetDescription(val OptString) {
+	s.Description = val
 }
 
 // SetCdnRegions sets the value of CdnRegions.
@@ -17187,12 +17235,13 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) SetVi
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan struct {
-	Status        APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                                 `json:"message"`
-	ReportLink    OptString                                                                                 `json:"reportLink"`
-	ReportLabel   OptString                                                                                 `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                 `json:"version"`
+	Status               APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                        `json:"message"`
+	ReportLink           OptString                                                                                        `json:"reportLink"`
+	ReportLabel          OptString                                                                                        `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                        `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -17218,6 +17267,11 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetPickleImports() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -17250,9 +17304,87 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                              `json:"marker"`
+	Level  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -17416,12 +17548,13 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanS
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan struct {
-	Status        APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                    `json:"message"`
-	ReportLink    OptString                                                                                    `json:"reportLink"`
-	ReportLabel   OptString                                                                                    `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                    `json:"version"`
+	Status               APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                           `json:"message"`
+	ReportLink           OptString                                                                                           `json:"reportLink"`
+	ReportLabel          OptString                                                                                           `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                           `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -17447,6 +17580,11 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -17479,9 +17617,87 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                 `json:"marker"`
+	Level  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -17645,12 +17861,13 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                           `json:"message"`
-	ReportLink    OptString                                                                                           `json:"reportLink"`
-	ReportLabel   OptString                                                                                           `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                           `json:"version"`
+	Status               APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                                  `json:"message"`
+	ReportLink           OptString                                                                                                  `json:"reportLink"`
+	ReportLabel          OptString                                                                                                  `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                                  `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -17676,6 +17893,11 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -17708,9 +17930,87 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                        `json:"marker"`
+	Level  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -17874,12 +18174,13 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                        `json:"message"`
-	ReportLink    OptString                                                                                        `json:"reportLink"`
-	ReportLabel   OptString                                                                                        `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                        `json:"version"`
+	Status               APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                               `json:"message"`
+	ReportLink           OptString                                                                                               `json:"reportLink"`
+	ReportLabel          OptString                                                                                               `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                               `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -17905,6 +18206,11 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -17937,9 +18243,87 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                     `json:"marker"`
+	Level  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -18179,12 +18563,13 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusStatus)
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                         `json:"message"`
-	ReportLink    OptString                                                                                         `json:"reportLink"`
-	ReportLabel   OptString                                                                                         `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                         `json:"version"`
+	Status               APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                                `json:"message"`
+	ReportLink           OptString                                                                                                `json:"reportLink"`
+	ReportLabel          OptString                                                                                                `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                                `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -18210,6 +18595,11 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -18242,9 +18632,87 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                      `json:"marker"`
+	Level  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -19584,12 +20052,13 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) SetViru
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan struct {
-	Status        APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                               `json:"message"`
-	ReportLink    OptString                                                                               `json:"reportLink"`
-	ReportLabel   OptString                                                                               `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                               `json:"version"`
+	Status               APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                      `json:"message"`
+	ReportLink           OptString                                                                                      `json:"reportLink"`
+	ReportLabel          OptString                                                                                      `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                      `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -19615,6 +20084,11 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) G
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetPickleImports() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -19647,9 +20121,87 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) S
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                            `json:"marker"`
+	Level  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -19813,12 +20365,13 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanSta
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan struct {
-	Status        APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                  `json:"message"`
-	ReportLink    OptString                                                                                  `json:"reportLink"`
-	ReportLabel   OptString                                                                                  `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                  `json:"version"`
+	Status               APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                         `json:"message"`
+	ReportLink           OptString                                                                                         `json:"reportLink"`
+	ReportLabel          OptString                                                                                         `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                         `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -19844,6 +20397,11 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -19876,9 +20434,87 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                               `json:"marker"`
+	Level  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -20042,12 +20678,13 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                         `json:"message"`
-	ReportLink    OptString                                                                                         `json:"reportLink"`
-	ReportLabel   OptString                                                                                         `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                         `json:"version"`
+	Status               APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                                `json:"message"`
+	ReportLink           OptString                                                                                                `json:"reportLink"`
+	ReportLabel          OptString                                                                                                `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                                `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -20073,6 +20710,11 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -20105,9 +20747,87 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                      `json:"marker"`
+	Level  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -20271,12 +20991,13 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                      `json:"message"`
-	ReportLink    OptString                                                                                      `json:"reportLink"`
-	ReportLabel   OptString                                                                                      `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                      `json:"version"`
+	Status               APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                             `json:"message"`
+	ReportLink           OptString                                                                                             `json:"reportLink"`
+	ReportLabel          OptString                                                                                             `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                             `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -20302,6 +21023,11 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -20334,9 +21060,87 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                   `json:"marker"`
+	Level  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -20576,12 +21380,13 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusStatus) U
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                       `json:"message"`
-	ReportLink    OptString                                                                                       `json:"reportLink"`
-	ReportLabel   OptString                                                                                       `json:"reportLabel"`
-	PickleImports []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                       `json:"version"`
+	Status               APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                              `json:"message"`
+	ReportLink           OptString                                                                                              `json:"reportLink"`
+	ReportLabel          OptString                                                                                              `json:"reportLabel"`
+	PickleImports        []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                              `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -20607,6 +21412,11 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 // GetPickleImports returns the value of PickleImports.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -20639,9 +21449,87 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                    `json:"marker"`
+	Level  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -22180,6 +23068,7 @@ const (
 	APIDocsSearchGetProductTokenizers           APIDocsSearchGetProduct = "tokenizers"
 	APIDocsSearchGetProductLlmCourse            APIDocsSearchGetProduct = "llm-course"
 	APIDocsSearchGetProductContextCourse        APIDocsSearchGetProduct = "context-course"
+	APIDocsSearchGetProductTrainingAgentsCourse APIDocsSearchGetProduct = "training-agents-course"
 	APIDocsSearchGetProductRoboticsCourse       APIDocsSearchGetProduct = "robotics-course"
 	APIDocsSearchGetProductMcpCourse            APIDocsSearchGetProduct = "mcp-course"
 	APIDocsSearchGetProductSmolCourse           APIDocsSearchGetProduct = "smol-course"
@@ -22246,6 +23135,7 @@ func (APIDocsSearchGetProduct) AllValues() []APIDocsSearchGetProduct {
 		APIDocsSearchGetProductTokenizers,
 		APIDocsSearchGetProductLlmCourse,
 		APIDocsSearchGetProductContextCourse,
+		APIDocsSearchGetProductTrainingAgentsCourse,
 		APIDocsSearchGetProductRoboticsCourse,
 		APIDocsSearchGetProductMcpCourse,
 		APIDocsSearchGetProductSmolCourse,
@@ -22336,6 +23226,8 @@ func (s APIDocsSearchGetProduct) MarshalText() ([]byte, error) {
 	case APIDocsSearchGetProductLlmCourse:
 		return []byte(s), nil
 	case APIDocsSearchGetProductContextCourse:
+		return []byte(s), nil
+	case APIDocsSearchGetProductTrainingAgentsCourse:
 		return []byte(s), nil
 	case APIDocsSearchGetProductRoboticsCourse:
 		return []byte(s), nil
@@ -22490,6 +23382,9 @@ func (s *APIDocsSearchGetProduct) UnmarshalText(data []byte) error {
 		return nil
 	case APIDocsSearchGetProductContextCourse:
 		*s = APIDocsSearchGetProductContextCourse
+		return nil
+	case APIDocsSearchGetProductTrainingAgentsCourse:
+		*s = APIDocsSearchGetProductTrainingAgentsCourse
 		return nil
 	case APIDocsSearchGetProductRoboticsCourse:
 		*s = APIDocsSearchGetProductRoboticsCourse
@@ -23125,6 +24020,48 @@ func (s *APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostPerms) Unmarsha
 	}
 }
 
+// CPU architecture of the job, for `availability`.
+type APIJobsHardwareGetArch string
+
+const (
+	APIJobsHardwareGetArchAmd64 APIJobsHardwareGetArch = "amd64"
+	APIJobsHardwareGetArchArm64 APIJobsHardwareGetArch = "arm64"
+)
+
+// AllValues returns all APIJobsHardwareGetArch values.
+func (APIJobsHardwareGetArch) AllValues() []APIJobsHardwareGetArch {
+	return []APIJobsHardwareGetArch{
+		APIJobsHardwareGetArchAmd64,
+		APIJobsHardwareGetArchArm64,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIJobsHardwareGetArch) MarshalText() ([]byte, error) {
+	switch s {
+	case APIJobsHardwareGetArchAmd64:
+		return []byte(s), nil
+	case APIJobsHardwareGetArchArm64:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIJobsHardwareGetArch) UnmarshalText(data []byte) error {
+	switch APIJobsHardwareGetArch(data) {
+	case APIJobsHardwareGetArchAmd64:
+		*s = APIJobsHardwareGetArchAmd64
+		return nil
+	case APIJobsHardwareGetArchArm64:
+		*s = APIJobsHardwareGetArchArm64
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type APIJobsHardwareGetOKItem struct {
 	Name             string                                 `json:"name"`
 	PrettyName       string                                 `json:"prettyName"`
@@ -23135,6 +24072,8 @@ type APIJobsHardwareGetOKItem struct {
 	UnitCostMicroUSD float64                                `json:"unitCostMicroUSD"`
 	UnitCostUSD      float64                                `json:"unitCostUSD"`
 	UnitLabel        string                                 `json:"unitLabel"`
+	// Whether a job submitted now would get this hardware soon. Absent when unknown.
+	Availability OptAPIJobsHardwareGetOKItemAvailability `json:"availability"`
 }
 
 // GetName returns the value of Name.
@@ -23182,6 +24121,11 @@ func (s *APIJobsHardwareGetOKItem) GetUnitLabel() string {
 	return s.UnitLabel
 }
 
+// GetAvailability returns the value of Availability.
+func (s *APIJobsHardwareGetOKItem) GetAvailability() OptAPIJobsHardwareGetOKItemAvailability {
+	return s.Availability
+}
+
 // SetName sets the value of Name.
 func (s *APIJobsHardwareGetOKItem) SetName(val string) {
 	s.Name = val
@@ -23225,6 +24169,11 @@ func (s *APIJobsHardwareGetOKItem) SetUnitCostUSD(val float64) {
 // SetUnitLabel sets the value of UnitLabel.
 func (s *APIJobsHardwareGetOKItem) SetUnitLabel(val string) {
 	s.UnitLabel = val
+}
+
+// SetAvailability sets the value of Availability.
+func (s *APIJobsHardwareGetOKItem) SetAvailability(val OptAPIJobsHardwareGetOKItemAvailability) {
+	s.Availability = val
 }
 
 type APIJobsHardwareGetOKItemAccelerator struct {
@@ -23361,6 +24310,55 @@ func (s *APIJobsHardwareGetOKItemAcceleratorType) UnmarshalText(data []byte) err
 		return nil
 	case APIJobsHardwareGetOKItemAcceleratorTypeNeuron:
 		*s = APIJobsHardwareGetOKItemAcceleratorTypeNeuron
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Whether a job submitted now would get this hardware soon. Absent when unknown.
+type APIJobsHardwareGetOKItemAvailability string
+
+const (
+	APIJobsHardwareGetOKItemAvailabilityAvailable    APIJobsHardwareGetOKItemAvailability = "available"
+	APIJobsHardwareGetOKItemAvailabilityLow          APIJobsHardwareGetOKItemAvailability = "low"
+	APIJobsHardwareGetOKItemAvailabilityNotAvailable APIJobsHardwareGetOKItemAvailability = "not_available"
+)
+
+// AllValues returns all APIJobsHardwareGetOKItemAvailability values.
+func (APIJobsHardwareGetOKItemAvailability) AllValues() []APIJobsHardwareGetOKItemAvailability {
+	return []APIJobsHardwareGetOKItemAvailability{
+		APIJobsHardwareGetOKItemAvailabilityAvailable,
+		APIJobsHardwareGetOKItemAvailabilityLow,
+		APIJobsHardwareGetOKItemAvailabilityNotAvailable,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIJobsHardwareGetOKItemAvailability) MarshalText() ([]byte, error) {
+	switch s {
+	case APIJobsHardwareGetOKItemAvailabilityAvailable:
+		return []byte(s), nil
+	case APIJobsHardwareGetOKItemAvailabilityLow:
+		return []byte(s), nil
+	case APIJobsHardwareGetOKItemAvailabilityNotAvailable:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIJobsHardwareGetOKItemAvailability) UnmarshalText(data []byte) error {
+	switch APIJobsHardwareGetOKItemAvailability(data) {
+	case APIJobsHardwareGetOKItemAvailabilityAvailable:
+		*s = APIJobsHardwareGetOKItemAvailabilityAvailable
+		return nil
+	case APIJobsHardwareGetOKItemAvailabilityLow:
+		*s = APIJobsHardwareGetOKItemAvailabilityLow
+		return nil
+	case APIJobsHardwareGetOKItemAvailabilityNotAvailable:
+		*s = APIJobsHardwareGetOKItemAvailabilityNotAvailable
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -27742,12 +28740,13 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) SetViru
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan struct {
-	Status        APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                               `json:"message"`
-	ReportLink    OptString                                                                               `json:"reportLink"`
-	ReportLabel   OptString                                                                               `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                               `json:"version"`
+	Status               APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                      `json:"message"`
+	ReportLink           OptString                                                                                      `json:"reportLink"`
+	ReportLabel          OptString                                                                                      `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                      `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -27773,6 +28772,11 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) G
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetPickleImports() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -27805,9 +28809,87 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) S
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                            `json:"marker"`
+	Level  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -27971,12 +29053,13 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanSta
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan struct {
-	Status        APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                  `json:"message"`
-	ReportLink    OptString                                                                                  `json:"reportLink"`
-	ReportLabel   OptString                                                                                  `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                  `json:"version"`
+	Status               APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                         `json:"message"`
+	ReportLink           OptString                                                                                         `json:"reportLink"`
+	ReportLabel          OptString                                                                                         `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                         `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -28002,6 +29085,11 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -28034,9 +29122,87 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                               `json:"marker"`
+	Level  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -28200,12 +29366,13 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                         `json:"message"`
-	ReportLink    OptString                                                                                         `json:"reportLink"`
-	ReportLabel   OptString                                                                                         `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                         `json:"version"`
+	Status               APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                                `json:"message"`
+	ReportLink           OptString                                                                                                `json:"reportLink"`
+	ReportLabel          OptString                                                                                                `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                                `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -28231,6 +29398,11 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -28263,9 +29435,87 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                      `json:"marker"`
+	Level  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -28429,12 +29679,13 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                      `json:"message"`
-	ReportLink    OptString                                                                                      `json:"reportLink"`
-	ReportLabel   OptString                                                                                      `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                      `json:"version"`
+	Status               APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                             `json:"message"`
+	ReportLink           OptString                                                                                             `json:"reportLink"`
+	ReportLabel          OptString                                                                                             `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                             `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -28460,6 +29711,11 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -28492,9 +29748,87 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                   `json:"marker"`
+	Level  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -28734,12 +30068,13 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusStatus) U
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                       `json:"message"`
-	ReportLink    OptString                                                                                       `json:"reportLink"`
-	ReportLabel   OptString                                                                                       `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                       `json:"version"`
+	Status               APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                              `json:"message"`
+	ReportLink           OptString                                                                                              `json:"reportLink"`
+	ReportLabel          OptString                                                                                              `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                              `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -28765,6 +30100,11 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -28797,9 +30137,87 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                    `json:"marker"`
+	Level  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -30139,12 +31557,13 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) SetVirusT
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan struct {
-	Status        APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                             `json:"message"`
-	ReportLink    OptString                                                                             `json:"reportLink"`
-	ReportLabel   OptString                                                                             `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                             `json:"version"`
+	Status               APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                    `json:"message"`
+	ReportLink           OptString                                                                                    `json:"reportLink"`
+	ReportLabel          OptString                                                                                    `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                    `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -30170,6 +31589,11 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Get
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetPickleImports() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -30202,9 +31626,87 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Set
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                          `json:"marker"`
+	Level  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -30368,12 +31870,13 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatu
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan struct {
-	Status        APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                `json:"message"`
-	ReportLink    OptString                                                                                `json:"reportLink"`
-	ReportLabel   OptString                                                                                `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                `json:"version"`
+	Status               APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                       `json:"message"`
+	ReportLink           OptString                                                                                       `json:"reportLink"`
+	ReportLabel          OptString                                                                                       `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                       `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -30399,6 +31902,11 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -30431,9 +31939,87 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                             `json:"marker"`
+	Level  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -30597,12 +32183,13 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanSt
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                       `json:"message"`
-	ReportLink    OptString                                                                                       `json:"reportLink"`
-	ReportLabel   OptString                                                                                       `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                       `json:"version"`
+	Status               APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                              `json:"message"`
+	ReportLink           OptString                                                                                              `json:"reportLink"`
+	ReportLabel          OptString                                                                                              `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                              `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -30628,6 +32215,11 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -30660,9 +32252,87 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                    `json:"marker"`
+	Level  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -30826,12 +32496,13 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                    `json:"message"`
-	ReportLink    OptString                                                                                    `json:"reportLink"`
-	ReportLabel   OptString                                                                                    `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                    `json:"version"`
+	Status               APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                           `json:"message"`
+	ReportLink           OptString                                                                                           `json:"reportLink"`
+	ReportLabel          OptString                                                                                           `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                           `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -30857,6 +32528,11 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -30889,9 +32565,87 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                 `json:"marker"`
+	Level  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -31131,12 +32885,13 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusStatus) Unm
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                     `json:"message"`
-	ReportLink    OptString                                                                                     `json:"reportLink"`
-	ReportLabel   OptString                                                                                     `json:"reportLabel"`
-	PickleImports []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                     `json:"version"`
+	Status               APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                            `json:"message"`
+	ReportLink           OptString                                                                                            `json:"reportLink"`
+	ReportLabel          OptString                                                                                            `json:"reportLabel"`
+	PickleImports        []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                            `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -31162,6 +32917,11 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 // GetPickleImports returns the value of PickleImports.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -31194,9 +32954,87 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                  `json:"marker"`
+	Level  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -33784,6 +35622,11 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied     APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_approval.authorization_request.denied"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled                       APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.enabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled                      APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.disabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled                     APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.enabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled                    APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.disabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested                   APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.requested"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved                    APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.approved"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied                      APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.denied"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport                              APIOrganizationsNameAuditLogExportGetOKItemType = "org.audit_log.export"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport                         APIOrganizationsNameAuditLogExportGetOKItemType = "org.repo_analytics.export"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgBlogAnalyticsExport                         APIOrganizationsNameAuditLogExportGetOKItemType = "org.blog_analytics.export"
@@ -33932,6 +35775,11 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgBlogAnalyticsExport,
@@ -34150,6 +35998,16 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		return []byte(s), nil
@@ -34514,6 +36372,21 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport
@@ -39019,6 +40892,279 @@ func (s *APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Unmar
 		return nil
 	case APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreateRead:
 		*s = APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreateRead
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem struct {
+	// A hex string of 24 characters representing an ObjectId.
+	ID   string                                                                             `json:"id"`
+	Role APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole `json:"role"`
+}
+
+// GetID returns the value of ID.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) GetID() string {
+	return s.ID
+}
+
+// GetRole returns the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) GetRole() APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole {
+	return s.Role
+}
+
+// SetID sets the value of ID.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) SetID(val string) {
+	s.ID = val
+}
+
+// SetRole sets the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) SetRole(val APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) {
+	s.Role = val
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole string
+
+const (
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "admin"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "write"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "contributor"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead        APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "read"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess    APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "no_access"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit     APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole = "inherit"
+)
+
+// AllValues returns all APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole values.
+func (APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) AllValues() []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole {
+	return []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole{
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) UnmarshalText(data []byte) error {
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole(data) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem struct {
+	// A hex string of 24 characters representing an ObjectId.
+	ID   string                                                                          `json:"id"`
+	Role APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole `json:"role"`
+}
+
+// GetID returns the value of ID.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) GetID() string {
+	return s.ID
+}
+
+// GetRole returns the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) GetRole() APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole {
+	return s.Role
+}
+
+// SetID sets the value of ID.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) SetID(val string) {
+	s.ID = val
+}
+
+// SetRole sets the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) SetRole(val APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) {
+	s.Role = val
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole string
+
+const (
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "admin"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "write"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "contributor"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead        APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "read"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess    APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "no_access"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit     APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole = "inherit"
+)
+
+// AllValues returns all APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole values.
+func (APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) AllValues() []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole {
+	return []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole{
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) UnmarshalText(data []byte) error {
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole(data) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq struct {
+	Role APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole `json:"role"`
+}
+
+// GetRole returns the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) GetRole() APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole {
+	return s.Role
+}
+
+// SetRole sets the value of Role.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) SetRole(val APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) {
+	s.Role = val
+}
+
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole string
+
+const (
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "admin"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite       APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "write"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "contributor"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead        APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "read"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess    APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "no_access"
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit     APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole = "inherit"
+)
+
+// AllValues returns all APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole values.
+func (APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) AllValues() []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole {
+	return []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole{
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess,
+		APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) MarshalText() ([]byte, error) {
+	switch s {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess:
+		return []byte(s), nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) UnmarshalText(data []byte) error {
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole(data) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess
+		return nil
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -47140,6 +49286,564 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotateP
 	s.Last4 = val
 }
 
+// APIOrganizationsNameSettingsOAuthAppsGetOKHeaders wraps []APIOrganizationsNameSettingsOAuthAppsGetOKItem with response headers.
+type APIOrganizationsNameSettingsOAuthAppsGetOKHeaders struct {
+	Link     OptString
+	Response []APIOrganizationsNameSettingsOAuthAppsGetOKItem
+}
+
+// GetLink returns the value of Link.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders) GetLink() OptString {
+	return s.Link
+}
+
+// GetResponse returns the value of Response.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders) GetResponse() []APIOrganizationsNameSettingsOAuthAppsGetOKItem {
+	return s.Response
+}
+
+// SetLink sets the value of Link.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders) SetLink(val OptString) {
+	s.Link = val
+}
+
+// SetResponse sets the value of Response.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders) SetResponse(val []APIOrganizationsNameSettingsOAuthAppsGetOKItem) {
+	s.Response = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItem struct {
+	App       APIOrganizationsNameSettingsOAuthAppsGetOKItemApp        `json:"app"`
+	Status    APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus     `json:"status"`
+	Requested APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested  `json:"requested"`
+	Decided   OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided `json:"decided"`
+}
+
+// GetApp returns the value of App.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) GetApp() APIOrganizationsNameSettingsOAuthAppsGetOKItemApp {
+	return s.App
+}
+
+// GetStatus returns the value of Status.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) GetStatus() APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus {
+	return s.Status
+}
+
+// GetRequested returns the value of Requested.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) GetRequested() APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested {
+	return s.Requested
+}
+
+// GetDecided returns the value of Decided.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) GetDecided() OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided {
+	return s.Decided
+}
+
+// SetApp sets the value of App.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) SetApp(val APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) {
+	s.App = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) SetStatus(val APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) {
+	s.Status = val
+}
+
+// SetRequested sets the value of Requested.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) SetRequested(val APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) {
+	s.Requested = val
+}
+
+// SetDecided sets the value of Decided.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) SetDecided(val OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) {
+	s.Decided = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemApp struct {
+	// A hex string of 24 characters representing an ObjectId.
+	ID       string    `json:"id"`
+	Name     OptString `json:"name"`
+	ClientId string    `json:"clientId"`
+	URL      OptString `json:"url"`
+	LogoUrl  OptString `json:"logoUrl"`
+	// Scopes the app can ask members for.
+	Scope []APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem `json:"scope"`
+}
+
+// GetID returns the value of ID.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetName() OptString {
+	return s.Name
+}
+
+// GetClientId returns the value of ClientId.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetClientId() string {
+	return s.ClientId
+}
+
+// GetURL returns the value of URL.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetURL() OptString {
+	return s.URL
+}
+
+// GetLogoUrl returns the value of LogoUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetLogoUrl() OptString {
+	return s.LogoUrl
+}
+
+// GetScope returns the value of Scope.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) GetScope() []APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem {
+	return s.Scope
+}
+
+// SetID sets the value of ID.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetClientId sets the value of ClientId.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetClientId(val string) {
+	s.ClientId = val
+}
+
+// SetURL sets the value of URL.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetURL(val OptString) {
+	s.URL = val
+}
+
+// SetLogoUrl sets the value of LogoUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetLogoUrl(val OptString) {
+	s.LogoUrl = val
+}
+
+// SetScope sets the value of Scope.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) SetScope(val []APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) {
+	s.Scope = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem string
+
+const (
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid                APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "openid"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile               APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "profile"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail                 APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "email"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos             APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos            APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "gated-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos     APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "request-gated-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos       APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "contribute-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos            APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos           APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "manage-repos"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "manage-repos:containers"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp               APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-mcp"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections       APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-collections"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections      APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-collections"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions      APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-discussions"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling           APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-billing"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships       APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-memberships"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI          APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "inference-api"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs                  APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "jobs"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints         APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-endpoints"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints        APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-endpoints"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks              APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "webhooks"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity   APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-network-security"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity  APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-network-security"
+)
+
+// AllValues returns all APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem values.
+func (APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) AllValues() []APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem {
+	return []APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem{
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) MarshalText() ([]byte, error) {
+	switch s {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) UnmarshalText(data []byte) error {
+	switch APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem(data) {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided struct {
+	// Unset if the user was deleted.
+	By OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy `json:"by"`
+	At time.Time                                                  `json:"at"`
+}
+
+// GetBy returns the value of By.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) GetBy() OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy {
+	return s.By
+}
+
+// GetAt returns the value of At.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) GetAt() time.Time {
+	return s.At
+}
+
+// SetBy sets the value of By.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) SetBy(val OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) {
+	s.By = val
+}
+
+// SetAt sets the value of At.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) SetAt(val time.Time) {
+	s.At = val
+}
+
+// Unset if the user was deleted.
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested struct {
+	// Unset if the user was deleted.
+	By OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy `json:"by"`
+	At time.Time                                                    `json:"at"`
+}
+
+// GetBy returns the value of By.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) GetBy() OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy {
+	return s.By
+}
+
+// GetAt returns the value of At.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) GetAt() time.Time {
+	return s.At
+}
+
+// SetBy sets the value of By.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) SetBy(val OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) {
+	s.By = val
+}
+
+// SetAt sets the value of At.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) SetAt(val time.Time) {
+	s.At = val
+}
+
+// Unset if the user was deleted.
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus string
+
+const (
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending  APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus = "pending"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus = "approved"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied   APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus = "denied"
+)
+
+// AllValues returns all APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus values.
+func (APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) AllValues() []APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus {
+	return []APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus{
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) UnmarshalText(data []byte) error {
+	switch APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus(data) {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders wraps string with response headers.
+type APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders struct {
+	ContentDisposition OptString
+	Response           string
+}
+
+// GetContentDisposition returns the value of ContentDisposition.
+func (s *APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders) GetContentDisposition() OptString {
+	return s.ContentDisposition
+}
+
+// GetResponse returns the value of Response.
+func (s *APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders) GetResponse() string {
+	return s.Response
+}
+
+// SetContentDisposition sets the value of ContentDisposition.
+func (s *APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders) SetContentDisposition(val OptString) {
+	s.ContentDisposition = val
+}
+
+// SetResponse sets the value of Response.
+func (s *APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders) SetResponse(val string) {
+	s.Response = val
+}
+
+// APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders wraps string with response headers.
+type APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders struct {
+	ContentDisposition OptString
+	Response           string
+}
+
+// GetContentDisposition returns the value of ContentDisposition.
+func (s *APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders) GetContentDisposition() OptString {
+	return s.ContentDisposition
+}
+
+// GetResponse returns the value of Response.
+func (s *APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders) GetResponse() string {
+	return s.Response
+}
+
+// SetContentDisposition sets the value of ContentDisposition.
+func (s *APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders) SetContentDisposition(val OptString) {
+	s.ContentDisposition = val
+}
+
+// SetResponse sets the value of Response.
+func (s *APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders) SetResponse(val string) {
+	s.Response = val
+}
+
 // Sort direction (default: desc).
 type APIOrganizationsNameSettingsRepositoriesGetDirection string
 
@@ -48020,6 +50724,7 @@ const (
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgMembersWrite                APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.members.write"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityRead         APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.networkSecurity.read"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite        APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.networkSecurity.write"
+	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite              APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.oauthApps.write"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead               APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.analytics.read"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgReposRead                   APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.repos.read"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAuditLogWrite               APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "org.auditLog.write"
@@ -48108,6 +50813,7 @@ func (APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermission
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgMembersWrite,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityRead,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite,
+		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgReposRead,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAuditLogWrite,
@@ -48260,6 +50966,8 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissi
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityRead:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead:
 		return []byte(s), nil
@@ -48498,6 +51206,9 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 		return nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite
+		return nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite
 		return nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead
@@ -70150,13 +72861,13 @@ func (s *APISettingsBillingUsageJobsGetOKUsageJobDetailsItem) SetCompletedAt(val
 }
 
 type APISettingsMcpGetOK struct {
-	BuiltInTools []string                            `json:"builtInTools"`
+	Experimental []string                            `json:"experimental"`
 	SpaceTools   []APISettingsMcpGetOKSpaceToolsItem `json:"spaceTools"`
 }
 
-// GetBuiltInTools returns the value of BuiltInTools.
-func (s *APISettingsMcpGetOK) GetBuiltInTools() []string {
-	return s.BuiltInTools
+// GetExperimental returns the value of Experimental.
+func (s *APISettingsMcpGetOK) GetExperimental() []string {
+	return s.Experimental
 }
 
 // GetSpaceTools returns the value of SpaceTools.
@@ -70164,9 +72875,9 @@ func (s *APISettingsMcpGetOK) GetSpaceTools() []APISettingsMcpGetOKSpaceToolsIte
 	return s.SpaceTools
 }
 
-// SetBuiltInTools sets the value of BuiltInTools.
-func (s *APISettingsMcpGetOK) SetBuiltInTools(val []string) {
-	s.BuiltInTools = val
+// SetExperimental sets the value of Experimental.
+func (s *APISettingsMcpGetOK) SetExperimental(val []string) {
+	s.Experimental = val
 }
 
 // SetSpaceTools sets the value of SpaceTools.
@@ -70219,6 +72930,106 @@ func (s *APISettingsMcpGetOKSpaceToolsItem) SetEmoji(val string) {
 // SetSubdomain sets the value of Subdomain.
 func (s *APISettingsMcpGetOKSpaceToolsItem) SetSubdomain(val string) {
 	s.Subdomain = val
+}
+
+type APISettingsMcpPutOK struct {
+	Experimental []string                            `json:"experimental"`
+	SpaceTools   []APISettingsMcpPutOKSpaceToolsItem `json:"spaceTools"`
+}
+
+// GetExperimental returns the value of Experimental.
+func (s *APISettingsMcpPutOK) GetExperimental() []string {
+	return s.Experimental
+}
+
+// GetSpaceTools returns the value of SpaceTools.
+func (s *APISettingsMcpPutOK) GetSpaceTools() []APISettingsMcpPutOKSpaceToolsItem {
+	return s.SpaceTools
+}
+
+// SetExperimental sets the value of Experimental.
+func (s *APISettingsMcpPutOK) SetExperimental(val []string) {
+	s.Experimental = val
+}
+
+// SetSpaceTools sets the value of SpaceTools.
+func (s *APISettingsMcpPutOK) SetSpaceTools(val []APISettingsMcpPutOKSpaceToolsItem) {
+	s.SpaceTools = val
+}
+
+type APISettingsMcpPutOKSpaceToolsItem struct {
+	ID       string  `json:"_id"`
+	Disabled OptBool `json:"disabled"`
+}
+
+// GetID returns the value of ID.
+func (s *APISettingsMcpPutOKSpaceToolsItem) GetID() string {
+	return s.ID
+}
+
+// GetDisabled returns the value of Disabled.
+func (s *APISettingsMcpPutOKSpaceToolsItem) GetDisabled() OptBool {
+	return s.Disabled
+}
+
+// SetID sets the value of ID.
+func (s *APISettingsMcpPutOKSpaceToolsItem) SetID(val string) {
+	s.ID = val
+}
+
+// SetDisabled sets the value of Disabled.
+func (s *APISettingsMcpPutOKSpaceToolsItem) SetDisabled(val OptBool) {
+	s.Disabled = val
+}
+
+type APISettingsMcpPutReq struct {
+	Experimental []jx.Raw                             `json:"experimental"`
+	SpaceTools   []APISettingsMcpPutReqSpaceToolsItem `json:"spaceTools"`
+}
+
+// GetExperimental returns the value of Experimental.
+func (s *APISettingsMcpPutReq) GetExperimental() []jx.Raw {
+	return s.Experimental
+}
+
+// GetSpaceTools returns the value of SpaceTools.
+func (s *APISettingsMcpPutReq) GetSpaceTools() []APISettingsMcpPutReqSpaceToolsItem {
+	return s.SpaceTools
+}
+
+// SetExperimental sets the value of Experimental.
+func (s *APISettingsMcpPutReq) SetExperimental(val []jx.Raw) {
+	s.Experimental = val
+}
+
+// SetSpaceTools sets the value of SpaceTools.
+func (s *APISettingsMcpPutReq) SetSpaceTools(val []APISettingsMcpPutReqSpaceToolsItem) {
+	s.SpaceTools = val
+}
+
+type APISettingsMcpPutReqSpaceToolsItem struct {
+	ID       string  `json:"_id"`
+	Disabled OptBool `json:"disabled"`
+}
+
+// GetID returns the value of ID.
+func (s *APISettingsMcpPutReqSpaceToolsItem) GetID() string {
+	return s.ID
+}
+
+// GetDisabled returns the value of Disabled.
+func (s *APISettingsMcpPutReqSpaceToolsItem) GetDisabled() OptBool {
+	return s.Disabled
+}
+
+// SetID sets the value of ID.
+func (s *APISettingsMcpPutReqSpaceToolsItem) SetID(val string) {
+	s.ID = val
+}
+
+// SetDisabled sets the value of Disabled.
+func (s *APISettingsMcpPutReqSpaceToolsItem) SetDisabled(val OptBool) {
+	s.Disabled = val
 }
 
 type APISettingsPapersClaimPostOK struct {
@@ -72322,12 +75133,13 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) SetViru
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan struct {
-	Status        APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                               `json:"message"`
-	ReportLink    OptString                                                                               `json:"reportLink"`
-	ReportLabel   OptString                                                                               `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                               `json:"version"`
+	Status               APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                      `json:"message"`
+	ReportLink           OptString                                                                                      `json:"reportLink"`
+	ReportLabel          OptString                                                                                      `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                      `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -72353,6 +75165,11 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) G
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetPickleImports() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -72385,9 +75202,87 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) S
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                            `json:"marker"`
+	Level  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -72551,12 +75446,13 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanSta
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan struct {
-	Status        APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                  `json:"message"`
-	ReportLink    OptString                                                                                  `json:"reportLink"`
-	ReportLabel   OptString                                                                                  `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                  `json:"version"`
+	Status               APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                         `json:"message"`
+	ReportLink           OptString                                                                                         `json:"reportLink"`
+	ReportLabel          OptString                                                                                         `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                         `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -72582,6 +75478,11 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -72614,9 +75515,87 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                               `json:"marker"`
+	Level  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -72780,12 +75759,13 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                         `json:"message"`
-	ReportLink    OptString                                                                                         `json:"reportLink"`
-	ReportLabel   OptString                                                                                         `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                         `json:"version"`
+	Status               APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                                `json:"message"`
+	ReportLink           OptString                                                                                                `json:"reportLink"`
+	ReportLabel          OptString                                                                                                `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                                `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -72811,6 +75791,11 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -72843,9 +75828,87 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                      `json:"marker"`
+	Level  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -73009,12 +76072,13 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                      `json:"message"`
-	ReportLink    OptString                                                                                      `json:"reportLink"`
-	ReportLabel   OptString                                                                                      `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                      `json:"version"`
+	Status               APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                             `json:"message"`
+	ReportLink           OptString                                                                                             `json:"reportLink"`
+	ReportLabel          OptString                                                                                             `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                             `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -73040,6 +76104,11 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -73072,9 +76141,87 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                   `json:"marker"`
+	Level  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -73314,12 +76461,13 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusStatus) U
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                       `json:"message"`
-	ReportLink    OptString                                                                                       `json:"reportLink"`
-	ReportLabel   OptString                                                                                       `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                       `json:"version"`
+	Status               APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                              `json:"message"`
+	ReportLink           OptString                                                                                              `json:"reportLink"`
+	ReportLabel          OptString                                                                                              `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                              `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -73345,6 +76493,11 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -73377,9 +76530,87 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                    `json:"marker"`
+	Level  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -74766,12 +77997,13 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) SetVirusT
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan struct {
-	Status        APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus              `json:"status"`
-	Message       OptString                                                                             `json:"message"`
-	ReportLink    OptString                                                                             `json:"reportLink"`
-	ReportLabel   OptString                                                                             `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                             `json:"version"`
+	Status               APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatus                     `json:"status"`
+	Message              OptString                                                                                    `json:"message"`
+	ReportLink           OptString                                                                                    `json:"reportLink"`
+	ReportLabel          OptString                                                                                    `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                    `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -74797,6 +78029,11 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Get
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetPickleImports() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) GetChatTemplateFindings() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -74829,9 +78066,87 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Set
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem struct {
+	Marker string                                                                                          `json:"marker"`
+	Level  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem struct {
@@ -74995,12 +78310,13 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanStatu
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan struct {
-	Status        APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus              `json:"status"`
-	Message       OptString                                                                                `json:"message"`
-	ReportLink    OptString                                                                                `json:"reportLink"`
-	ReportLabel   OptString                                                                                `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                `json:"version"`
+	Status               APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanStatus                     `json:"status"`
+	Message              OptString                                                                                       `json:"message"`
+	ReportLink           OptString                                                                                       `json:"reportLink"`
+	ReportLabel          OptString                                                                                       `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                       `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -75026,6 +78342,11 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetPickleImports() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) GetChatTemplateFindings() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -75058,9 +78379,87 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem struct {
+	Marker string                                                                                             `json:"marker"`
+	Level  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem struct {
@@ -75224,12 +78623,13 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanSt
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan struct {
-	Status        APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus              `json:"status"`
-	Message       OptString                                                                                       `json:"message"`
-	ReportLink    OptString                                                                                       `json:"reportLink"`
-	ReportLabel   OptString                                                                                       `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                       `json:"version"`
+	Status               APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanStatus                     `json:"status"`
+	Message              OptString                                                                                              `json:"message"`
+	ReportLink           OptString                                                                                              `json:"reportLink"`
+	ReportLabel          OptString                                                                                              `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                              `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -75255,6 +78655,11 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetPickleImports() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) GetChatTemplateFindings() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -75287,9 +78692,87 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                    `json:"marker"`
+	Level  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem struct {
@@ -75453,12 +78936,13 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan struct {
-	Status        APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus              `json:"status"`
-	Message       OptString                                                                                    `json:"message"`
-	ReportLink    OptString                                                                                    `json:"reportLink"`
-	ReportLabel   OptString                                                                                    `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                    `json:"version"`
+	Status               APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanStatus                     `json:"status"`
+	Message              OptString                                                                                           `json:"message"`
+	ReportLink           OptString                                                                                           `json:"reportLink"`
+	ReportLabel          OptString                                                                                           `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                           `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -75484,6 +78968,11 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetPickleImports() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) GetChatTemplateFindings() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -75516,9 +79005,87 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                 `json:"marker"`
+	Level  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem struct {
@@ -75758,12 +79325,13 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusStatus) Unm
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan struct {
-	Status        APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus              `json:"status"`
-	Message       OptString                                                                                     `json:"message"`
-	ReportLink    OptString                                                                                     `json:"reportLink"`
-	ReportLabel   OptString                                                                                     `json:"reportLabel"`
-	PickleImports []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem `json:"pickleImports"`
-	Version       OptString                                                                                     `json:"version"`
+	Status               APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanStatus                     `json:"status"`
+	Message              OptString                                                                                            `json:"message"`
+	ReportLink           OptString                                                                                            `json:"reportLink"`
+	ReportLabel          OptString                                                                                            `json:"reportLabel"`
+	PickleImports        []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem        `json:"pickleImports"`
+	ChatTemplateFindings []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem `json:"chatTemplateFindings"`
+	Version              OptString                                                                                            `json:"version"`
 }
 
 // GetStatus returns the value of Status.
@@ -75789,6 +79357,11 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 // GetPickleImports returns the value of PickleImports.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetPickleImports() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem {
 	return s.PickleImports
+}
+
+// GetChatTemplateFindings returns the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) GetChatTemplateFindings() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+	return s.ChatTemplateFindings
 }
 
 // GetVersion returns the value of Version.
@@ -75821,9 +79394,87 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	s.PickleImports = val
 }
 
+// SetChatTemplateFindings sets the value of ChatTemplateFindings.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetChatTemplateFindings(val []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+	s.ChatTemplateFindings = val
+}
+
 // SetVersion sets the value of Version.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) SetVersion(val OptString) {
 	s.Version = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem struct {
+	Marker string                                                                                                  `json:"marker"`
+	Level  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel `json:"level"`
+}
+
+// GetMarker returns the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetMarker() string {
+	return s.Marker
+}
+
+// GetLevel returns the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) GetLevel() APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return s.Level
+}
+
+// SetMarker sets the value of Marker.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetMarker(val string) {
+	s.Marker = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) SetLevel(val APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) {
+	s.Level = val
+}
+
+type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel string
+
+const (
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "innocuous"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "suspicious"
+	APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous  APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel = "dangerous"
+)
+
+// AllValues returns all APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel values.
+func (APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) AllValues() []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel {
+	return []APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel{
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious,
+		APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalText() ([]byte, error) {
+	switch s {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalText(data []byte) error {
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(data) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+		return nil
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem struct {
@@ -78962,11 +82613,12 @@ func (s *APIWhoamiV2GetOK0OrgsItemRoleInOrg) UnmarshalText(data []byte) error {
 type APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem string
 
 const (
-	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemMfa          APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "mfa"
-	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemTokenPolicy  APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "token-policy"
-	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemTokenRevoked APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "token-revoked"
-	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemSSO          APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "sso"
-	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP           APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "ip"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemMfa            APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "mfa"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemTokenPolicy    APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "token-policy"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemTokenRevoked   APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "token-revoked"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemSSO            APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "sso"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP             APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "ip"
+	APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem = "oauth-app-policy"
 )
 
 // AllValues returns all APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem values.
@@ -78977,6 +82629,7 @@ func (APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem) AllValues() []APIWhoami
 		APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemTokenRevoked,
 		APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemSSO,
 		APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP,
+		APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy,
 	}
 }
 
@@ -78992,6 +82645,8 @@ func (s APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem) MarshalText() ([]byte
 	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemSSO:
 		return []byte(s), nil
 	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP:
+		return []byte(s), nil
+	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -79015,6 +82670,9 @@ func (s *APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem) UnmarshalText(data [
 		return nil
 	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP:
 		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP
+		return nil
+	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -81088,11 +84746,12 @@ func (s *OAuthUserinfoGetOKOrgsItemRoleInOrg) UnmarshalText(data []byte) error {
 type OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem string
 
 const (
-	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemMfa          OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "mfa"
-	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemTokenPolicy  OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "token-policy"
-	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemTokenRevoked OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "token-revoked"
-	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemSSO          OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "sso"
-	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP           OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "ip"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemMfa            OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "mfa"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemTokenPolicy    OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "token-policy"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemTokenRevoked   OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "token-revoked"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemSSO            OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "sso"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP             OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "ip"
+	OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem = "oauth-app-policy"
 )
 
 // AllValues returns all OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem values.
@@ -81103,6 +84762,7 @@ func (OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem) AllValues() []OAuthUse
 		OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemTokenRevoked,
 		OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemSSO,
 		OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP,
+		OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy,
 	}
 }
 
@@ -81118,6 +84778,8 @@ func (s OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem) MarshalText() ([]byt
 	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemSSO:
 		return []byte(s), nil
 	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP:
+		return []byte(s), nil
+	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -81141,6 +84803,9 @@ func (s *OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem) UnmarshalText(data 
 		return nil
 	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP:
 		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP
+		return nil
+	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -81789,11 +85454,12 @@ func (s *OAuthUserinfoPostOKOrgsItemRoleInOrg) UnmarshalText(data []byte) error 
 type OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem string
 
 const (
-	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemMfa          OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "mfa"
-	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemTokenPolicy  OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "token-policy"
-	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemTokenRevoked OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "token-revoked"
-	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemSSO          OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "sso"
-	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP           OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "ip"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemMfa            OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "mfa"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemTokenPolicy    OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "token-policy"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemTokenRevoked   OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "token-revoked"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemSSO            OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "sso"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP             OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "ip"
+	OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem = "oauth-app-policy"
 )
 
 // AllValues returns all OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem values.
@@ -81804,6 +85470,7 @@ func (OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem) AllValues() []OAuthUs
 		OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemTokenRevoked,
 		OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemSSO,
 		OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP,
+		OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy,
 	}
 }
 
@@ -81819,6 +85486,8 @@ func (s OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem) MarshalText() ([]by
 	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemSSO:
 		return []byte(s), nil
 	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP:
+		return []byte(s), nil
+	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -81842,6 +85511,9 @@ func (s *OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem) UnmarshalText(data
 		return nil
 	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP:
 		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP
+		return nil
+	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -88462,6 +92134,98 @@ func (o OptAPIDocsSearchGetProduct) Or(d APIDocsSearchGetProduct) APIDocsSearchG
 	return d
 }
 
+// NewOptAPIJobsHardwareGetArch returns new OptAPIJobsHardwareGetArch with value set to v.
+func NewOptAPIJobsHardwareGetArch(v APIJobsHardwareGetArch) OptAPIJobsHardwareGetArch {
+	return OptAPIJobsHardwareGetArch{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIJobsHardwareGetArch is optional APIJobsHardwareGetArch.
+type OptAPIJobsHardwareGetArch struct {
+	Value APIJobsHardwareGetArch
+	Set   bool
+}
+
+// IsSet returns true if OptAPIJobsHardwareGetArch was set.
+func (o OptAPIJobsHardwareGetArch) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIJobsHardwareGetArch) Reset() {
+	var v APIJobsHardwareGetArch
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIJobsHardwareGetArch) SetTo(v APIJobsHardwareGetArch) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIJobsHardwareGetArch) Get() (v APIJobsHardwareGetArch, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIJobsHardwareGetArch) Or(d APIJobsHardwareGetArch) APIJobsHardwareGetArch {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIJobsHardwareGetOKItemAvailability returns new OptAPIJobsHardwareGetOKItemAvailability with value set to v.
+func NewOptAPIJobsHardwareGetOKItemAvailability(v APIJobsHardwareGetOKItemAvailability) OptAPIJobsHardwareGetOKItemAvailability {
+	return OptAPIJobsHardwareGetOKItemAvailability{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIJobsHardwareGetOKItemAvailability is optional APIJobsHardwareGetOKItemAvailability.
+type OptAPIJobsHardwareGetOKItemAvailability struct {
+	Value APIJobsHardwareGetOKItemAvailability
+	Set   bool
+}
+
+// IsSet returns true if OptAPIJobsHardwareGetOKItemAvailability was set.
+func (o OptAPIJobsHardwareGetOKItemAvailability) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIJobsHardwareGetOKItemAvailability) Reset() {
+	var v APIJobsHardwareGetOKItemAvailability
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIJobsHardwareGetOKItemAvailability) SetTo(v APIJobsHardwareGetOKItemAvailability) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIJobsHardwareGetOKItemAvailability) Get() (v APIJobsHardwareGetOKItemAvailability, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIJobsHardwareGetOKItemAvailability) Or(d APIJobsHardwareGetOKItemAvailability) APIJobsHardwareGetOKItemAvailability {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIJobsNamespaceCountGetStage returns new OptAPIJobsNamespaceCountGetStage with value set to v.
 func NewOptAPIJobsNamespaceCountGetStage(v APIJobsNamespaceCountGetStage) OptAPIJobsNamespaceCountGetStage {
 	return OptAPIJobsNamespaceCountGetStage{
@@ -91588,6 +95352,54 @@ func (o OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Or(
 	return d
 }
 
+// NewOptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq returns new OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq with value set to v.
+func NewOptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq(v APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq {
+	return OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq is optional APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq.
+type OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq struct {
+	Value APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq was set.
+func (o OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Reset() {
+	var v APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) SetTo(v APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Get() (v APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Or(d APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq returns new OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq with value set to v.
 func NewOptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq(v APIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq {
 	return OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq{
@@ -92752,6 +96564,144 @@ func (o OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatch
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) Or(d APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided returns new OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided with value set to v.
+func NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided(v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided {
+	return OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided is optional APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided.
+type OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided struct {
+	Value APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Reset() {
+	var v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) SetTo(v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Get() (v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Or(d APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy returns new OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy with value set to v.
+func NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy(v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy {
+	return OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy is optional APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy.
+type OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy struct {
+	Value APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Reset() {
+	var v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetTo(v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Get() (v APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Or(d APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy returns new OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy with value set to v.
+func NewOptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy(v APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy {
+	return OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy is optional APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy.
+type OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy struct {
+	Value APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Reset() {
+	var v APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetTo(v APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Get() (v APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Or(d APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -100954,6 +104904,52 @@ func (o OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) Get() (v APISett
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) Or(d APISettingsBillingPrepaidCreditsPurchaseLinkPostReq) APISettingsBillingPrepaidCreditsPurchaseLinkPostReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPISettingsMcpPutReq returns new OptAPISettingsMcpPutReq with value set to v.
+func NewOptAPISettingsMcpPutReq(v APISettingsMcpPutReq) OptAPISettingsMcpPutReq {
+	return OptAPISettingsMcpPutReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPISettingsMcpPutReq is optional APISettingsMcpPutReq.
+type OptAPISettingsMcpPutReq struct {
+	Value APISettingsMcpPutReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPISettingsMcpPutReq was set.
+func (o OptAPISettingsMcpPutReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPISettingsMcpPutReq) Reset() {
+	var v APISettingsMcpPutReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPISettingsMcpPutReq) SetTo(v APISettingsMcpPutReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPISettingsMcpPutReq) Get() (v APISettingsMcpPutReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPISettingsMcpPutReq) Or(d APISettingsMcpPutReq) APISettingsMcpPutReq {
 	if v, ok := o.Get(); ok {
 		return v
 	}
