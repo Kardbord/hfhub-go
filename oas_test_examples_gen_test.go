@@ -3231,6 +3231,30 @@ func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan_
 	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -3277,6 +3301,30 @@ func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -3327,6 +3375,30 @@ func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -3373,6 +3445,30 @@ func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -3433,6 +3529,30 @@ func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -3819,6 +3939,30 @@ func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan_En
 	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -3865,6 +4009,30 @@ func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -3915,6 +4083,30 @@ func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -3961,6 +4153,30 @@ func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -4021,6 +4237,30 @@ func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -4503,6 +4743,18 @@ func TestAPIJobsHardwareGetOKItemAcceleratorType_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIJobsHardwareGetOKItemAcceleratorType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIJobsHardwareGetOKItemAvailability_EncodeDecode(t *testing.T) {
+	var typ APIJobsHardwareGetOKItemAvailability
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIJobsHardwareGetOKItemAvailability
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIJobsNamespaceAuthCheckPermsPostOK_EncodeDecode(t *testing.T) {
@@ -5297,6 +5549,30 @@ func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan_En
 	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -5343,6 +5619,30 @@ func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -5393,6 +5693,30 @@ func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -5439,6 +5763,30 @@ func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -5499,6 +5847,30 @@ func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -5885,6 +6257,30 @@ func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan_Enco
 	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -5931,6 +6327,30 @@ func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan_E
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -5981,6 +6401,30 @@ func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -6027,6 +6471,30 @@ func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -6087,6 +6555,30 @@ func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -7385,6 +7877,78 @@ func TestAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate_Encode
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIOrganizationsNameScimProvisioningV2GroupsGetOK_EncodeDecode(t *testing.T) {
@@ -9653,6 +10217,102 @@ func TestAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotateP
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostOKTokenInfo
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemApp_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemApp
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemApp
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequested_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemStatus_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIOrganizationsNameSettingsRepositoriesGetOKItem_EncodeDecode(t *testing.T) {
@@ -13729,6 +14389,54 @@ func TestAPISettingsMcpGetOKSpaceToolsItem_EncodeDecode(t *testing.T) {
 	var typ2 APISettingsMcpGetOKSpaceToolsItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPISettingsMcpPutOK_EncodeDecode(t *testing.T) {
+	var typ APISettingsMcpPutOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISettingsMcpPutOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISettingsMcpPutOKSpaceToolsItem_EncodeDecode(t *testing.T) {
+	var typ APISettingsMcpPutOKSpaceToolsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISettingsMcpPutOKSpaceToolsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISettingsMcpPutReq_EncodeDecode(t *testing.T) {
+	var typ APISettingsMcpPutReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISettingsMcpPutReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISettingsMcpPutReqSpaceToolsItem_EncodeDecode(t *testing.T) {
+	var typ APISettingsMcpPutReqSpaceToolsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISettingsMcpPutReqSpaceToolsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPISettingsPapersClaimPostOK_EncodeDecode(t *testing.T) {
 	var typ APISettingsPapersClaimPostOK
 	typ.SetFake()
@@ -14149,6 +14857,30 @@ func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan_En
 	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -14195,6 +14927,30 @@ func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -14245,6 +15001,30 @@ func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -14291,6 +15071,30 @@ func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -14351,6 +15155,30 @@ func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -14763,6 +15591,30 @@ func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan_Enco
 	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem
 	typ.SetFake()
@@ -14809,6 +15661,30 @@ func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan_E
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -14859,6 +15735,30 @@ func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem_EncodeDecode(t *testing.T) {
 	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem
 	typ.SetFake()
@@ -14905,6 +15805,30 @@ func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem_EncodeDecode(t *testing.T) {
@@ -14965,6 +15889,30 @@ func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel_EncodeDecode(t *testing.T) {
+	var typ APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem_EncodeDecode(t *testing.T) {

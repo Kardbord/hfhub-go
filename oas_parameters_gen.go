@@ -431,6 +431,11 @@ type APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostParams struct {
 	RepoID          OptString `json:",omitempty,omitzero"`
 }
 
+// APIJobsHardwareGetParams is parameters of GET /api/jobs/hardware operation.
+type APIJobsHardwareGetParams struct {
+	Arch OptAPIJobsHardwareGetArch `json:",omitempty,omitzero"`
+}
+
 // APIJobsNamespaceAuthCheckPermsPostParams is parameters of POST /api/jobs/{namespace}/auth-check/{perms} operation.
 type APIJobsNamespaceAuthCheckPermsPostParams struct {
 	Namespace string
@@ -724,6 +729,20 @@ type APIOrganizationsNameResourceGroupsSettingsPostParams struct {
 	Name string
 }
 
+// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteParams is parameters of DELETE /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteParams struct {
+	Name            string
+	GroupId         string
+	ResourceGroupId string
+}
+
+// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutParams is parameters of PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+type APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutParams struct {
+	Name            string
+	GroupId         string
+	ResourceGroupId string
+}
+
 // APIOrganizationsNameScimProvisioningV2GroupsGetParams is parameters of GET /api/organizations/{name}/scim-provisioning/v2/Groups operation.
 type APIOrganizationsNameScimProvisioningV2GroupsGetParams struct {
 	Name               string
@@ -934,6 +953,24 @@ type APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostP
 	TokenId          string
 }
 
+// APIOrganizationsNameSettingsOAuthAppsGetParams is parameters of GET /api/organizations/{name}/settings/oauth-apps operation.
+type APIOrganizationsNameSettingsOAuthAppsGetParams struct {
+	Name   string
+	Cursor OptString `json:",omitempty,omitzero"`
+	Limit  OptInt    `json:",omitempty,omitzero"`
+}
+
+// APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams is parameters of GET /api/organizations/{name}/settings/publisher/analytics/export operation.
+type APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams struct {
+	Name       string
+	PublicOnly OptString `json:",omitempty,omitzero"`
+}
+
+// APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetParams is parameters of GET /api/organizations/{name}/settings/publisher/blog-analytics/export operation.
+type APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetParams struct {
+	Name string
+}
+
 // APIOrganizationsNameSettingsRepositoriesGetParams is parameters of GET /api/organizations/{name}/settings/repositories operation.
 type APIOrganizationsNameSettingsRepositoriesGetParams struct {
 	Name      string
@@ -1000,11 +1037,6 @@ type APIPostsUsernamePostSlugCommentCommentIdReplyPostParams struct {
 type APIPostsUsernamePostSlugCommentPostParams struct {
 	Username string
 	PostSlug string
-}
-
-// APIRegistryTokenGetParams is parameters of GET /api/registry/token operation.
-type APIRegistryTokenGetParams struct {
-	Service string
 }
 
 // APIRepoTypeNamespaceRepoDiscussionsGetParams is parameters of GET /api/{repoType}/{namespace}/{repo}/discussions operation.

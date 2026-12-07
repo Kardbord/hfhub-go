@@ -21586,6 +21586,12 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Description.Set {
+			e.FieldStart("description")
+			s.Description.Encode(e)
+		}
+	}
+	{
 		if s.CdnRegions != nil {
 			e.FieldStart("cdnRegions")
 			e.ArrStart()
@@ -21597,9 +21603,10 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAPIBucketsNamespaceRepoSettingsPutOK = [2]string{
+var jsonFieldsNameOfAPIBucketsNamespaceRepoSettingsPutOK = [3]string{
 	0: "private",
-	1: "cdnRegions",
+	1: "description",
+	2: "cdnRegions",
 }
 
 // Decode decodes APIBucketsNamespaceRepoSettingsPutOK from json.
@@ -21619,6 +21626,16 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"private\"")
+			}
+		case "description":
+			if err := func() error {
+				s.Description.Reset()
+				if err := s.Description.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
 			}
 		case "cdnRegions":
 			if err := func() error {
@@ -21860,6 +21877,12 @@ func (s *APIBucketsNamespaceRepoSettingsPutReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *APIBucketsNamespaceRepoSettingsPutReq) encodeFields(e *jx.Encoder) {
 	{
+		if s.Description.Set {
+			e.FieldStart("description")
+			s.Description.Encode(e)
+		}
+	}
+	{
 		if s.CdnRegions != nil {
 			e.FieldStart("cdnRegions")
 			e.ArrStart()
@@ -21871,8 +21894,9 @@ func (s *APIBucketsNamespaceRepoSettingsPutReq) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAPIBucketsNamespaceRepoSettingsPutReq = [1]string{
-	0: "cdnRegions",
+var jsonFieldsNameOfAPIBucketsNamespaceRepoSettingsPutReq = [2]string{
+	0: "description",
+	1: "cdnRegions",
 }
 
 // Decode decodes APIBucketsNamespaceRepoSettingsPutReq from json.
@@ -21883,6 +21907,16 @@ func (s *APIBucketsNamespaceRepoSettingsPutReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "description":
+			if err := func() error {
+				s.Description.Reset()
+				if err := s.Description.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
+			}
 		case "cdnRegions":
 			if err := func() error {
 				s.CdnRegions = make([]APIBucketsNamespaceRepoSettingsPutReqCdnRegionsItem, 0)
@@ -27096,6 +27130,12 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Description.Set {
+			e.FieldStart("description")
+			s.Description.Encode(e)
+		}
+	}
+	{
 		if s.CdnRegions != nil {
 			e.FieldStart("cdnRegions")
 			e.ArrStart()
@@ -27107,9 +27147,10 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAPIContainersNamespaceRepoSettingsPutOK = [2]string{
+var jsonFieldsNameOfAPIContainersNamespaceRepoSettingsPutOK = [3]string{
 	0: "private",
-	1: "cdnRegions",
+	1: "description",
+	2: "cdnRegions",
 }
 
 // Decode decodes APIContainersNamespaceRepoSettingsPutOK from json.
@@ -27129,6 +27170,16 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"private\"")
+			}
+		case "description":
+			if err := func() error {
+				s.Description.Reset()
+				if err := s.Description.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
 			}
 		case "cdnRegions":
 			if err := func() error {
@@ -27370,6 +27421,12 @@ func (s *APIContainersNamespaceRepoSettingsPutReq) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *APIContainersNamespaceRepoSettingsPutReq) encodeFields(e *jx.Encoder) {
 	{
+		if s.Description.Set {
+			e.FieldStart("description")
+			s.Description.Encode(e)
+		}
+	}
+	{
 		if s.CdnRegions != nil {
 			e.FieldStart("cdnRegions")
 			e.ArrStart()
@@ -27381,8 +27438,9 @@ func (s *APIContainersNamespaceRepoSettingsPutReq) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAPIContainersNamespaceRepoSettingsPutReq = [1]string{
-	0: "cdnRegions",
+var jsonFieldsNameOfAPIContainersNamespaceRepoSettingsPutReq = [2]string{
+	0: "description",
+	1: "cdnRegions",
 }
 
 // Decode decodes APIContainersNamespaceRepoSettingsPutReq from json.
@@ -27393,6 +27451,16 @@ func (s *APIContainersNamespaceRepoSettingsPutReq) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "description":
+			if err := func() error {
+				s.Description.Reset()
+				if err := s.Description.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
+			}
 		case "cdnRegions":
 			if err := func() error {
 				s.CdnRegions = make([]APIContainersNamespaceRepoSettingsPutReqCdnRegionsItem, 0)
@@ -35651,6 +35719,16 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -35658,13 +35736,14 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan from json.
@@ -35733,6 +35812,23 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -35795,6 +35891,159 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -36061,6 +36310,16 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -36068,13 +36327,14 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan from json.
@@ -36143,6 +36403,23 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -36205,6 +36482,159 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -36471,6 +36901,16 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -36478,13 +36918,14 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan from json.
@@ -36553,6 +36994,23 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -36615,6 +37073,159 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -36881,6 +37492,16 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -36888,13 +37509,14 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan from json.
@@ -36963,6 +37585,23 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -37025,6 +37664,159 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -37341,6 +38133,16 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -37348,13 +38150,14 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan from json.
@@ -37423,6 +38226,23 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -37485,6 +38305,159 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -40835,6 +41808,16 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) e
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -40842,13 +41825,14 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) e
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan from json.
@@ -40917,6 +41901,23 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -40979,6 +41980,159 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -41245,6 +42399,16 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -41252,13 +42416,14 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan from json.
@@ -41327,6 +42492,23 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -41389,6 +42571,159 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -41655,6 +42990,16 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -41662,13 +43007,14 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan from json.
@@ -41737,6 +43083,23 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -41799,6 +43162,159 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -42065,6 +43581,16 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -42072,13 +43598,14 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan from json.
@@ -42147,6 +43674,23 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -42209,6 +43753,159 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -42525,6 +44222,16 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -42532,13 +44239,14 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan from json.
@@ -42607,6 +44315,23 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -42669,6 +44394,159 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -47052,9 +48930,15 @@ func (s *APIJobsHardwareGetOKItem) encodeFields(e *jx.Encoder) {
 		e.FieldStart("unitLabel")
 		e.Str(s.UnitLabel)
 	}
+	{
+		if s.Availability.Set {
+			e.FieldStart("availability")
+			s.Availability.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIJobsHardwareGetOKItem = [9]string{
+var jsonFieldsNameOfAPIJobsHardwareGetOKItem = [10]string{
 	0: "name",
 	1: "prettyName",
 	2: "cpu",
@@ -47064,6 +48948,7 @@ var jsonFieldsNameOfAPIJobsHardwareGetOKItem = [9]string{
 	6: "unitCostMicroUSD",
 	7: "unitCostUSD",
 	8: "unitLabel",
+	9: "availability",
 }
 
 // Decode decodes APIJobsHardwareGetOKItem from json.
@@ -47180,6 +49065,16 @@ func (s *APIJobsHardwareGetOKItem) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"unitLabel\"")
+			}
+		case "availability":
+			if err := func() error {
+				s.Availability.Reset()
+				if err := s.Availability.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"availability\"")
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
@@ -47474,6 +49369,48 @@ func (s APIJobsHardwareGetOKItemAcceleratorType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIJobsHardwareGetOKItemAcceleratorType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIJobsHardwareGetOKItemAvailability as json.
+func (s APIJobsHardwareGetOKItemAvailability) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIJobsHardwareGetOKItemAvailability from json.
+func (s *APIJobsHardwareGetOKItemAvailability) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIJobsHardwareGetOKItemAvailability to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIJobsHardwareGetOKItemAvailability(v) {
+	case APIJobsHardwareGetOKItemAvailabilityAvailable:
+		*s = APIJobsHardwareGetOKItemAvailabilityAvailable
+	case APIJobsHardwareGetOKItemAvailabilityLow:
+		*s = APIJobsHardwareGetOKItemAvailabilityLow
+	case APIJobsHardwareGetOKItemAvailabilityNotAvailable:
+		*s = APIJobsHardwareGetOKItemAvailabilityNotAvailable
+	default:
+		*s = APIJobsHardwareGetOKItemAvailability(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIJobsHardwareGetOKItemAvailability) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIJobsHardwareGetOKItemAvailability) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -56209,6 +58146,16 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) e
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -56216,13 +58163,14 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) e
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan from json.
@@ -56291,6 +58239,23 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -56353,6 +58318,159 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -56619,6 +58737,16 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -56626,13 +58754,14 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan from json.
@@ -56701,6 +58830,23 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -56763,6 +58909,159 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -57029,6 +59328,16 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -57036,13 +59345,14 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan from json.
@@ -57111,6 +59421,23 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -57173,6 +59500,159 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -57439,6 +59919,16 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -57446,13 +59936,14 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan from json.
@@ -57521,6 +60012,23 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -57583,6 +60091,159 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -57899,6 +60560,16 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -57906,13 +60577,14 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan from json.
@@ -57981,6 +60653,23 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -58043,6 +60732,159 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -61393,6 +64235,16 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) enc
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -61400,13 +64252,14 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) enc
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan from json.
@@ -61475,6 +64328,23 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Dec
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -61537,6 +64407,159 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -61803,6 +64826,16 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -61810,13 +64843,14 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan from json.
@@ -61885,6 +64919,23 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -61947,6 +64998,159 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -62213,6 +65417,16 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -62220,13 +65434,14 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan from json.
@@ -62295,6 +65510,23 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -62357,6 +65589,159 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -62623,6 +66008,16 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -62630,13 +66025,14 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan from json.
@@ -62705,6 +66101,23 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -62767,6 +66180,159 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -63083,6 +66649,16 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -63090,13 +66666,14 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan from json.
@@ -63165,6 +66742,23 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -63227,6 +66821,159 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -68513,6 +72260,16 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalApproved
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDenied
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgAuditLogExport
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgRepoAnalyticsExport:
@@ -78323,6 +82080,466 @@ func (s APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("role")
+		s.Role.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem = [2]string{
+	0: "id",
+	1: "role",
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "role":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Role.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"role\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) {
+					name = jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole as json.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole(v) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleAdmin
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleWrite
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleContributor
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleRead
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleNoAccess
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRoleInherit
+	default:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("role")
+		s.Role.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem = [2]string{
+	0: "id",
+	1: "role",
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "role":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Role.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"role\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) {
+					name = jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole as json.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole(v) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleAdmin
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleWrite
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleContributor
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleRead
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleNoAccess
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRoleInherit
+	default:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("role")
+		s.Role.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq = [1]string{
+	0: "role",
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "role":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Role.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"role\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) {
+					name = jsonFieldsNameOfAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole as json.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole from json.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole(v) {
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleAdmin
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleWrite
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleContributor
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleRead
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleNoAccess
+	case APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRoleInherit
+	default:
+		*s = APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -99124,6 +103341,948 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotateP
 }
 
 // Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("app")
+		s.App.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("requested")
+		s.Requested.Encode(e)
+	}
+	{
+		if s.Decided.Set {
+			e.FieldStart("decided")
+			s.Decided.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItem = [4]string{
+	0: "app",
+	1: "status",
+	2: "requested",
+	3: "decided",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItem from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "app":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.App.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"app\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "requested":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Requested.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requested\"")
+			}
+		case "decided":
+			if err := func() error {
+				s.Decided.Reset()
+				if err := s.Decided.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"decided\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItem) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		if s.Name.Set {
+			e.FieldStart("name")
+			s.Name.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("clientId")
+		e.Str(s.ClientId)
+	}
+	{
+		if s.URL.Set {
+			e.FieldStart("url")
+			s.URL.Encode(e)
+		}
+	}
+	{
+		if s.LogoUrl.Set {
+			e.FieldStart("logoUrl")
+			s.LogoUrl.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("scope")
+		e.ArrStart()
+		for _, elem := range s.Scope {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemApp = [6]string{
+	0: "id",
+	1: "name",
+	2: "clientId",
+	3: "url",
+	4: "logoUrl",
+	5: "scope",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemApp from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemApp to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			if err := func() error {
+				s.Name.Reset()
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "clientId":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.ClientId = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"clientId\"")
+			}
+		case "url":
+			if err := func() error {
+				s.URL.Reset()
+				if err := s.URL.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"url\"")
+			}
+		case "logoUrl":
+			if err := func() error {
+				s.LogoUrl.Reset()
+				if err := s.LogoUrl.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"logoUrl\"")
+			}
+		case "scope":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				s.Scope = make([]APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Scope = append(s.Scope, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"scope\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItemApp")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00100101,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemApp) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemApp[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem as json.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem(v) {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemOpenid
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemProfile
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemEmail
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemGatedRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemRequestGatedRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemContributeRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageRepos
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemManageReposContainers
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMcp
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadCollections
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteCollections
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteDiscussions
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadBilling
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadNetworkSecurity
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteNetworkSecurity
+	default:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) encodeFields(e *jx.Encoder) {
+	{
+		if s.By.Set {
+			e.FieldStart("by")
+			s.By.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("at")
+		json.EncodeDateTime(e, s.At)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided = [2]string{
+	0: "by",
+	1: "at",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "by":
+			if err := func() error {
+				s.By.Reset()
+				if err := s.By.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"by\"")
+			}
+		case "at":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.At = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"at\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000010,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) encodeFields(e *jx.Encoder) {
+	{
+		if s.By.Set {
+			e.FieldStart("by")
+			s.By.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("at")
+		json.EncodeDateTime(e, s.At)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequested = [2]string{
+	0: "by",
+	1: "at",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "by":
+			if err := func() error {
+				s.By.Reset()
+				if err := s.By.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"by\"")
+			}
+		case "at":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.At = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"at\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000010,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequested[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequested) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus as json.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus(v) {
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusApproved
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusDenied
+	default:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *APIOrganizationsNameSettingsRepositoriesGetOKItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -100478,6 +105637,8 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityRead
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgNetworkSecurityWrite
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgOauthAppsWrite
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgAnalyticsRead
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemOrgReposRead:
@@ -144477,9 +149638,9 @@ func (s *APISettingsMcpGetOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *APISettingsMcpGetOK) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("builtInTools")
+		e.FieldStart("experimental")
 		e.ArrStart()
-		for _, elem := range s.BuiltInTools {
+		for _, elem := range s.Experimental {
 			e.Str(elem)
 		}
 		e.ArrEnd()
@@ -144495,7 +149656,7 @@ func (s *APISettingsMcpGetOK) encodeFields(e *jx.Encoder) {
 }
 
 var jsonFieldsNameOfAPISettingsMcpGetOK = [2]string{
-	0: "builtInTools",
+	0: "experimental",
 	1: "spaceTools",
 }
 
@@ -144508,10 +149669,10 @@ func (s *APISettingsMcpGetOK) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "builtInTools":
+		case "experimental":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.BuiltInTools = make([]string, 0)
+				s.Experimental = make([]string, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
 					var elem string
 					v, err := d.Str()
@@ -144519,14 +149680,14 @@ func (s *APISettingsMcpGetOK) Decode(d *jx.Decoder) error {
 					if err != nil {
 						return err
 					}
-					s.BuiltInTools = append(s.BuiltInTools, elem)
+					s.Experimental = append(s.Experimental, elem)
 					return nil
 				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"builtInTools\"")
+				return errors.Wrap(err, "decode field \"experimental\"")
 			}
 		case "spaceTools":
 			requiredBitSet[0] |= 1 << 1
@@ -144745,6 +149906,473 @@ func (s *APISettingsMcpGetOKSpaceToolsItem) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISettingsMcpGetOKSpaceToolsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISettingsMcpPutOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISettingsMcpPutOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("experimental")
+		e.ArrStart()
+		for _, elem := range s.Experimental {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("spaceTools")
+		e.ArrStart()
+		for _, elem := range s.SpaceTools {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPISettingsMcpPutOK = [2]string{
+	0: "experimental",
+	1: "spaceTools",
+}
+
+// Decode decodes APISettingsMcpPutOK from json.
+func (s *APISettingsMcpPutOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISettingsMcpPutOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "experimental":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Experimental = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Experimental = append(s.Experimental, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"experimental\"")
+			}
+		case "spaceTools":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				s.SpaceTools = make([]APISettingsMcpPutOKSpaceToolsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISettingsMcpPutOKSpaceToolsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.SpaceTools = append(s.SpaceTools, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spaceTools\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISettingsMcpPutOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISettingsMcpPutOK) {
+					name = jsonFieldsNameOfAPISettingsMcpPutOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISettingsMcpPutOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISettingsMcpPutOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISettingsMcpPutOKSpaceToolsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISettingsMcpPutOKSpaceToolsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("_id")
+		e.Str(s.ID)
+	}
+	{
+		if s.Disabled.Set {
+			e.FieldStart("disabled")
+			s.Disabled.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPISettingsMcpPutOKSpaceToolsItem = [2]string{
+	0: "_id",
+	1: "disabled",
+}
+
+// Decode decodes APISettingsMcpPutOKSpaceToolsItem from json.
+func (s *APISettingsMcpPutOKSpaceToolsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISettingsMcpPutOKSpaceToolsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"_id\"")
+			}
+		case "disabled":
+			if err := func() error {
+				s.Disabled.Reset()
+				if err := s.Disabled.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disabled\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISettingsMcpPutOKSpaceToolsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISettingsMcpPutOKSpaceToolsItem) {
+					name = jsonFieldsNameOfAPISettingsMcpPutOKSpaceToolsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISettingsMcpPutOKSpaceToolsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISettingsMcpPutOKSpaceToolsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISettingsMcpPutReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISettingsMcpPutReq) encodeFields(e *jx.Encoder) {
+	{
+		if s.Experimental != nil {
+			e.FieldStart("experimental")
+			e.ArrStart()
+			for _, elem := range s.Experimental {
+				if len(elem) != 0 {
+					e.Raw(elem)
+				}
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.SpaceTools != nil {
+			e.FieldStart("spaceTools")
+			e.ArrStart()
+			for _, elem := range s.SpaceTools {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfAPISettingsMcpPutReq = [2]string{
+	0: "experimental",
+	1: "spaceTools",
+}
+
+// Decode decodes APISettingsMcpPutReq from json.
+func (s *APISettingsMcpPutReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISettingsMcpPutReq to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "experimental":
+			if err := func() error {
+				s.Experimental = make([]jx.Raw, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem jx.Raw
+					v, err := d.RawAppend(nil)
+					elem = jx.Raw(v)
+					if err != nil {
+						return err
+					}
+					s.Experimental = append(s.Experimental, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"experimental\"")
+			}
+		case "spaceTools":
+			if err := func() error {
+				s.SpaceTools = make([]APISettingsMcpPutReqSpaceToolsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISettingsMcpPutReqSpaceToolsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.SpaceTools = append(s.SpaceTools, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spaceTools\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISettingsMcpPutReq")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISettingsMcpPutReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISettingsMcpPutReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISettingsMcpPutReqSpaceToolsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISettingsMcpPutReqSpaceToolsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("_id")
+		e.Str(s.ID)
+	}
+	{
+		if s.Disabled.Set {
+			e.FieldStart("disabled")
+			s.Disabled.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPISettingsMcpPutReqSpaceToolsItem = [2]string{
+	0: "_id",
+	1: "disabled",
+}
+
+// Decode decodes APISettingsMcpPutReqSpaceToolsItem from json.
+func (s *APISettingsMcpPutReqSpaceToolsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISettingsMcpPutReqSpaceToolsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"_id\"")
+			}
+		case "disabled":
+			if err := func() error {
+				s.Disabled.Reset()
+				if err := s.Disabled.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disabled\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISettingsMcpPutReqSpaceToolsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISettingsMcpPutReqSpaceToolsItem) {
+					name = jsonFieldsNameOfAPISettingsMcpPutReqSpaceToolsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISettingsMcpPutReqSpaceToolsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISettingsMcpPutReqSpaceToolsItem) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -149185,6 +154813,16 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) e
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -149192,13 +154830,14 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) e
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan from json.
@@ -149267,6 +154906,23 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -149329,6 +154985,159 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -149595,6 +155404,16 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -149602,13 +155421,14 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan from json.
@@ -149677,6 +155497,23 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -149739,6 +155576,159 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -150005,6 +155995,16 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -150012,13 +156012,14 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan from json.
@@ -150087,6 +156088,23 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -150149,6 +156167,159 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -150415,6 +156586,16 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -150422,13 +156603,14 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan from json.
@@ -150497,6 +156679,23 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -150559,6 +156758,159 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -150875,6 +157227,16 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -150882,13 +157244,14 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan from json.
@@ -150957,6 +157320,23 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -151019,6 +157399,159 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -154553,6 +161086,16 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) enc
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -154560,13 +161103,14 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) enc
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan from json.
@@ -154635,6 +161179,23 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Dec
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -154697,6 +161258,159 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -154963,6 +161677,16 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -154970,13 +161694,14 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan from json.
@@ -155045,6 +161770,23 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -155107,6 +161849,159 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -155373,6 +162268,16 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -155380,13 +162285,14 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan from json.
@@ -155455,6 +162361,23 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -155517,6 +162440,159 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -155783,6 +162859,16 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -155790,13 +162876,14 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan from json.
@@ -155865,6 +162952,23 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -155927,6 +163031,159 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -156243,6 +163500,16 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 		}
 	}
 	{
+		if s.ChatTemplateFindings != nil {
+			e.FieldStart("chatTemplateFindings")
+			e.ArrStart()
+			for _, elem := range s.ChatTemplateFindings {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Version.Set {
 			e.FieldStart("version")
 			s.Version.Encode(e)
@@ -156250,13 +163517,14 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [6]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan = [7]string{
 	0: "status",
 	1: "message",
 	2: "reportLink",
 	3: "reportLabel",
 	4: "pickleImports",
-	5: "version",
+	5: "chatTemplateFindings",
+	6: "version",
 }
 
 // Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan from json.
@@ -156325,6 +163593,23 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"pickleImports\"")
 			}
+		case "chatTemplateFindings":
+			if err := func() error {
+				s.ChatTemplateFindings = make([]APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.ChatTemplateFindings = append(s.ChatTemplateFindings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chatTemplateFindings\"")
+			}
 		case "version":
 			if err := func() error {
 				s.Version.Reset()
@@ -156387,6 +163672,159 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("marker")
+		e.Str(s.Marker)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem = [2]string{
+	0: "marker",
+	1: "level",
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "marker":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Marker = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"marker\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) {
+					name = jsonFieldsNameOfAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel as json.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel from json.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v) {
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelInnocuous
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelSuspicious
+	case APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevelDangerous
+	default:
+		*s = APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -162735,6 +170173,8 @@ func (s *APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem) Decode(d *jx.Decoder
 		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemSSO
 	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP:
 		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemIP
+	case APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItemOAuthAppPolicy
 	default:
 		*s = APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem(v)
 	}
@@ -166893,6 +174333,8 @@ func (s *OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem) Decode(d *jx.Decode
 		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemSSO
 	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP:
 		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemIP
+	case OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy
 	default:
 		*s = OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem(v)
 	}
@@ -168065,6 +175507,8 @@ func (s *OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem) Decode(d *jx.Decod
 		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemSSO
 	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP:
 		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemIP
+	case OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy:
+		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItemOAuthAppPolicy
 	default:
 		*s = OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem(v)
 	}
@@ -172442,6 +179886,39 @@ func (s *OptAPIDocsSearchFullTextGetOKHitsItemFormatted) UnmarshalJSON(data []by
 	return s.Decode(d)
 }
 
+// Encode encodes APIJobsHardwareGetOKItemAvailability as json.
+func (o OptAPIJobsHardwareGetOKItemAvailability) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes APIJobsHardwareGetOKItemAvailability from json.
+func (o *OptAPIJobsHardwareGetOKItemAvailability) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIJobsHardwareGetOKItemAvailability to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIJobsHardwareGetOKItemAvailability) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIJobsHardwareGetOKItemAvailability) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIKernelsNamespaceRepoGetOKAuthorData as json.
 func (o OptAPIKernelsNamespaceRepoGetOKAuthorData) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -174422,6 +181899,39 @@ func (s *OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Un
 	return s.Decode(d)
 }
 
+// Encode encodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq as json.
+func (o OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq from json.
+func (o *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq as json.
 func (o OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -175243,6 +182753,105 @@ func (s OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatch
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided as json.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecided from json.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy as json.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy from json.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy as json.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy from json.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180758,6 +188367,39 @@ func (s OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APISettingsMcpPutReq as json.
+func (o OptAPISettingsMcpPutReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APISettingsMcpPutReq from json.
+func (o *OptAPISettingsMcpPutReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPISettingsMcpPutReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPISettingsMcpPutReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPISettingsMcpPutReq) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

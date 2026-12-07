@@ -584,7 +584,7 @@ type Invoker interface {
 	// Get available job hardware.
 	//
 	// GET /api/jobs/hardware
-	APIJobsHardwareGet(ctx context.Context, options ...RequestOption) ([]APIJobsHardwareGetOKItem, error)
+	APIJobsHardwareGet(ctx context.Context, params APIJobsHardwareGetParams, options ...RequestOption) ([]APIJobsHardwareGetOKItem, error)
 	// APIJobsNamespaceAuthCheckPermsPost invokes POST /api/jobs/{namespace}/auth-check/{perms} operation.
 	//
 	// Check if the user has access to jobs in the namespace.
@@ -931,6 +931,24 @@ type Invoker interface {
 	//
 	// POST /api/organizations/{name}/resource-groups/settings
 	APIOrganizationsNameResourceGroupsSettingsPost(ctx context.Context, request OptAPIOrganizationsNameResourceGroupsSettingsPostReq, params APIOrganizationsNameResourceGroupsSettingsPostParams, options ...RequestOption) (*APIOrganizationsNameResourceGroupsSettingsPostOK, error)
+	// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete invokes DELETE /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+	//
+	// Unlink a SCIM group from a resource group. Members of the SCIM group are removed from the resource
+	// group, unless another linked SCIM group still maps them to it.
+	//
+	// DELETE /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete(ctx context.Context, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteParams, options ...RequestOption) ([]APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem, error)
+	// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut invokes PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+	//
+	// Link a SCIM group to a resource group with the given role, or change the role of an existing link.
+	// Members of the SCIM group are added to the resource group, which then stays in sync with the SCIM
+	// group's members.
+	//
+	// A resource group must have no members and auto-join disabled when it's first linked. The SCIM group
+	// id is the `id` returned by the SCIM `/Groups` endpoints.
+	//
+	// PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}
+	APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut(ctx context.Context, request OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutParams, options ...RequestOption) ([]APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem, error)
 	// APIOrganizationsNameScimProvisioningV2GroupsGet invokes GET /api/organizations/{name}/scim-provisioning/v2/Groups operation.
 	//
 	// Get a list of SCIM groups. Retrieves a paginated list of all organization groups. If you provide the
@@ -1155,6 +1173,26 @@ type Invoker interface {
 	//
 	// POST /api/organizations/{name}/service-accounts/{serviceAccountId}/tokens/{tokenId}/rotate
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePost(ctx context.Context, params APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostParams, options ...RequestOption) (*APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdRotatePostOK, error)
+	// APIOrganizationsNameSettingsOAuthAppsGet invokes GET /api/organizations/{name}/settings/oauth-apps operation.
+	//
+	// List the organization's OAuth app requests and decisions, newest first.
+	//
+	// GET /api/organizations/{name}/settings/oauth-apps
+	APIOrganizationsNameSettingsOAuthAppsGet(ctx context.Context, params APIOrganizationsNameSettingsOAuthAppsGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsOAuthAppsGetOKHeaders, error)
+	// APIOrganizationsNameSettingsPublisherAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/analytics/export operation.
+	//
+	// Download the daily download counts of the organization's models and datasets as a CSV file, with the
+	// columns `repoType,repoName,total,timestamp,downloads`.
+	//
+	// GET /api/organizations/{name}/settings/publisher/analytics/export
+	APIOrganizationsNameSettingsPublisherAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders, error)
+	// APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/blog-analytics/export operation.
+	//
+	// Download the daily views of the organization's published blog posts over the last 90 days as a CSV
+	// file, with the columns `blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews`.
+	//
+	// GET /api/organizations/{name}/settings/publisher/blog-analytics/export
+	APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders, error)
 	// APIOrganizationsNameSettingsRepositoriesGet invokes GET /api/organizations/{name}/settings/repositories operation.
 	//
 	// List organization repositories.
@@ -1239,7 +1277,7 @@ type Invoker interface {
 	// `/api/keys/jwt`.
 	//
 	// GET /api/registry/token
-	APIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, options ...RequestOption) (*APIRegistryTokenGetOK, error)
+	APIRegistryTokenGet(ctx context.Context, options ...RequestOption) (*APIRegistryTokenGetOK, error)
 	// APIRepoTypeNamespaceRepoDiscussionsGet invokes GET /api/{repoType}/{namespace}/{repo}/discussions operation.
 	//
 	// Get discussions for a repo.
@@ -1382,10 +1420,16 @@ type Invoker interface {
 	APISettingsBillingUsageJobsGet(ctx context.Context, options ...RequestOption) (*APISettingsBillingUsageJobsGetOK, error)
 	// APISettingsMcpGet invokes GET /api/settings/mcp operation.
 	//
-	// Get the MCP tools for the current user.
+	// Get the enabled experimental MCP features and Space tools for the current user.
 	//
 	// GET /api/settings/mcp
 	APISettingsMcpGet(ctx context.Context, options ...RequestOption) (*APISettingsMcpGetOK, error)
+	// APISettingsMcpPut invokes PUT /api/settings/mcp operation.
+	//
+	// Update the enabled experimental MCP features or Space tools for the current user.
+	//
+	// PUT /api/settings/mcp
+	APISettingsMcpPut(ctx context.Context, request OptAPISettingsMcpPutReq, options ...RequestOption) (*APISettingsMcpPutOK, error)
 	// APISettingsPapersClaimPost invokes POST /api/settings/papers/claim operation.
 	//
 	// Claim paper authorship.
@@ -12134,12 +12178,12 @@ func (c *Client) sendAPIInferenceEndpointsNamespaceEndpointAuthCheckPermsPost(ct
 // Get available job hardware.
 //
 // GET /api/jobs/hardware
-func (c *Client) APIJobsHardwareGet(ctx context.Context, options ...RequestOption) ([]APIJobsHardwareGetOKItem, error) {
-	res, err := c.sendAPIJobsHardwareGet(ctx, options...)
+func (c *Client) APIJobsHardwareGet(ctx context.Context, params APIJobsHardwareGetParams, options ...RequestOption) ([]APIJobsHardwareGetOKItem, error) {
+	res, err := c.sendAPIJobsHardwareGet(ctx, params, options...)
 	return res, err
 }
 
-func (c *Client) sendAPIJobsHardwareGet(ctx context.Context, requestOptions ...RequestOption) (res []APIJobsHardwareGetOKItem, err error) {
+func (c *Client) sendAPIJobsHardwareGet(ctx context.Context, params APIJobsHardwareGetParams, requestOptions ...RequestOption) (res []APIJobsHardwareGetOKItem, err error) {
 
 	var reqCfg requestConfig
 	reqCfg.setDefaults(c.baseClient)
@@ -12155,6 +12199,26 @@ func (c *Client) sendAPIJobsHardwareGet(ctx context.Context, requestOptions ...R
 	var pathParts [1]string
 	pathParts[0] = "/api/jobs/hardware"
 	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "arch" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "arch",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Arch.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
 
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
@@ -19099,6 +19163,347 @@ func (c *Client) sendAPIOrganizationsNameResourceGroupsSettingsPost(ctx context.
 	return result, nil
 }
 
+// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete invokes DELETE /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+//
+// Unlink a SCIM group from a resource group. Members of the SCIM group are removed from the resource
+// group, unless another linked SCIM group still maps them to it.
+//
+// DELETE /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}
+func (c *Client) APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete(ctx context.Context, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteParams, options ...RequestOption) ([]APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem, error) {
+	res, err := c.sendAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDelete(ctx context.Context, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteParams, requestOptions ...RequestOption) (res []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [6]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/scim-groups/"
+	{
+		// Encode "groupId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "groupId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.GroupId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/resource-groups/"
+	{
+		// Encode "resourceGroupId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "resourceGroupId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.ResourceGroupId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[5] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut invokes PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId} operation.
+//
+// Link a SCIM group to a resource group with the given role, or change the role of an existing link.
+// Members of the SCIM group are added to the resource group, which then stays in sync with the SCIM
+// group's members.
+//
+// A resource group must have no members and auto-join disabled when it's first linked. The SCIM group
+// id is the `id` returned by the SCIM `/Groups` endpoints.
+//
+// PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}
+func (c *Client) APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut(ctx context.Context, request OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutParams, options ...RequestOption) ([]APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem, error) {
+	res, err := c.sendAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut(ctx context.Context, request OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq, params APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutParams, requestOptions ...RequestOption) (res []APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [6]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/scim-groups/"
+	{
+		// Encode "groupId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "groupId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.GroupId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/resource-groups/"
+	{
+		// Encode "resourceGroupId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "resourceGroupId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.ResourceGroupId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[5] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // APIOrganizationsNameScimProvisioningV2GroupsGet invokes GET /api/organizations/{name}/scim-provisioning/v2/Groups operation.
 //
 // Get a list of SCIM groups. Retrieves a paginated list of all organization groups. If you provide the
@@ -24207,6 +24612,428 @@ func (c *Client) sendAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTo
 	return result, nil
 }
 
+// APIOrganizationsNameSettingsOAuthAppsGet invokes GET /api/organizations/{name}/settings/oauth-apps operation.
+//
+// List the organization's OAuth app requests and decisions, newest first.
+//
+// GET /api/organizations/{name}/settings/oauth-apps
+func (c *Client) APIOrganizationsNameSettingsOAuthAppsGet(ctx context.Context, params APIOrganizationsNameSettingsOAuthAppsGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsOAuthAppsGetOKHeaders, error) {
+	res, err := c.sendAPIOrganizationsNameSettingsOAuthAppsGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameSettingsOAuthAppsGet(ctx context.Context, params APIOrganizationsNameSettingsOAuthAppsGetParams, requestOptions ...RequestOption) (res *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/settings/oauth-apps"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "cursor" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "cursor",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Cursor.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameSettingsOAuthAppsGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameSettingsOAuthAppsGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIOrganizationsNameSettingsPublisherAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/analytics/export operation.
+//
+// Download the daily download counts of the organization's models and datasets as a CSV file, with the
+// columns `repoType,repoName,total,timestamp,downloads`.
+//
+// GET /api/organizations/{name}/settings/publisher/analytics/export
+func (c *Client) APIOrganizationsNameSettingsPublisherAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders, error) {
+	res, err := c.sendAPIOrganizationsNameSettingsPublisherAnalyticsExportGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameSettingsPublisherAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams, requestOptions ...RequestOption) (res *APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/settings/publisher/analytics/export"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "publicOnly" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "publicOnly",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.PublicOnly.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameSettingsPublisherAnalyticsExportGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameSettingsPublisherAnalyticsExportGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/blog-analytics/export operation.
+//
+// Download the daily views of the organization's published blog posts over the last 90 days as a CSV
+// file, with the columns `blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews`.
+//
+// GET /api/organizations/{name}/settings/publisher/blog-analytics/export
+func (c *Client) APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders, error) {
+	res, err := c.sendAPIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameSettingsPublisherBlogAnalyticsExportGet(ctx context.Context, params APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetParams, requestOptions ...RequestOption) (res *APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOKHeaders, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/settings/publisher/blog-analytics/export"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameSettingsPublisherBlogAnalyticsExportGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // APIOrganizationsNameSettingsRepositoriesGet invokes GET /api/organizations/{name}/settings/repositories operation.
 //
 // List organization repositories.
@@ -26024,12 +26851,12 @@ func (c *Client) sendAPIPostsUsernamePostSlugCommentPost(ctx context.Context, re
 // `/api/keys/jwt`.
 //
 // GET /api/registry/token
-func (c *Client) APIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, options ...RequestOption) (*APIRegistryTokenGetOK, error) {
-	res, err := c.sendAPIRegistryTokenGet(ctx, params, options...)
+func (c *Client) APIRegistryTokenGet(ctx context.Context, options ...RequestOption) (*APIRegistryTokenGetOK, error) {
+	res, err := c.sendAPIRegistryTokenGet(ctx, options...)
 	return res, err
 }
 
-func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, requestOptions ...RequestOption) (res *APIRegistryTokenGetOK, err error) {
+func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, requestOptions ...RequestOption) (res *APIRegistryTokenGetOK, err error) {
 
 	var reqCfg requestConfig
 	reqCfg.setDefaults(c.baseClient)
@@ -26045,23 +26872,6 @@ func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, params APIRegistry
 	var pathParts [1]string
 	pathParts[0] = "/api/registry/token"
 	uri.AddPathParts(u, pathParts[:]...)
-
-	q := uri.NewQueryEncoder()
-	{
-		// Encode "service" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "service",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.StringToString(params.Service))
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
-	u.RawQuery = q.Values().Encode()
 
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
@@ -30101,7 +30911,7 @@ func (c *Client) sendAPISettingsBillingUsageJobsGet(ctx context.Context, request
 
 // APISettingsMcpGet invokes GET /api/settings/mcp operation.
 //
-// Get the MCP tools for the current user.
+// Get the enabled experimental MCP features and Space tools for the current user.
 //
 // GET /api/settings/mcp
 func (c *Client) APISettingsMcpGet(ctx context.Context, options ...RequestOption) (*APISettingsMcpGetOK, error) {
@@ -30194,6 +31004,127 @@ func (c *Client) sendAPISettingsMcpGet(ctx context.Context, requestOptions ...Re
 	}
 
 	result, err := decodeAPISettingsMcpGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APISettingsMcpPut invokes PUT /api/settings/mcp operation.
+//
+// Update the enabled experimental MCP features or Space tools for the current user.
+//
+// PUT /api/settings/mcp
+func (c *Client) APISettingsMcpPut(ctx context.Context, request OptAPISettingsMcpPutReq, options ...RequestOption) (*APISettingsMcpPutOK, error) {
+	res, err := c.sendAPISettingsMcpPut(ctx, request, options...)
+	return res, err
+}
+
+func (c *Client) sendAPISettingsMcpPut(ctx context.Context, request OptAPISettingsMcpPutReq, requestOptions ...RequestOption) (res *APISettingsMcpPutOK, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [1]string
+	pathParts[0] = "/api/settings/mcp"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPISettingsMcpPutRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APISettingsMcpPutOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPISettingsMcpPutResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

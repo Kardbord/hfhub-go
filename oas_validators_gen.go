@@ -5314,6 +5314,36 @@ func (s *APIBucketsNamespaceRepoSettingsPutOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if value, ok := s.Description.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     500,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "description",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		var failures []validate.FieldError
 		for i, elem := range s.CdnRegions {
 			if err := func() error {
@@ -5406,6 +5436,36 @@ func (s *APIBucketsNamespaceRepoSettingsPutReq) Validate() error {
 	}
 
 	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Description.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     500,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "description",
+			Error: err,
+		})
+	}
 	if err := func() error {
 		var failures []validate.FieldError
 		for i, elem := range s.CdnRegions {
@@ -7095,6 +7155,36 @@ func (s *APIContainersNamespaceRepoSettingsPutOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if value, ok := s.Description.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     500,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "description",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		var failures []validate.FieldError
 		for i, elem := range s.CdnRegions {
 			if err := func() error {
@@ -7187,6 +7277,36 @@ func (s *APIContainersNamespaceRepoSettingsPutReq) Validate() error {
 	}
 
 	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Description.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     500,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "description",
+			Error: err,
+		})
+	}
 	if err := func() error {
 		var failures []validate.FieldError
 		for i, elem := range s.CdnRegions {
@@ -9466,10 +9586,71 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan)
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -9571,10 +9752,71 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -9676,10 +9918,71 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleI
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -9781,10 +10084,71 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -9907,10 +10271,71 @@ func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -10803,10 +11228,71 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) V
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -10908,10 +11394,71 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -11013,10 +11560,71 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImp
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -11118,10 +11726,71 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -11244,10 +11913,71 @@ func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -11989,6 +12719,8 @@ func (s APIDocsSearchGetProduct) Validate() error {
 		return nil
 	case "context-course":
 		return nil
+	case "training-agents-course":
+		return nil
 	case "robotics-course":
 		return nil
 	case "mcp-course":
@@ -12140,6 +12872,17 @@ func (s APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostPerms) Validate(
 	}
 }
 
+func (s APIJobsHardwareGetArch) Validate() error {
+	switch s {
+	case "amd64":
+		return nil
+	case "arm64":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *APIJobsHardwareGetOKItem) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -12183,6 +12926,24 @@ func (s *APIJobsHardwareGetOKItem) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "unitCostUSD",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Availability.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "availability",
 			Error: err,
 		})
 	}
@@ -12242,6 +13003,19 @@ func (s APIJobsHardwareGetOKItemAcceleratorType) Validate() error {
 	case "gpu":
 		return nil
 	case "neuron":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s APIJobsHardwareGetOKItemAvailability) Validate() error {
+	switch s {
+	case "available":
+		return nil
+	case "low":
+		return nil
+	case "not_available":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -14721,10 +15495,71 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) V
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -14826,10 +15661,71 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -14931,10 +15827,71 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -15036,10 +15993,71 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -15162,10 +16180,71 @@ func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -16058,10 +17137,71 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Val
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -16163,10 +17303,71 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -16268,10 +17469,71 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -16373,10 +17635,71 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -16499,10 +17822,71 @@ func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -18149,6 +19533,16 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) Validate() error {
 	case "org.token_repo_scope.enabled":
 		return nil
 	case "org.token_repo_scope.disabled":
+		return nil
+	case "org.oauth_app_approval.enabled":
+		return nil
+	case "org.oauth_app_approval.disabled":
+		return nil
+	case "org.oauth_app_approval.requested":
+		return nil
+	case "org.oauth_app_approval.approved":
+		return nil
+	case "org.oauth_app_approval.denied":
 		return nil
 	case "org.audit_log.export":
 		return nil
@@ -21768,6 +23162,178 @@ func (s APIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Valida
 	case "contributor":
 		return nil
 	case "read":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     24,
+			MinLengthSet:  true,
+			MaxLength:     24,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^[0-9a-f]{24}$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.ID)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Role.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "role",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdDeleteOKItemRole) Validate() error {
+	switch s {
+	case "admin":
+		return nil
+	case "write":
+		return nil
+	case "contributor":
+		return nil
+	case "read":
+		return nil
+	case "no_access":
+		return nil
+	case "inherit":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     24,
+			MinLengthSet:  true,
+			MaxLength:     24,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^[0-9a-f]{24}$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.ID)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Role.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "role",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutOKItemRole) Validate() error {
+	switch s {
+	case "admin":
+		return nil
+	case "write":
+		return nil
+	case "contributor":
+		return nil
+	case "read":
+		return nil
+	case "no_access":
+		return nil
+	case "inherit":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Role.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "role",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReqRole) Validate() error {
+	switch s {
+	case "admin":
+		return nil
+	case "write":
+		return nil
+	case "contributor":
+		return nil
+	case "read":
+		return nil
+	case "no_access":
+		return nil
+	case "inherit":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -27468,6 +29034,209 @@ func (s APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq
 	}
 }
 
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKHeaders) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Response == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Response {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Response",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.App.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "app",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Status.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "status",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemApp) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     24,
+			MinLengthSet:  true,
+			MaxLength:     24,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^[0-9a-f]{24}$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.ID)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "id",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Scope == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Scope {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "scope",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) Validate() error {
+	switch s {
+	case "openid":
+		return nil
+	case "profile":
+		return nil
+	case "email":
+		return nil
+	case "read-repos":
+		return nil
+	case "gated-repos":
+		return nil
+	case "request-gated-repos":
+		return nil
+	case "contribute-repos":
+		return nil
+	case "write-repos":
+		return nil
+	case "manage-repos":
+		return nil
+	case "manage-repos:containers":
+		return nil
+	case "read-mcp":
+		return nil
+	case "read-collections":
+		return nil
+	case "write-collections":
+		return nil
+	case "write-discussions":
+		return nil
+	case "read-billing":
+		return nil
+	case "read-memberships":
+		return nil
+	case "inference-api":
+		return nil
+	case "jobs":
+		return nil
+	case "read-endpoints":
+		return nil
+	case "write-endpoints":
+		return nil
+	case "webhooks":
+		return nil
+	case "read-network-security":
+		return nil
+	case "write-network-security":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) Validate() error {
+	switch s {
+	case "pending":
+		return nil
+	case "approved":
+		return nil
+	case "denied":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s APIOrganizationsNameSettingsRepositoriesGetDirection) Validate() error {
 	switch s {
 	case "asc":
@@ -28063,6 +29832,8 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissi
 	case "org.networkSecurity.read":
 		return nil
 	case "org.networkSecurity.write":
+		return nil
+	case "org.oauthApps.write":
 		return nil
 	case "org.analytics.read":
 		return nil
@@ -39224,13 +40995,13 @@ func (s *APISettingsMcpGetOK) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.BuiltInTools == nil {
+		if s.Experimental == nil {
 			return errors.New("nil is invalid value")
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "builtInTools",
+			Name:  "experimental",
 			Error: err,
 		})
 	}
@@ -39242,6 +41013,112 @@ func (s *APISettingsMcpGetOK) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "spaceTools",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *APISettingsMcpPutOK) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Experimental == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "experimental",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.SpaceTools == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "spaceTools",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *APISettingsMcpPutReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.SpaceTools {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "spaceTools",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *APISettingsMcpPutReqSpaceToolsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     24,
+			MinLengthSet:  true,
+			MaxLength:     24,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^[0-9a-fA-F]{24}$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.ID)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "_id",
 			Error: err,
 		})
 	}
@@ -40583,10 +42460,71 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScan) V
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -40688,10 +42626,71 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -40793,10 +42792,71 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImp
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -40898,10 +42958,71 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAi
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -41024,10 +43145,71 @@ func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTota
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -41920,10 +44102,71 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScan) Val
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusAvScanPickleImportsItem) Validate() error {
@@ -42025,10 +44268,71 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) 
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScanPickleImportsItem) Validate() error {
@@ -42130,10 +44434,71 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImpor
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusPickleImportScanPickleImportsItem) Validate() error {
@@ -42235,10 +44600,71 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiSc
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScanPickleImportsItem) Validate() error {
@@ -42361,10 +44787,71 @@ func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalS
 			Error: err,
 		})
 	}
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.ChatTemplateFindings {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "chatTemplateFindings",
+			Error: err,
+		})
+	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Level.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel) Validate() error {
+	switch s {
+	case "innocuous":
+		return nil
+	case "suspicious":
+		return nil
+	case "dangerous":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *APISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScanPickleImportsItem) Validate() error {
@@ -44398,6 +46885,8 @@ func (s APIWhoamiV2GetOK0OrgsItemSecurityRestrictionsItem) Validate() error {
 		return nil
 	case "ip":
 		return nil
+	case "oauth-app-policy":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -45121,6 +47610,8 @@ func (s OAuthUserinfoGetOKOrgsItemSecurityRestrictionsItem) Validate() error {
 		return nil
 	case "ip":
 		return nil
+	case "oauth-app-policy":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -45494,6 +47985,8 @@ func (s OAuthUserinfoPostOKOrgsItemSecurityRestrictionsItem) Validate() error {
 	case "sso":
 		return nil
 	case "ip":
+		return nil
+	case "oauth-app-policy":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
