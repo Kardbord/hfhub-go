@@ -1277,7 +1277,7 @@ type Invoker interface {
 	// `/api/keys/jwt`.
 	//
 	// GET /api/registry/token
-	APIRegistryTokenGet(ctx context.Context, options ...RequestOption) (*APIRegistryTokenGetOK, error)
+	APIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, options ...RequestOption) (*APIRegistryTokenGetOK, error)
 	// APIRepoTypeNamespaceRepoDiscussionsGet invokes GET /api/{repoType}/{namespace}/{repo}/discussions operation.
 	//
 	// Get discussions for a repo.
@@ -26851,12 +26851,12 @@ func (c *Client) sendAPIPostsUsernamePostSlugCommentPost(ctx context.Context, re
 // `/api/keys/jwt`.
 //
 // GET /api/registry/token
-func (c *Client) APIRegistryTokenGet(ctx context.Context, options ...RequestOption) (*APIRegistryTokenGetOK, error) {
-	res, err := c.sendAPIRegistryTokenGet(ctx, options...)
+func (c *Client) APIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, options ...RequestOption) (*APIRegistryTokenGetOK, error) {
+	res, err := c.sendAPIRegistryTokenGet(ctx, params, options...)
 	return res, err
 }
 
-func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, requestOptions ...RequestOption) (res *APIRegistryTokenGetOK, err error) {
+func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, params APIRegistryTokenGetParams, requestOptions ...RequestOption) (res *APIRegistryTokenGetOK, err error) {
 
 	var reqCfg requestConfig
 	reqCfg.setDefaults(c.baseClient)
@@ -26872,6 +26872,23 @@ func (c *Client) sendAPIRegistryTokenGet(ctx context.Context, requestOptions ...
 	var pathParts [1]string
 	pathParts[0] = "/api/registry/token"
 	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "service" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "service",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.StringToString(params.Service))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
 
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {

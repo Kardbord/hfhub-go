@@ -1039,6 +1039,11 @@ type APIPostsUsernamePostSlugCommentPostParams struct {
 	PostSlug string
 }
 
+// APIRegistryTokenGetParams is parameters of GET /api/registry/token operation.
+type APIRegistryTokenGetParams struct {
+	Service string
+}
+
 // APIRepoTypeNamespaceRepoDiscussionsGetParams is parameters of GET /api/{repoType}/{namespace}/{repo}/discussions operation.
 type APIRepoTypeNamespaceRepoDiscussionsGetParams struct {
 	RepoType  APIRepoTypeNamespaceRepoDiscussionsGetRepoType
