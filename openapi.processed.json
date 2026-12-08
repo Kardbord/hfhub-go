@@ -19793,17 +19793,9 @@
             "name": "service",
             "in": "query",
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "container_registry"
-                },
-                {
-                  "type": "string",
-                  "const": "https://cr.hf.co"
-                }
-              ],
-              "description": "Registry service identifier, as in the registry's challenge — placed in the JWT `aud` claim."
+              "type": "string",
+              "const": "https://cr.hf.co",
+              "description": "The registry's URL, as in its challenge — placed in the JWT `aud` claim."
             },
             "required": true
           },
