@@ -41,6 +41,35 @@ translation — the validated value space is unchanged.
 | `paths./api/jobs/{namespace}.post.requestBody.content.application/json.schema.oneOf.1.properties.timeoutSeconds.anyOf.0` | `0` | `null` |
 | `paths./api/scheduled-jobs/{namespace}.post.requestBody.content.application/json.schema.properties.jobSpec.oneOf.0.properties.timeoutSeconds.anyOf.0` | `0` | `null` |
 | `paths./api/scheduled-jobs/{namespace}.post.requestBody.content.application/json.schema.properties.jobSpec.oneOf.1.properties.timeoutSeconds.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}.get.responses.200.content.application/json.schema.items.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}.get.responses.200.content.application/json.schema.items.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.requestBody.content.application/json.schema.properties.disk.properties.sizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.requestBody.content.application/json.schema.properties.disk.properties.performance.anyOf.1.properties.iops` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.requestBody.content.application/json.schema.properties.disk.properties.performance.anyOf.1.properties.throughputMBps` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.requestBody.content.application/json.schema.properties.disk.properties.autoGrow.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.requestBody.content.application/json.schema.properties.disk.properties.autoGrow.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.get.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.get.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.requestBody.content.application/json.schema.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.requestBody.content.application/json.schema.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.requestBody.content.application/json.schema.properties.diskPerformance.anyOf.1.properties.iops` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.requestBody.content.application/json.schema.properties.diskPerformance.anyOf.1.properties.throughputMBps` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}.patch.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/start.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/start.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/stop.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/stop.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/restart.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/restart.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/disk.get.responses.200.content.application/json.schema.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/disk.get.responses.200.content.application/json.schema.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/disk.post.requestBody.content.application/json.schema.properties.sizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/disk.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.maxSizeGb` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/disk.post.responses.200.content.application/json.schema.properties.disk.properties.autoGrow.anyOf.0.properties.stepGb.anyOf.0` | `0` | `null` |
+| `paths./api/vps/{namespace}/{vpsId}/logs.get.parameters.9.schema` | `0` | `null` |
 
 ## Normalized `items` constraints
 

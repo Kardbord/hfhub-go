@@ -603,6 +603,13 @@ type Invoker interface {
 	//
 	// POST /api/jobs/{namespace}/{jobId}/auth-check/{perms}
 	APIJobsNamespaceJobIdAuthCheckPermsPost(ctx context.Context, params APIJobsNamespaceJobIdAuthCheckPermsPostParams, options ...RequestOption) (*APIJobsNamespaceJobIdAuthCheckPermsPostOK, error)
+	// APIJobsNamespaceLabelCountsGet invokes GET /api/jobs/{namespace}/label-counts operation.
+	//
+	// List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels
+	// of the most recent jobs come first.
+	//
+	// GET /api/jobs/{namespace}/label-counts
+	APIJobsNamespaceLabelCountsGet(ctx context.Context, params APIJobsNamespaceLabelCountsGetParams, options ...RequestOption) ([]APIJobsNamespaceLabelCountsGetOKItem, error)
 	// APIKernelsNamespaceRepoGet invokes GET /api/kernels/{namespace}/{repo} operation.
 	//
 	// Get kernel.
@@ -1208,9 +1215,12 @@ type Invoker interface {
 	// APIOrganizationsNameSettingsTokensPost invokes POST /api/organizations/{name}/settings/tokens operation.
 	//
 	// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and
-	// whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and
-	// `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is
-	// false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+	// whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`,
+	// READ/WRITE tokens created before it was enabled keep working without approval, so members can
+	// migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted
+	// `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value.
+	// They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing
+	// fine-grained tokens that can access the org as pending.
 	//
 	// POST /api/organizations/{name}/settings/tokens
 	APIOrganizationsNameSettingsTokensPost(ctx context.Context, request OptAPIOrganizationsNameSettingsTokensPostReq, params APIOrganizationsNameSettingsTokensPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsTokensPostOK, error)
@@ -1698,6 +1708,79 @@ type Invoker interface {
 	//
 	// GET /api/users/{username}/socials
 	APIUsersUsernameSocialsGet(ctx context.Context, params APIUsersUsernameSocialsGetParams, options ...RequestOption) (*APIUsersUsernameSocialsGetOK, error)
+	// APIVpsDiskPerformancesGet invokes GET /api/vps/disk-performances operation.
+	//
+	// Get disk performances.
+	//
+	// GET /api/vps/disk-performances
+	APIVpsDiskPerformancesGet(ctx context.Context, options ...RequestOption) ([]APIVpsDiskPerformancesGetOKItem, error)
+	// APIVpsHardwareGet invokes GET /api/vps/hardware operation.
+	//
+	// Get VPS hardware.
+	//
+	// GET /api/vps/hardware
+	APIVpsHardwareGet(ctx context.Context, options ...RequestOption) ([]APIVpsHardwareGetOKItem, error)
+	// APIVpsNamespaceGet invokes GET /api/vps/{namespace} operation.
+	//
+	// List VPS.
+	//
+	// GET /api/vps/{namespace}
+	APIVpsNamespaceGet(ctx context.Context, params APIVpsNamespaceGetParams, options ...RequestOption) (*APIVpsNamespaceGetOKHeaders, error)
+	// APIVpsNamespacePost invokes POST /api/vps/{namespace} operation.
+	//
+	// Create a VPS.
+	//
+	// POST /api/vps/{namespace}
+	APIVpsNamespacePost(ctx context.Context, request OptAPIVpsNamespacePostReq, params APIVpsNamespacePostParams, options ...RequestOption) (*APIVpsNamespacePostOK, error)
+	// APIVpsNamespaceVpsIdDiskGet invokes GET /api/vps/{namespace}/{vpsId}/disk operation.
+	//
+	// Get VPS disk.
+	//
+	// GET /api/vps/{namespace}/{vpsId}/disk
+	APIVpsNamespaceVpsIdDiskGet(ctx context.Context, params APIVpsNamespaceVpsIdDiskGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdDiskGetOK, error)
+	// APIVpsNamespaceVpsIdDiskPost invokes POST /api/vps/{namespace}/{vpsId}/disk operation.
+	//
+	// Grow VPS disk.
+	//
+	// POST /api/vps/{namespace}/{vpsId}/disk
+	APIVpsNamespaceVpsIdDiskPost(ctx context.Context, request OptAPIVpsNamespaceVpsIdDiskPostReq, params APIVpsNamespaceVpsIdDiskPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdDiskPostOK, error)
+	// APIVpsNamespaceVpsIdGet invokes GET /api/vps/{namespace}/{vpsId} operation.
+	//
+	// Get a VPS.
+	//
+	// GET /api/vps/{namespace}/{vpsId}
+	APIVpsNamespaceVpsIdGet(ctx context.Context, params APIVpsNamespaceVpsIdGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdGetOK, error)
+	// APIVpsNamespaceVpsIdLogsGet invokes GET /api/vps/{namespace}/{vpsId}/logs operation.
+	//
+	// Get the logs of a VPS as a paginated JSON array, or stream them with server-sent events when the
+	// request has `Accept: text/event-stream`.
+	//
+	// GET /api/vps/{namespace}/{vpsId}/logs
+	APIVpsNamespaceVpsIdLogsGet(ctx context.Context, params APIVpsNamespaceVpsIdLogsGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdLogsGetOKHeaders, error)
+	// APIVpsNamespaceVpsIdPatch invokes PATCH /api/vps/{namespace}/{vpsId} operation.
+	//
+	// Update a VPS.
+	//
+	// PATCH /api/vps/{namespace}/{vpsId}
+	APIVpsNamespaceVpsIdPatch(ctx context.Context, request OptAPIVpsNamespaceVpsIdPatchReq, params APIVpsNamespaceVpsIdPatchParams, options ...RequestOption) (*APIVpsNamespaceVpsIdPatchOK, error)
+	// APIVpsNamespaceVpsIdRestartPost invokes POST /api/vps/{namespace}/{vpsId}/restart operation.
+	//
+	// Restart a running VPS.
+	//
+	// POST /api/vps/{namespace}/{vpsId}/restart
+	APIVpsNamespaceVpsIdRestartPost(ctx context.Context, params APIVpsNamespaceVpsIdRestartPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdRestartPostOK, error)
+	// APIVpsNamespaceVpsIdStartPost invokes POST /api/vps/{namespace}/{vpsId}/start operation.
+	//
+	// Start a stopped VPS.
+	//
+	// POST /api/vps/{namespace}/{vpsId}/start
+	APIVpsNamespaceVpsIdStartPost(ctx context.Context, params APIVpsNamespaceVpsIdStartPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdStartPostOK, error)
+	// APIVpsNamespaceVpsIdStopPost invokes POST /api/vps/{namespace}/{vpsId}/stop operation.
+	//
+	// Stop a running VPS. Its disk is kept, and billed, until it is deleted.
+	//
+	// POST /api/vps/{namespace}/{vpsId}/stop
+	APIVpsNamespaceVpsIdStopPost(ctx context.Context, params APIVpsNamespaceVpsIdStopPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdStopPostOK, error)
 	// APIWhoamiV2Get invokes GET /api/whoami-v2 operation.
 	//
 	// Get information about the user and auth method used.
@@ -12706,6 +12789,128 @@ func (c *Client) sendAPIJobsNamespaceJobIdAuthCheckPermsPost(ctx context.Context
 	}
 
 	result, err := decodeAPIJobsNamespaceJobIdAuthCheckPermsPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIJobsNamespaceLabelCountsGet invokes GET /api/jobs/{namespace}/label-counts operation.
+//
+// List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels
+// of the most recent jobs come first.
+//
+// GET /api/jobs/{namespace}/label-counts
+func (c *Client) APIJobsNamespaceLabelCountsGet(ctx context.Context, params APIJobsNamespaceLabelCountsGetParams, options ...RequestOption) ([]APIJobsNamespaceLabelCountsGetOKItem, error) {
+	res, err := c.sendAPIJobsNamespaceLabelCountsGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIJobsNamespaceLabelCountsGet(ctx context.Context, params APIJobsNamespaceLabelCountsGetParams, requestOptions ...RequestOption) (res []APIJobsNamespaceLabelCountsGetOKItem, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/jobs/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/label-counts"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIJobsNamespaceLabelCountsGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIJobsNamespaceLabelCountsGetResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -25421,9 +25626,12 @@ func (c *Client) sendAPIOrganizationsNameSettingsTokensGet(ctx context.Context, 
 // APIOrganizationsNameSettingsTokensPost invokes POST /api/organizations/{name}/settings/tokens operation.
 //
 // Set whether members must use fine-grained tokens, whether those tokens need admin approval, and
-// whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and
-// `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is
-// false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+// whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`,
+// READ/WRITE tokens created before it was enabled keep working without approval, so members can
+// migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted
+// `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value.
+// They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing
+// fine-grained tokens that can access the org as pending.
 //
 // POST /api/organizations/{name}/settings/tokens
 func (c *Client) APIOrganizationsNameSettingsTokensPost(ctx context.Context, request OptAPIOrganizationsNameSettingsTokensPostReq, params APIOrganizationsNameSettingsTokensPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsTokensPostOK, error) {
@@ -36311,6 +36519,1819 @@ func (c *Client) sendAPIUsersUsernameSocialsGet(ctx context.Context, params APIU
 	}
 
 	result, err := decodeAPIUsersUsernameSocialsGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsDiskPerformancesGet invokes GET /api/vps/disk-performances operation.
+//
+// Get disk performances.
+//
+// GET /api/vps/disk-performances
+func (c *Client) APIVpsDiskPerformancesGet(ctx context.Context, options ...RequestOption) ([]APIVpsDiskPerformancesGetOKItem, error) {
+	res, err := c.sendAPIVpsDiskPerformancesGet(ctx, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsDiskPerformancesGet(ctx context.Context, requestOptions ...RequestOption) (res []APIVpsDiskPerformancesGetOKItem, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [1]string
+	pathParts[0] = "/api/vps/disk-performances"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsDiskPerformancesGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsDiskPerformancesGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsHardwareGet invokes GET /api/vps/hardware operation.
+//
+// Get VPS hardware.
+//
+// GET /api/vps/hardware
+func (c *Client) APIVpsHardwareGet(ctx context.Context, options ...RequestOption) ([]APIVpsHardwareGetOKItem, error) {
+	res, err := c.sendAPIVpsHardwareGet(ctx, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsHardwareGet(ctx context.Context, requestOptions ...RequestOption) (res []APIVpsHardwareGetOKItem, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [1]string
+	pathParts[0] = "/api/vps/hardware"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsHardwareGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsHardwareGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceGet invokes GET /api/vps/{namespace} operation.
+//
+// List VPS.
+//
+// GET /api/vps/{namespace}
+func (c *Client) APIVpsNamespaceGet(ctx context.Context, params APIVpsNamespaceGetParams, options ...RequestOption) (*APIVpsNamespaceGetOKHeaders, error) {
+	res, err := c.sendAPIVpsNamespaceGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceGet(ctx context.Context, params APIVpsNamespaceGetParams, requestOptions ...RequestOption) (res *APIVpsNamespaceGetOKHeaders, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [2]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "cursor" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "cursor",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Cursor.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespacePost invokes POST /api/vps/{namespace} operation.
+//
+// Create a VPS.
+//
+// POST /api/vps/{namespace}
+func (c *Client) APIVpsNamespacePost(ctx context.Context, request OptAPIVpsNamespacePostReq, params APIVpsNamespacePostParams, options ...RequestOption) (*APIVpsNamespacePostOK, error) {
+	res, err := c.sendAPIVpsNamespacePost(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespacePost(ctx context.Context, request OptAPIVpsNamespacePostReq, params APIVpsNamespacePostParams, requestOptions ...RequestOption) (res *APIVpsNamespacePostOK, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [2]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIVpsNamespacePostRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespacePostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespacePostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdDiskGet invokes GET /api/vps/{namespace}/{vpsId}/disk operation.
+//
+// Get VPS disk.
+//
+// GET /api/vps/{namespace}/{vpsId}/disk
+func (c *Client) APIVpsNamespaceVpsIdDiskGet(ctx context.Context, params APIVpsNamespaceVpsIdDiskGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdDiskGetOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdDiskGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdDiskGet(ctx context.Context, params APIVpsNamespaceVpsIdDiskGetParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdDiskGetOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/disk"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdDiskGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdDiskGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdDiskPost invokes POST /api/vps/{namespace}/{vpsId}/disk operation.
+//
+// Grow VPS disk.
+//
+// POST /api/vps/{namespace}/{vpsId}/disk
+func (c *Client) APIVpsNamespaceVpsIdDiskPost(ctx context.Context, request OptAPIVpsNamespaceVpsIdDiskPostReq, params APIVpsNamespaceVpsIdDiskPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdDiskPostOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdDiskPost(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdDiskPost(ctx context.Context, request OptAPIVpsNamespaceVpsIdDiskPostReq, params APIVpsNamespaceVpsIdDiskPostParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdDiskPostOK, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/disk"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIVpsNamespaceVpsIdDiskPostRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdDiskPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdDiskPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdGet invokes GET /api/vps/{namespace}/{vpsId} operation.
+//
+// Get a VPS.
+//
+// GET /api/vps/{namespace}/{vpsId}
+func (c *Client) APIVpsNamespaceVpsIdGet(ctx context.Context, params APIVpsNamespaceVpsIdGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdGetOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdGet(ctx context.Context, params APIVpsNamespaceVpsIdGetParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdGetOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [4]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdLogsGet invokes GET /api/vps/{namespace}/{vpsId}/logs operation.
+//
+// Get the logs of a VPS as a paginated JSON array, or stream them with server-sent events when the
+// request has `Accept: text/event-stream`.
+//
+// GET /api/vps/{namespace}/{vpsId}/logs
+func (c *Client) APIVpsNamespaceVpsIdLogsGet(ctx context.Context, params APIVpsNamespaceVpsIdLogsGetParams, options ...RequestOption) (*APIVpsNamespaceVpsIdLogsGetOKHeaders, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdLogsGet(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdLogsGet(ctx context.Context, params APIVpsNamespaceVpsIdLogsGetParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdLogsGetOKHeaders, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/logs"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "level" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "level",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Level.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "search" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "search",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Search.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "since" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "since",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Since.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "until" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "until",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Until.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "order" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "order",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Order.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "tail" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "tail",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Tail.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "line_max_length" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "line_max_length",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.LineMaxLength.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "cursor" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "cursor",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Cursor.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdLogsGetOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdLogsGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdPatch invokes PATCH /api/vps/{namespace}/{vpsId} operation.
+//
+// Update a VPS.
+//
+// PATCH /api/vps/{namespace}/{vpsId}
+func (c *Client) APIVpsNamespaceVpsIdPatch(ctx context.Context, request OptAPIVpsNamespaceVpsIdPatchReq, params APIVpsNamespaceVpsIdPatchParams, options ...RequestOption) (*APIVpsNamespaceVpsIdPatchOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdPatch(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdPatch(ctx context.Context, request OptAPIVpsNamespaceVpsIdPatchReq, params APIVpsNamespaceVpsIdPatchParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdPatchOK, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [4]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIVpsNamespaceVpsIdPatchRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdPatchOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdPatchResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdRestartPost invokes POST /api/vps/{namespace}/{vpsId}/restart operation.
+//
+// Restart a running VPS.
+//
+// POST /api/vps/{namespace}/{vpsId}/restart
+func (c *Client) APIVpsNamespaceVpsIdRestartPost(ctx context.Context, params APIVpsNamespaceVpsIdRestartPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdRestartPostOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdRestartPost(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdRestartPost(ctx context.Context, params APIVpsNamespaceVpsIdRestartPostParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdRestartPostOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/restart"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdRestartPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdRestartPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdStartPost invokes POST /api/vps/{namespace}/{vpsId}/start operation.
+//
+// Start a stopped VPS.
+//
+// POST /api/vps/{namespace}/{vpsId}/start
+func (c *Client) APIVpsNamespaceVpsIdStartPost(ctx context.Context, params APIVpsNamespaceVpsIdStartPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdStartPostOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdStartPost(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdStartPost(ctx context.Context, params APIVpsNamespaceVpsIdStartPostParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdStartPostOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/start"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdStartPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdStartPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// APIVpsNamespaceVpsIdStopPost invokes POST /api/vps/{namespace}/{vpsId}/stop operation.
+//
+// Stop a running VPS. Its disk is kept, and billed, until it is deleted.
+//
+// POST /api/vps/{namespace}/{vpsId}/stop
+func (c *Client) APIVpsNamespaceVpsIdStopPost(ctx context.Context, params APIVpsNamespaceVpsIdStopPostParams, options ...RequestOption) (*APIVpsNamespaceVpsIdStopPostOK, error) {
+	res, err := c.sendAPIVpsNamespaceVpsIdStopPost(ctx, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIVpsNamespaceVpsIdStopPost(ctx context.Context, params APIVpsNamespaceVpsIdStopPostParams, requestOptions ...RequestOption) (res *APIVpsNamespaceVpsIdStopPostOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [5]string
+	pathParts[0] = "/api/vps/"
+	{
+		// Encode "namespace" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "namespace",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Namespace))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/"
+	{
+		// Encode "vpsId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "vpsId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.VpsId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/stop"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIVpsNamespaceVpsIdStopPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIVpsNamespaceVpsIdStopPostResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

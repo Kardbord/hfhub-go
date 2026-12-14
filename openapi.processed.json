@@ -444,6 +444,11 @@
       "description": "The following endpoints manage jobs."
     },
     {
+      "name": "vps",
+      "x-displayName": "VPS",
+      "description": "The following endpoints manage VPS: long-lived instances owned by a user or an organization."
+    },
+    {
       "name": "resource-groups",
       "x-displayName": "Resource groups",
       "description": "The following endpoints manage resource groups. Resource groups are a Team or Enterprise feature."
@@ -1726,7 +1731,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -1738,7 +1743,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -1756,7 +1762,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -1982,7 +1988,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -1994,7 +2000,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -2012,7 +2019,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -3069,7 +3076,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -3081,7 +3088,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -3099,7 +3107,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -3325,7 +3333,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -3337,7 +3345,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -3355,7 +3364,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -4620,7 +4629,7 @@
                         "description": "Organization member the token belongs to"
                       },
                       "authorization": {
-                        "description": "Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked",
+                        "description": "Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on `exempt` tokens",
                         "type": "object",
                         "properties": {
                           "status": {
@@ -4629,15 +4638,16 @@
                               "pending",
                               "approved",
                               "revoked",
-                              "denied"
+                              "denied",
+                              "exempt"
                             ],
-                            "description": "`pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew access it had already been granted"
+                            "description": "`pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access it had already been granted, and `exempt` for `read` and `write` tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them"
                           },
                           "requestedAt": {
+                            "description": "Date the token first requested access to the organization. Absent on `exempt` tokens",
                             "type": "string",
                             "format": "date-time",
-                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                            "description": "Date the token first requested access to the organization"
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                           },
                           "authorizedAt": {
                             "description": "Date the token was granted access, recorded when the organization grants it automatically because the owner already holds write access",
@@ -4668,8 +4678,7 @@
                           }
                         },
                         "required": [
-                          "status",
-                          "requestedAt"
+                          "status"
                         ],
                         "additionalProperties": false
                       },
@@ -4804,7 +4813,9 @@
                                       "sql-console.embed.read",
                                       "sql-console.embed.write",
                                       "job.read",
-                                      "job.write"
+                                      "job.write",
+                                      "vps.read",
+                                      "vps.write"
                                     ]
                                   },
                                   "description": "Permissions the token holds on the entity"
@@ -4912,7 +4923,7 @@
         ]
       },
       "post": {
-        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
+        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`, READ/WRITE tokens created before it was enabled keep working without approval, so members can migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value. They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
         "summary": "Update token policy",
         "tags": [
           "orgs"
@@ -4925,6 +4936,9 @@
                 "type": "object",
                 "properties": {
                   "enforceFineGrained": {
+                    "type": "boolean"
+                  },
+                  "exemptExistingClassicTokens": {
                     "type": "boolean"
                   },
                   "requiresApproval": {
@@ -4952,6 +4966,9 @@
                     "enforceFineGrained": {
                       "type": "boolean"
                     },
+                    "exemptExistingClassicTokens": {
+                      "type": "boolean"
+                    },
                     "requiresApproval": {
                       "type": "boolean"
                     },
@@ -4961,6 +4978,7 @@
                   },
                   "required": [
                     "enforceFineGrained",
+                    "exemptExistingClassicTokens",
                     "requiresApproval",
                     "requiresRepoScope"
                   ],
@@ -5059,6 +5077,7 @@
                                 "read-memberships",
                                 "inference-api",
                                 "jobs",
+                                "vps",
                                 "read-endpoints",
                                 "write-endpoints",
                                 "webhooks",
@@ -5765,6 +5784,10 @@
                           "org.token_approval.authorization_request.denied",
                           "org.token_repo_scope.enabled",
                           "org.token_repo_scope.disabled",
+                          "org.token_fine_grained.enabled",
+                          "org.token_fine_grained.disabled",
+                          "org.token_classic_exemption.enabled",
+                          "org.token_classic_exemption.disabled",
                           "org.oauth_app_approval.enabled",
                           "org.oauth_app_approval.disabled",
                           "org.oauth_app_approval.requested",
@@ -5823,6 +5846,7 @@
                           "scheduled_job.run",
                           "scheduled_job.update_schedule",
                           "scheduled_job.update_labels",
+                          "vps.ssh_access",
                           "org.service_account.create",
                           "org.service_account.delete",
                           "org.service_account.token.create",
@@ -11921,6 +11945,7 @@
                                 "collection.write",
                                 "resourceGroup.write",
                                 "job.write",
+                                "vps.write",
                                 "org.serviceAccounts.read",
                                 "org.serviceAccounts.write",
                                 "org.auditLog.write"
@@ -12151,6 +12176,7 @@
                         "collection.write",
                         "resourceGroup.write",
                         "job.write",
+                        "vps.write",
                         "org.serviceAccounts.read",
                         "org.serviceAccounts.write",
                         "org.auditLog.write"
@@ -12468,6 +12494,7 @@
                         "collection.write",
                         "resourceGroup.write",
                         "job.write",
+                        "vps.write",
                         "org.serviceAccounts.read",
                         "org.serviceAccounts.write",
                         "org.auditLog.write"
@@ -49442,6 +49469,7 @@
                                               "enum": [
                                                 "baseten",
                                                 "cerebras",
+                                                "cloudflare",
                                                 "cohere",
                                                 "deepinfra",
                                                 "featherless",
@@ -51210,7 +51238,7 @@
                           "type": "string"
                         },
                         "readOnly": {
-                          "description": "Read-only mount (true for repos, false default for buckets)",
+                          "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                           "type": "boolean"
                         },
                         "path": {
@@ -52276,7 +52304,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount (true for repos, false default for buckets)",
+                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -53989,31 +54017,13 @@
                             "type": "string"
                           },
                           "serviceAccount": {
-                            "description": "Set when the user is a service account",
+                            "description": "Present when the requester is a service account acting for an organization",
                             "type": "object",
                             "properties": {
-                              "id": {
-                                "type": "string",
-                                "minLength": 24,
-                                "maxLength": 24,
-                                "pattern": "^[0-9a-f]{24}$",
-                                "description": "A hex string of 24 characters representing an ObjectId."
-                              },
-                              "org": {
-                                "type": "string"
-                              },
-                              "orgAvatarUrl": {
-                                "type": "string"
-                              },
-                              "description": {
+                              "orgName": {
                                 "type": "string"
                               }
                             },
-                            "required": [
-                              "id",
-                              "org",
-                              "orgAvatarUrl"
-                            ],
                             "additionalProperties": false
                           },
                           "type": {
@@ -54442,31 +54452,13 @@
                             "type": "string"
                           },
                           "serviceAccount": {
-                            "description": "Set when the user is a service account",
+                            "description": "Present when the requester is a service account acting for an organization",
                             "type": "object",
                             "properties": {
-                              "id": {
-                                "type": "string",
-                                "minLength": 24,
-                                "maxLength": 24,
-                                "pattern": "^[0-9a-f]{24}$",
-                                "description": "A hex string of 24 characters representing an ObjectId."
-                              },
-                              "org": {
-                                "type": "string"
-                              },
-                              "orgAvatarUrl": {
-                                "type": "string"
-                              },
-                              "description": {
+                              "orgName": {
                                 "type": "string"
                               }
                             },
-                            "required": [
-                              "id",
-                              "org",
-                              "orgAvatarUrl"
-                            ],
                             "additionalProperties": false
                           },
                           "type": {
@@ -55948,6 +55940,7 @@
                                       "enum": [
                                         "baseten",
                                         "cerebras",
+                                        "cloudflare",
                                         "cohere",
                                         "deepinfra",
                                         "featherless",
@@ -60798,6 +60791,7 @@
                                           "enum": [
                                             "baseten",
                                             "cerebras",
+                                            "cloudflare",
                                             "cohere",
                                             "deepinfra",
                                             "featherless",
@@ -63390,6 +63384,7 @@
                                               "enum": [
                                                 "baseten",
                                                 "cerebras",
+                                                "cloudflare",
                                                 "cohere",
                                                 "deepinfra",
                                                 "featherless",
@@ -65821,6 +65816,7 @@
                                           "enum": [
                                             "baseten",
                                             "cerebras",
+                                            "cloudflare",
                                             "cohere",
                                             "deepinfra",
                                             "featherless",
@@ -68405,6 +68401,7 @@
                                               "enum": [
                                                 "baseten",
                                                 "cerebras",
+                                                "cloudflare",
                                                 "cohere",
                                                 "deepinfra",
                                                 "featherless",
@@ -70871,6 +70868,7 @@
                                           "enum": [
                                             "baseten",
                                             "cerebras",
+                                            "cloudflare",
                                             "cohere",
                                             "deepinfra",
                                             "featherless",
@@ -73338,6 +73336,7 @@
                                           "enum": [
                                             "baseten",
                                             "cerebras",
+                                            "cloudflare",
                                             "cohere",
                                             "deepinfra",
                                             "featherless",
@@ -75816,6 +75815,7 @@
                                           "enum": [
                                             "baseten",
                                             "cerebras",
+                                            "cloudflare",
                                             "cohere",
                                             "deepinfra",
                                             "featherless",
@@ -78233,6 +78233,7 @@
                                                 "enum": [
                                                   "baseten",
                                                   "cerebras",
+                                                  "cloudflare",
                                                   "cohere",
                                                   "deepinfra",
                                                   "featherless",
@@ -83858,7 +83859,7 @@
                         "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                       },
                       "volumes": {
-                        "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                        "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                         "minItems": 1,
                         "type": "array",
                         "items": {
@@ -83870,7 +83871,8 @@
                                 "bucket",
                                 "model",
                                 "dataset",
-                                "space"
+                                "space",
+                                "container-creds"
                               ]
                             },
                             "source": {
@@ -83888,7 +83890,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount (true for repos, false default for buckets)",
+                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -84114,7 +84116,7 @@
                         "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                       },
                       "volumes": {
-                        "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                        "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                         "minItems": 1,
                         "type": "array",
                         "items": {
@@ -84126,7 +84128,8 @@
                                 "bucket",
                                 "model",
                                 "dataset",
-                                "space"
+                                "space",
+                                "container-creds"
                               ]
                             },
                             "source": {
@@ -84144,7 +84147,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount (true for repos, false default for buckets)",
+                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -84818,6 +84821,56 @@
               ]
             },
             "required": false
+          }
+        ]
+      }
+    },
+    "/api/jobs/{namespace}/label-counts": {
+      "get": {
+        "description": "List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first.",
+        "summary": "List job labels",
+        "tags": [
+          "jobs"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "The label, formatted as 'key=value'"
+                      },
+                      "count": {
+                        "type": "number",
+                        "description": "The number of jobs with this label"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "count"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "The labels and their job counts"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ]
       }
@@ -87643,7 +87696,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -87655,7 +87708,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -87673,7 +87727,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -87899,7 +87953,7 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -87911,7 +87965,8 @@
                                     "bucket",
                                     "model",
                                     "dataset",
-                                    "space"
+                                    "space",
+                                    "container-creds"
                                   ]
                                 },
                                 "source": {
@@ -87929,7 +87984,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount (true for repos, false default for buckets)",
+                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -90905,6 +90960,3144 @@
             "schema": {
               "type": "string"
             }
+          }
+        ]
+      }
+    },
+    "/api/vps/hardware": {
+      "get": {
+        "summary": "Get VPS hardware",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "cpu": {
+                        "type": "number"
+                      },
+                      "memoryGb": {
+                        "type": "number"
+                      },
+                      "accelerator": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "model": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "number"
+                              },
+                              "vramGb": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "model",
+                              "quantity",
+                              "vramGb"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "cpu",
+                      "memoryGb",
+                      "accelerator"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "The hardware a VPS can be created with"
+          }
+        }
+      }
+    },
+    "/api/vps/disk-performances": {
+      "get": {
+        "summary": "Get disk performances",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "iops": {
+                        "type": "number"
+                      },
+                      "throughputMBps": {
+                        "type": "number"
+                      },
+                      "default": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "iops",
+                      "throughputMBps",
+                      "default"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "The disk performance tiers a VPS can use, besides custom IOPS and throughput"
+          }
+        }
+      }
+    },
+    "/api/vps/{namespace}": {
+      "get": {
+        "summary": "List VPS",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "description": "RFC 3339 date"
+                      },
+                      "owner": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "user",
+                              "org"
+                            ]
+                          },
+                          "avatarUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type",
+                          "avatarUrl"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "createdBy": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "flavor": {
+                        "type": "string"
+                      },
+                      "dockerImage": {
+                        "type": "string"
+                      },
+                      "labels": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "sshPublicKeys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "initScript": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "keepPublicIp": {
+                        "type": "boolean"
+                      },
+                      "disk": {
+                        "type": "object",
+                        "properties": {
+                          "sizeGb": {
+                            "type": "number"
+                          },
+                          "performance": {
+                            "type": "object",
+                            "properties": {
+                              "tier": {
+                                "description": "`null` for custom IOPS and throughput",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "iops": {
+                                "type": "number"
+                              },
+                              "throughputMBps": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "tier",
+                              "iops",
+                              "throughputMBps"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "autoGrow": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "maxSizeGb": {
+                                    "type": "number",
+                                    "exclusiveMinimum": true,
+                                    "description": "Size the disk never grows past",
+                                    "minimum": 0
+                                  },
+                                  "stepGb": {
+                                    "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "exclusiveMinimum": true,
+                                        "minimum": 0
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "thresholdPercent": {
+                                    "description": "Usage that triggers a grow",
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 100
+                                  }
+                                },
+                                "required": [
+                                  "maxSizeGb"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "sizeGb",
+                          "performance",
+                          "autoGrow"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": {
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "PENDING",
+                              "RUNNING",
+                              "STOPPED",
+                              "ERROR"
+                            ]
+                          },
+                          "message": {
+                            "description": "Why the VPS is not running, when known",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "publicIp": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sshReady": {
+                            "type": "boolean",
+                            "description": "Whether the VPS answers SSH on its public IP"
+                          },
+                          "diskChange": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "state": {
+                                    "type": "string",
+                                    "enum": [
+                                      "in_progress",
+                                      "failed"
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "state",
+                                  "message"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A disk size or performance change not applied yet, or refused"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "stage",
+                          "message",
+                          "publicIp",
+                          "sshReady",
+                          "diskChange"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "warnings": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "createdAt",
+                      "owner",
+                      "createdBy",
+                      "name",
+                      "flavor",
+                      "dockerImage",
+                      "labels",
+                      "sshPublicKeys",
+                      "initScript",
+                      "keepPublicIp",
+                      "disk",
+                      "status",
+                      "warnings"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "The VPS of the namespace, newest first",
+            "headers": {
+              "Link": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                },
+                "description": "Link header for pagination, can contain a `rel=\"next\"` link"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "description": "Pagination cursor, from a link of a previous response's `Link` header. Other filters are ignored.",
+              "type": "string",
+              "maxLength": 4096
+            },
+            "required": false
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a VPS",
+        "tags": [
+          "vps"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "flavor": {
+                    "type": "string",
+                    "description": "Hardware flavor, from `GET /api/vps/hardware`"
+                  },
+                  "dockerImage": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Docker image the VPS boots from, e.g. `ubuntu:24.04`"
+                  },
+                  "name": {
+                    "description": "Free text, not unique within the namespace",
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "sshPublicKeys": {
+                    "description": "OpenSSH public keys allowed to log in as root. When empty, users with write access to the namespace log in with their Hub SSH keys.",
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "disk": {
+                    "type": "object",
+                    "properties": {
+                      "sizeGb": {
+                        "type": "number",
+                        "exclusiveMinimum": true,
+                        "description": "Rounded up to a whole GiB",
+                        "minimum": 0
+                      },
+                      "performance": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "iops": {
+                                "type": "integer",
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991,
+                                "minimum": 0
+                              },
+                              "throughputMBps": {
+                                "type": "number",
+                                "exclusiveMinimum": true,
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "iops",
+                              "throughputMBps"
+                            ]
+                          }
+                        ],
+                        "description": "A disk performance tier, or custom IOPS and throughput"
+                      },
+                      "autoGrow": {
+                        "type": "object",
+                        "properties": {
+                          "maxSizeGb": {
+                            "type": "number",
+                            "exclusiveMinimum": true,
+                            "description": "Size the disk never grows past",
+                            "minimum": 0
+                          },
+                          "stepGb": {
+                            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "exclusiveMinimum": true,
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "thresholdPercent": {
+                            "description": "Usage that triggers a grow",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "maxSizeGb"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "sizeGb"
+                    ]
+                  },
+                  "initScript": {
+                    "description": "Shell script of at most 16 KiB run once as root at the first boot. Stored in clear: no secrets.",
+                    "type": "string"
+                  },
+                  "keepPublicIp": {
+                    "description": "Keep the public IP while the VPS is stopped (billed) instead of releasing it",
+                    "type": "boolean"
+                  },
+                  "labels": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-zA-Z0-9_-]*$"
+                    },
+                    "description": "At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job"
+                  }
+                },
+                "required": [
+                  "flavor",
+                  "dockerImage",
+                  "disk"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS, being created"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}": {
+      "get": {
+        "summary": "Get a VPS",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update a VPS",
+        "tags": [
+          "vps"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "`null` clears the name",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "labels": {
+                    "description": "Replaces all the labels; an empty object clears them",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-zA-Z0-9_-]*$"
+                    }
+                  },
+                  "keepPublicIp": {
+                    "type": "boolean"
+                  },
+                  "autoGrow": {
+                    "description": "`null` turns auto-grow off",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "maxSizeGb": {
+                            "type": "number",
+                            "exclusiveMinimum": true,
+                            "description": "Size the disk never grows past",
+                            "minimum": 0
+                          },
+                          "stepGb": {
+                            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "exclusiveMinimum": true,
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "thresholdPercent": {
+                            "description": "Usage that triggers a grow",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "maxSizeGb"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "diskPerformance": {
+                    "description": "Changes the disk performance live",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "iops": {
+                            "type": "integer",
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991,
+                            "minimum": 0
+                          },
+                          "throughputMBps": {
+                            "type": "number",
+                            "exclusiveMinimum": true,
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "iops",
+                          "throughputMBps"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS after the update"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}/start": {
+      "post": {
+        "description": "Start a stopped VPS",
+        "summary": "Start a VPS",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS, being started"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}/stop": {
+      "post": {
+        "description": "Stop a running VPS. Its disk is kept, and billed, until it is deleted.",
+        "summary": "Stop a VPS",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS, being stopped"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}/restart": {
+      "post": {
+        "description": "Restart a running VPS",
+        "summary": "Restart a VPS",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS, being restarted"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}/disk": {
+      "get": {
+        "summary": "Get VPS disk",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "sizeGb": {
+                      "type": "number"
+                    },
+                    "performance": {
+                      "type": "object",
+                      "properties": {
+                        "tier": {
+                          "description": "`null` for custom IOPS and throughput",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "iops": {
+                          "type": "number"
+                        },
+                        "throughputMBps": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "tier",
+                        "iops",
+                        "throughputMBps"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "autoGrow": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "maxSizeGb": {
+                              "type": "number",
+                              "exclusiveMinimum": true,
+                              "description": "Size the disk never grows past",
+                              "minimum": 0
+                            },
+                            "stepGb": {
+                              "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "thresholdPercent": {
+                              "description": "Usage that triggers a grow",
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "maxSizeGb"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "usage": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usedBytes": {
+                              "type": "number"
+                            },
+                            "capacityBytes": {
+                              "type": "number"
+                            },
+                            "measuredAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "usedBytes",
+                            "capacityBytes",
+                            "measuredAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "`null` until the VPS has run long enough to be measured"
+                    },
+                    "usedPercent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "change": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "type": "string",
+                              "enum": [
+                                "in_progress",
+                                "failed"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "state",
+                            "message"
+                          ],
+                          "additionalProperties": false,
+                          "description": "A disk size or performance change not applied yet, or refused"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sizeGb",
+                    "performance",
+                    "autoGrow",
+                    "usage",
+                    "usedPercent",
+                    "change"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The disk of the VPS and its last measured usage"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Grow VPS disk",
+        "tags": [
+          "vps"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "sizeGb": {
+                    "type": "number",
+                    "exclusiveMinimum": true,
+                    "description": "New disk size, rounded up to a whole GiB: a disk can only grow",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "sizeGb"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "RFC 3339 date"
+                    },
+                    "owner": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "org"
+                          ]
+                        },
+                        "avatarUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "flavor": {
+                      "type": "string"
+                    },
+                    "dockerImage": {
+                      "type": "string"
+                    },
+                    "labels": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "sshPublicKeys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "initScript": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keepPublicIp": {
+                      "type": "boolean"
+                    },
+                    "disk": {
+                      "type": "object",
+                      "properties": {
+                        "sizeGb": {
+                          "type": "number"
+                        },
+                        "performance": {
+                          "type": "object",
+                          "properties": {
+                            "tier": {
+                              "description": "`null` for custom IOPS and throughput",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iops": {
+                              "type": "number"
+                            },
+                            "throughputMBps": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tier",
+                            "iops",
+                            "throughputMBps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "autoGrow": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "maxSizeGb": {
+                                  "type": "number",
+                                  "exclusiveMinimum": true,
+                                  "description": "Size the disk never grows past",
+                                  "minimum": 0
+                                },
+                                "stepGb": {
+                                  "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)",
+                                  "anyOf": [
+                                    {
+                                      "type": "number",
+                                      "exclusiveMinimum": true,
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "thresholdPercent": {
+                                  "description": "Usage that triggers a grow",
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "maxSizeGb"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "sizeGb",
+                        "performance",
+                        "autoGrow"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "status": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "STOPPED",
+                            "ERROR"
+                          ]
+                        },
+                        "message": {
+                          "description": "Why the VPS is not running, when known",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "publicIp": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sshReady": {
+                          "type": "boolean",
+                          "description": "Whether the VPS answers SSH on its public IP"
+                        },
+                        "diskChange": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "in_progress",
+                                    "failed"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "message"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A disk size or performance change not applied yet, or refused"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stage",
+                        "message",
+                        "publicIp",
+                        "sshReady",
+                        "diskChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "owner",
+                    "createdBy",
+                    "name",
+                    "flavor",
+                    "dockerImage",
+                    "labels",
+                    "sshPublicKeys",
+                    "initScript",
+                    "keepPublicIp",
+                    "disk",
+                    "status",
+                    "warnings"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The VPS, its disk being grown"
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/vps/{namespace}/{vpsId}/logs": {
+      "get": {
+        "description": "Get the logs of a VPS as a paginated JSON array, or stream them with server-sent events when the request has `Accept: text/event-stream`.",
+        "summary": "Get VPS logs",
+        "tags": [
+          "vps"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "timestamp": {
+                        "type": "string"
+                      },
+                      "level": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "stream": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "timestamp",
+                      "level",
+                      "stream",
+                      "line"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "Log entries",
+            "headers": {
+              "Link": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                },
+                "description": "Link header for pagination, can contain `rel=\"next\"`, `rel=\"prev\"` and `rel=\"next_sse\"` links. Request `next_sse` with `Accept: text/event-stream` to stream the logs that follow."
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "schema": {
+              "description": "Filter by log level",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "description": "Case-insensitive substring search on the log line",
+              "type": "string",
+              "maxLength": 1024
+            },
+            "required": false
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "schema": {
+              "description": "Lower bound of the time window, inclusive (RFC 3339)",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "schema": {
+              "description": "Upper bound of the time window, inclusive (RFC 3339). JSON only.",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "description": "JSON only",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "description": "JSON only",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "required": false
+          },
+          {
+            "name": "tail",
+            "in": "query",
+            "schema": {
+              "description": "Maximum number of recent lines to send first. Stream only.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "required": false
+          },
+          {
+            "name": "line_max_length",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991,
+              "minimum": 0
+            },
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "description": "Pagination cursor, from a link of a previous response's `Link` header. Other filters are ignored.",
+              "type": "string",
+              "maxLength": 4096
+            },
+            "required": false
           }
         ]
       }

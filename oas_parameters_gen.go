@@ -454,6 +454,11 @@ type APIJobsNamespaceJobIdAuthCheckPermsPostParams struct {
 	Perms     APIJobsNamespaceJobIdAuthCheckPermsPostPerms
 }
 
+// APIJobsNamespaceLabelCountsGetParams is parameters of GET /api/jobs/{namespace}/label-counts operation.
+type APIJobsNamespaceLabelCountsGetParams struct {
+	Namespace string
+}
+
 // APIKernelsNamespaceRepoGetParams is parameters of GET /api/kernels/{namespace}/{repo} operation.
 type APIKernelsNamespaceRepoGetParams struct {
 	Namespace string
@@ -1403,6 +1408,75 @@ type APIUsersUsernameOverviewGetParams struct {
 // APIUsersUsernameSocialsGetParams is parameters of GET /api/users/{username}/socials operation.
 type APIUsersUsernameSocialsGetParams struct {
 	Username string
+}
+
+// APIVpsNamespaceGetParams is parameters of GET /api/vps/{namespace} operation.
+type APIVpsNamespaceGetParams struct {
+	Namespace string
+	Limit     OptInt    `json:",omitempty,omitzero"`
+	Cursor    OptString `json:",omitempty,omitzero"`
+}
+
+// APIVpsNamespacePostParams is parameters of POST /api/vps/{namespace} operation.
+type APIVpsNamespacePostParams struct {
+	Namespace string
+}
+
+// APIVpsNamespaceVpsIdDiskGetParams is parameters of GET /api/vps/{namespace}/{vpsId}/disk operation.
+type APIVpsNamespaceVpsIdDiskGetParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdDiskPostParams is parameters of POST /api/vps/{namespace}/{vpsId}/disk operation.
+type APIVpsNamespaceVpsIdDiskPostParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdGetParams is parameters of GET /api/vps/{namespace}/{vpsId} operation.
+type APIVpsNamespaceVpsIdGetParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdLogsGetParams is parameters of GET /api/vps/{namespace}/{vpsId}/logs operation.
+type APIVpsNamespaceVpsIdLogsGetParams struct {
+	Namespace     string
+	VpsId         string
+	Level         OptString                           `json:",omitempty,omitzero"`
+	Search        OptString                           `json:",omitempty,omitzero"`
+	Since         OptString                           `json:",omitempty,omitzero"`
+	Until         OptString                           `json:",omitempty,omitzero"`
+	Order         OptAPIVpsNamespaceVpsIdLogsGetOrder `json:",omitempty,omitzero"`
+	Limit         OptInt                              `json:",omitempty,omitzero"`
+	Tail          OptInt                              `json:",omitempty,omitzero"`
+	LineMaxLength OptInt                              `json:",omitempty,omitzero"`
+	Cursor        OptString                           `json:",omitempty,omitzero"`
+}
+
+// APIVpsNamespaceVpsIdPatchParams is parameters of PATCH /api/vps/{namespace}/{vpsId} operation.
+type APIVpsNamespaceVpsIdPatchParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdRestartPostParams is parameters of POST /api/vps/{namespace}/{vpsId}/restart operation.
+type APIVpsNamespaceVpsIdRestartPostParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdStartPostParams is parameters of POST /api/vps/{namespace}/{vpsId}/start operation.
+type APIVpsNamespaceVpsIdStartPostParams struct {
+	Namespace string
+	VpsId     string
+}
+
+// APIVpsNamespaceVpsIdStopPostParams is parameters of POST /api/vps/{namespace}/{vpsId}/stop operation.
+type APIVpsNamespaceVpsIdStopPostParams struct {
+	Namespace string
+	VpsId     string
 }
 
 // BucketsNamespaceRepoResolvePathGetParams is parameters of GET /buckets/{namespace}/{repo}/resolve/{path} operation.

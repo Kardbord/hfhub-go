@@ -50182,6 +50182,119 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostOKUser) UnmarshalJSON(data []byt
 }
 
 // Encode implements json.Marshaler.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("label")
+		e.Str(s.Label)
+	}
+	{
+		e.FieldStart("count")
+		e.Float64(s.Count)
+	}
+}
+
+var jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem = [2]string{
+	0: "label",
+	1: "count",
+}
+
+// Decode decodes APIJobsNamespaceLabelCountsGetOKItem from json.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIJobsNamespaceLabelCountsGetOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "label":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Label = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"label\"")
+			}
+		case "count":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Count = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"count\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIJobsNamespaceLabelCountsGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem) {
+					name = jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *APIKernelsNamespaceRepoGetOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -72260,6 +72373,14 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled:
@@ -72376,6 +72497,8 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateSchedule
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountDelete:
@@ -101098,6 +101221,8 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensIte
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemResourceGroupWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite
+	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsWrite:
@@ -102104,6 +102229,8 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermiss
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemResourceGroupWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsWrite:
@@ -102938,6 +103065,8 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchRe
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemResourceGroupWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsWrite:
@@ -103724,6 +103853,8 @@ func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) Decode(d *j
 		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
 		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
 		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints:
@@ -104792,8 +104923,10 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) encodeFields(
 		s.Status.Encode(e)
 	}
 	{
-		e.FieldStart("requestedAt")
-		json.EncodeDateTime(e, s.RequestedAt)
+		if s.RequestedAt.Set {
+			e.FieldStart("requestedAt")
+			s.RequestedAt.Encode(e, json.EncodeDateTime)
+		}
 	}
 	{
 		if s.AuthorizedAt.Set {
@@ -104836,11 +104969,9 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) Decode(d *jx.
 				return errors.Wrap(err, "decode field \"status\"")
 			}
 		case "requestedAt":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.RequestedAt = v
-				if err != nil {
+				s.RequestedAt.Reset()
+				if err := s.RequestedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
 				}
 				return nil
@@ -104877,7 +105008,7 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) Decode(d *jx.
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -105077,6 +105208,8 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus) Decode(
 		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusRevoked
 	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied
+	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt
 	default:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus(v)
 	}
@@ -105677,6 +105810,10 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobRead
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite
 	default:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem(v)
 	}
@@ -105900,6 +106037,10 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) encodeFields(e *jx.Encoder) {
 		e.Bool(s.EnforceFineGrained)
 	}
 	{
+		e.FieldStart("exemptExistingClassicTokens")
+		e.Bool(s.ExemptExistingClassicTokens)
+	}
+	{
 		e.FieldStart("requiresApproval")
 		e.Bool(s.RequiresApproval)
 	}
@@ -105909,10 +106050,11 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostOK = [3]string{
+var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostOK = [4]string{
 	0: "enforceFineGrained",
-	1: "requiresApproval",
-	2: "requiresRepoScope",
+	1: "exemptExistingClassicTokens",
+	2: "requiresApproval",
+	3: "requiresRepoScope",
 }
 
 // Decode decodes APIOrganizationsNameSettingsTokensPostOK from json.
@@ -105936,8 +106078,20 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"enforceFineGrained\"")
 			}
-		case "requiresApproval":
+		case "exemptExistingClassicTokens":
 			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.ExemptExistingClassicTokens = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"exemptExistingClassicTokens\"")
+			}
+		case "requiresApproval":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.RequiresApproval = bool(v)
@@ -105949,7 +106103,7 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"requiresApproval\"")
 			}
 		case "requiresRepoScope":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.RequiresRepoScope = bool(v)
@@ -105970,7 +106124,7 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -106030,6 +106184,12 @@ func (s *APIOrganizationsNameSettingsTokensPostReq) encodeFields(e *jx.Encoder) 
 		e.Bool(s.EnforceFineGrained)
 	}
 	{
+		if s.ExemptExistingClassicTokens.Set {
+			e.FieldStart("exemptExistingClassicTokens")
+			s.ExemptExistingClassicTokens.Encode(e)
+		}
+	}
+	{
 		if s.RequiresApproval.Set {
 			e.FieldStart("requiresApproval")
 			s.RequiresApproval.Encode(e)
@@ -106043,10 +106203,11 @@ func (s *APIOrganizationsNameSettingsTokensPostReq) encodeFields(e *jx.Encoder) 
 	}
 }
 
-var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostReq = [3]string{
+var jsonFieldsNameOfAPIOrganizationsNameSettingsTokensPostReq = [4]string{
 	0: "enforceFineGrained",
-	1: "requiresApproval",
-	2: "requiresRepoScope",
+	1: "exemptExistingClassicTokens",
+	2: "requiresApproval",
+	3: "requiresRepoScope",
 }
 
 // Decode decodes APIOrganizationsNameSettingsTokensPostReq from json.
@@ -106069,6 +106230,16 @@ func (s *APIOrganizationsNameSettingsTokensPostReq) Decode(d *jx.Decoder) error 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"enforceFineGrained\"")
+			}
+		case "exemptExistingClassicTokens":
+			if err := func() error {
+				s.ExemptExistingClassicTokens.Reset()
+				if err := s.ExemptExistingClassicTokens.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"exemptExistingClassicTokens\"")
 			}
 		case "requiresApproval":
 			if err := func() error {
@@ -168183,6 +168354,13911 @@ func (s *APIUsersUsernameSocialsGetOKSocialHandles) UnmarshalJSON(data []byte) e
 	return s.Decode(d)
 }
 
+// Encode implements json.Marshaler.
+func (s *APIVpsDiskPerformancesGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsDiskPerformancesGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("description")
+		e.Str(s.Description)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+	{
+		e.FieldStart("default")
+		e.Bool(s.Default)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsDiskPerformancesGetOKItem = [5]string{
+	0: "name",
+	1: "description",
+	2: "iops",
+	3: "throughputMBps",
+	4: "default",
+}
+
+// Decode decodes APIVpsDiskPerformancesGetOKItem from json.
+func (s *APIVpsDiskPerformancesGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsDiskPerformancesGetOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "description":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Description = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		case "default":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := d.Bool()
+				s.Default = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"default\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsDiskPerformancesGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsDiskPerformancesGetOKItem) {
+					name = jsonFieldsNameOfAPIVpsDiskPerformancesGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsDiskPerformancesGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsDiskPerformancesGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsHardwareGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsHardwareGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("cpu")
+		e.Float64(s.CPU)
+	}
+	{
+		e.FieldStart("memoryGb")
+		e.Float64(s.MemoryGb)
+	}
+	{
+		e.FieldStart("accelerator")
+		s.Accelerator.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsHardwareGetOKItem = [4]string{
+	0: "name",
+	1: "cpu",
+	2: "memoryGb",
+	3: "accelerator",
+}
+
+// Decode decodes APIVpsHardwareGetOKItem from json.
+func (s *APIVpsHardwareGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsHardwareGetOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "cpu":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.CPU = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"cpu\"")
+			}
+		case "memoryGb":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.MemoryGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"memoryGb\"")
+			}
+		case "accelerator":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Accelerator.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"accelerator\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsHardwareGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsHardwareGetOKItem) {
+					name = jsonFieldsNameOfAPIVpsHardwareGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsHardwareGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsHardwareGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsHardwareGetOKItemAccelerator) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsHardwareGetOKItemAccelerator) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("model")
+		e.Str(s.Model)
+	}
+	{
+		e.FieldStart("quantity")
+		e.Float64(s.Quantity)
+	}
+	{
+		e.FieldStart("vramGb")
+		s.VramGb.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsHardwareGetOKItemAccelerator = [3]string{
+	0: "model",
+	1: "quantity",
+	2: "vramGb",
+}
+
+// Decode decodes APIVpsHardwareGetOKItemAccelerator from json.
+func (s *APIVpsHardwareGetOKItemAccelerator) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsHardwareGetOKItemAccelerator to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "model":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Model = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"model\"")
+			}
+		case "quantity":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Quantity = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"quantity\"")
+			}
+		case "vramGb":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.VramGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"vramGb\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsHardwareGetOKItemAccelerator")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsHardwareGetOKItemAccelerator) {
+					name = jsonFieldsNameOfAPIVpsHardwareGetOKItemAccelerator[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsHardwareGetOKItemAccelerator) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsHardwareGetOKItemAccelerator) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItem = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItem from json.
+func (s *APIVpsNamespaceGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItem to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItem) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemCreatedBy from json.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemDisk from json.
+func (s *APIVpsNamespaceGetOKItemDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemDiskAutoGrow from json.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemDiskPerformance from json.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceGetOKItemLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceGetOKItemLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemLabels from json.
+func (s *APIVpsNamespaceGetOKItemLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceGetOKItemLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemOwner from json.
+func (s *APIVpsNamespaceGetOKItemOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceGetOKItemOwnerType as json.
+func (s APIVpsNamespaceGetOKItemOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemOwnerType from json.
+func (s *APIVpsNamespaceGetOKItemOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceGetOKItemOwnerType(v) {
+	case APIVpsNamespaceGetOKItemOwnerTypeUser:
+		*s = APIVpsNamespaceGetOKItemOwnerTypeUser
+	case APIVpsNamespaceGetOKItemOwnerTypeOrg:
+		*s = APIVpsNamespaceGetOKItemOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceGetOKItemOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceGetOKItemOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemStatus from json.
+func (s *APIVpsNamespaceGetOKItemStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemStatusDiskChange from json.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceGetOKItemStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceGetOKItemStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceGetOKItemStatusDiskChangeState as json.
+func (s APIVpsNamespaceGetOKItemStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemStatusDiskChangeState from json.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceGetOKItemStatusDiskChangeState(v) {
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceGetOKItemStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceGetOKItemStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceGetOKItemStatusStage as json.
+func (s APIVpsNamespaceGetOKItemStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemStatusStage from json.
+func (s *APIVpsNamespaceGetOKItemStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceGetOKItemStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceGetOKItemStatusStage(v) {
+	case APIVpsNamespaceGetOKItemStatusStagePENDING:
+		*s = APIVpsNamespaceGetOKItemStatusStagePENDING
+	case APIVpsNamespaceGetOKItemStatusStageRUNNING:
+		*s = APIVpsNamespaceGetOKItemStatusStageRUNNING
+	case APIVpsNamespaceGetOKItemStatusStageSTOPPED:
+		*s = APIVpsNamespaceGetOKItemStatusStageSTOPPED
+	case APIVpsNamespaceGetOKItemStatusStageERROR:
+		*s = APIVpsNamespaceGetOKItemStatusStageERROR
+	default:
+		*s = APIVpsNamespaceGetOKItemStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceGetOKItemStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespacePostOK from json.
+func (s *APIVpsNamespacePostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOK) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespacePostOKCreatedBy from json.
+func (s *APIVpsNamespacePostOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespacePostOKDisk from json.
+func (s *APIVpsNamespacePostOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespacePostOKDiskAutoGrow from json.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespacePostOKDiskPerformance from json.
+func (s *APIVpsNamespacePostOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespacePostOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespacePostOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespacePostOKLabels from json.
+func (s *APIVpsNamespacePostOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespacePostOKOwner from json.
+func (s *APIVpsNamespacePostOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostOKOwnerType as json.
+func (s APIVpsNamespacePostOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespacePostOKOwnerType from json.
+func (s *APIVpsNamespacePostOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespacePostOKOwnerType(v) {
+	case APIVpsNamespacePostOKOwnerTypeUser:
+		*s = APIVpsNamespacePostOKOwnerTypeUser
+	case APIVpsNamespacePostOKOwnerTypeOrg:
+		*s = APIVpsNamespacePostOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespacePostOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespacePostOKStatus from json.
+func (s *APIVpsNamespacePostOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespacePostOKStatusDiskChange from json.
+func (s *APIVpsNamespacePostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostOKStatusDiskChangeState as json.
+func (s APIVpsNamespacePostOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespacePostOKStatusDiskChangeState from json.
+func (s *APIVpsNamespacePostOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespacePostOKStatusDiskChangeState(v) {
+	case APIVpsNamespacePostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespacePostOKStatusDiskChangeStateInProgress
+	case APIVpsNamespacePostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespacePostOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespacePostOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostOKStatusStage as json.
+func (s APIVpsNamespacePostOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespacePostOKStatusStage from json.
+func (s *APIVpsNamespacePostOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespacePostOKStatusStage(v) {
+	case APIVpsNamespacePostOKStatusStagePENDING:
+		*s = APIVpsNamespacePostOKStatusStagePENDING
+	case APIVpsNamespacePostOKStatusStageRUNNING:
+		*s = APIVpsNamespacePostOKStatusStageRUNNING
+	case APIVpsNamespacePostOKStatusStageSTOPPED:
+		*s = APIVpsNamespacePostOKStatusStageSTOPPED
+	case APIVpsNamespacePostOKStatusStageERROR:
+		*s = APIVpsNamespacePostOKStatusStageERROR
+	default:
+		*s = APIVpsNamespacePostOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		if s.Name.Set {
+			e.FieldStart("name")
+			s.Name.Encode(e)
+		}
+	}
+	{
+		if s.SshPublicKeys != nil {
+			e.FieldStart("sshPublicKeys")
+			e.ArrStart()
+			for _, elem := range s.SshPublicKeys {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		if s.InitScript.Set {
+			e.FieldStart("initScript")
+			s.InitScript.Encode(e)
+		}
+	}
+	{
+		if s.KeepPublicIp.Set {
+			e.FieldStart("keepPublicIp")
+			s.KeepPublicIp.Encode(e)
+		}
+	}
+	{
+		if s.Labels.Set {
+			e.FieldStart("labels")
+			s.Labels.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostReq = [8]string{
+	0: "flavor",
+	1: "dockerImage",
+	2: "name",
+	3: "sshPublicKeys",
+	4: "disk",
+	5: "initScript",
+	6: "keepPublicIp",
+	7: "labels",
+}
+
+// Decode decodes APIVpsNamespacePostReq from json.
+func (s *APIVpsNamespacePostReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "flavor":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "name":
+			if err := func() error {
+				s.Name.Reset()
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "sshPublicKeys":
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "disk":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "initScript":
+			if err := func() error {
+				s.InitScript.Reset()
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			if err := func() error {
+				s.KeepPublicIp.Reset()
+				if err := s.KeepPublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "labels":
+			if err := func() error {
+				s.Labels.Reset()
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00010011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostReq) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostReqDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostReqDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		if s.Performance.Set {
+			e.FieldStart("performance")
+			s.Performance.Encode(e)
+		}
+	}
+	{
+		if s.AutoGrow.Set {
+			e.FieldStart("autoGrow")
+			s.AutoGrow.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostReqDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespacePostReqDisk from json.
+func (s *APIVpsNamespacePostReqDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			if err := func() error {
+				s.Performance.Reset()
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			if err := func() error {
+				s.AutoGrow.Reset()
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostReqDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostReqDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostReqDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostReqDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReqDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostReqDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespacePostReqDiskAutoGrow from json.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostReqDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostReqDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostReqDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostReqDiskPerformance as json.
+func (s APIVpsNamespacePostReqDiskPerformance) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case StringAPIVpsNamespacePostReqDiskPerformance:
+		e.Str(s.String)
+	case APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance:
+		s.APIVpsNamespacePostReqDiskPerformance1.Encode(e)
+	}
+}
+
+// Decode decodes APIVpsNamespacePostReqDiskPerformance from json.
+func (s *APIVpsNamespacePostReqDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDiskPerformance to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Object:
+		if err := s.APIVpsNamespacePostReqDiskPerformance1.Decode(d); err != nil {
+			return err
+		}
+		s.Type = APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
+	case jx.String:
+		v, err := d.Str()
+		s.String = string(v)
+		if err != nil {
+			return err
+		}
+		s.Type = StringAPIVpsNamespacePostReqDiskPerformance
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostReqDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReqDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespacePostReqDiskPerformance1) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespacePostReqDiskPerformance1) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("iops")
+		e.Int(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1 = [2]string{
+	0: "iops",
+	1: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespacePostReqDiskPerformance1 from json.
+func (s *APIVpsNamespacePostReqDiskPerformance1) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDiskPerformance1 to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "iops":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int()
+				s.Iops = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostReqDiskPerformance1")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1) {
+					name = jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespacePostReqDiskPerformance1) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReqDiskPerformance1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespacePostReqLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespacePostReqLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespacePostReqLabels from json.
+func (s *APIVpsNamespacePostReqLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespacePostReqLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespacePostReqLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespacePostReqLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespacePostReqLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+	{
+		e.FieldStart("usage")
+		s.Usage.Encode(e)
+	}
+	{
+		e.FieldStart("usedPercent")
+		s.UsedPercent.Encode(e)
+	}
+	{
+		e.FieldStart("change")
+		s.Change.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOK = [6]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+	3: "usage",
+	4: "usedPercent",
+	5: "change",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOK from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		case "usage":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
+			}
+		case "usedPercent":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.UsedPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usedPercent\"")
+			}
+		case "change":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Change.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"change\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOKAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskGetOKAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKChange from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOKChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskGetOKChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskGetOKChangeState as json.
+func (s APIVpsNamespaceVpsIdDiskGetOKChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKChangeState from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOKChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdDiskGetOKChangeState(v) {
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdDiskGetOKChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskGetOKChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKPerformance from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOKPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskGetOKPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("usedBytes")
+		e.Float64(s.UsedBytes)
+	}
+	{
+		e.FieldStart("capacityBytes")
+		e.Float64(s.CapacityBytes)
+	}
+	{
+		e.FieldStart("measuredAt")
+		e.Str(s.MeasuredAt)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKUsage = [3]string{
+	0: "usedBytes",
+	1: "capacityBytes",
+	2: "measuredAt",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKUsage from json.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskGetOKUsage to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "usedBytes":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.UsedBytes = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usedBytes\"")
+			}
+		case "capacityBytes":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.CapacityBytes = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"capacityBytes\"")
+			}
+		case "measuredAt":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.MeasuredAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"measuredAt\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskGetOKUsage")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKUsage) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskGetOKUsage[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOK from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKDisk from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKLabels from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKOwner from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdDiskPostOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdDiskPostOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdDiskPostOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKStatus from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdDiskPostOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostReq = [1]string{
+	0: "sizeGb",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostReq from json.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdDiskPostReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdDiskPostReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostReq) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdDiskPostReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOK from json.
+func (s *APIVpsNamespaceVpsIdGetOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKDisk from json.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKLabels from json.
+func (s *APIVpsNamespaceVpsIdGetOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKOwner from json.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdGetOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdGetOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdGetOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdGetOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdGetOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdGetOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdGetOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKStatus from json.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdGetOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdGetOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdGetOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdGetOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdGetOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdGetOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdGetOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdGetOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdGetOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdGetOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdGetOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdGetOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdGetOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("timestamp")
+		e.Str(s.Timestamp)
+	}
+	{
+		e.FieldStart("level")
+		s.Level.Encode(e)
+	}
+	{
+		e.FieldStart("stream")
+		e.Str(s.Stream)
+	}
+	{
+		e.FieldStart("line")
+		e.Str(s.Line)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdLogsGetOKItem = [4]string{
+	0: "timestamp",
+	1: "level",
+	2: "stream",
+	3: "line",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdLogsGetOKItem from json.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdLogsGetOKItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "timestamp":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Timestamp = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"timestamp\"")
+			}
+		case "level":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Level.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"level\"")
+			}
+		case "stream":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Stream = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stream\"")
+			}
+		case "line":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.Line = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"line\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdLogsGetOKItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdLogsGetOKItem) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdLogsGetOKItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOK from json.
+func (s *APIVpsNamespaceVpsIdPatchOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKDisk from json.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKLabels from json.
+func (s *APIVpsNamespaceVpsIdPatchOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKOwner from json.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdPatchOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdPatchOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdPatchOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdPatchOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdPatchOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKStatus from json.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdPatchOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdPatchOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdPatchOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdPatchOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchReq) encodeFields(e *jx.Encoder) {
+	{
+		if s.Name.Set {
+			e.FieldStart("name")
+			s.Name.Encode(e)
+		}
+	}
+	{
+		if s.Labels.Set {
+			e.FieldStart("labels")
+			s.Labels.Encode(e)
+		}
+	}
+	{
+		if s.KeepPublicIp.Set {
+			e.FieldStart("keepPublicIp")
+			s.KeepPublicIp.Encode(e)
+		}
+	}
+	{
+		if s.AutoGrow.Set {
+			e.FieldStart("autoGrow")
+			s.AutoGrow.Encode(e)
+		}
+	}
+	{
+		if s.DiskPerformance.Set {
+			e.FieldStart("diskPerformance")
+			s.DiskPerformance.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReq = [5]string{
+	0: "name",
+	1: "labels",
+	2: "keepPublicIp",
+	3: "autoGrow",
+	4: "diskPerformance",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReq from json.
+func (s *APIVpsNamespaceVpsIdPatchReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReq to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			if err := func() error {
+				s.Name.Reset()
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "labels":
+			if err := func() error {
+				s.Labels.Reset()
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "keepPublicIp":
+			if err := func() error {
+				s.KeepPublicIp.Reset()
+				if err := s.KeepPublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "autoGrow":
+			if err := func() error {
+				s.AutoGrow.Reset()
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		case "diskPerformance":
+			if err := func() error {
+				s.DiskPerformance.Reset()
+				if err := s.DiskPerformance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskPerformance\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchReq")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchReqAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchReqDiskPerformance as json.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance:
+		e.Str(s.String)
+	case APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance:
+		s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1.Encode(e)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqDiskPerformance to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Object:
+		if err := s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1.Decode(d); err != nil {
+			return err
+		}
+		s.Type = APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	case jx.String:
+		v, err := d.Str()
+		s.String = string(v)
+		if err != nil {
+			return err
+		}
+		s.Type = StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("iops")
+		e.Int(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 = [2]string{
+	0: "iops",
+	1: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance1 from json.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqDiskPerformance1 to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "iops":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int()
+				s.Iops = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchReqDiskPerformance1")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchReqLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchReqLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqLabels from json.
+func (s *APIVpsNamespaceVpsIdPatchReqLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchReqLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdPatchReqLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchReqLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOK from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKDisk from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKLabels from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKOwner from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdRestartPostOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdRestartPostOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdRestartPostOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdRestartPostOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKStatus from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdRestartPostOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdRestartPostOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdRestartPostOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOK from json.
+func (s *APIVpsNamespaceVpsIdStartPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKDisk from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKLabels from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKOwner from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStartPostOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdStartPostOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStartPostOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdStartPostOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKStatus from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStartPostOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStartPostOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStartPostOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStartPostOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("createdAt")
+		e.Str(s.CreatedAt)
+	}
+	{
+		e.FieldStart("owner")
+		s.Owner.Encode(e)
+	}
+	{
+		e.FieldStart("createdBy")
+		s.CreatedBy.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("flavor")
+		e.Str(s.Flavor)
+	}
+	{
+		e.FieldStart("dockerImage")
+		e.Str(s.DockerImage)
+	}
+	{
+		e.FieldStart("labels")
+		s.Labels.Encode(e)
+	}
+	{
+		e.FieldStart("sshPublicKeys")
+		e.ArrStart()
+		for _, elem := range s.SshPublicKeys {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("initScript")
+		s.InitScript.Encode(e)
+	}
+	{
+		e.FieldStart("keepPublicIp")
+		e.Bool(s.KeepPublicIp)
+	}
+	{
+		e.FieldStart("disk")
+		s.Disk.Encode(e)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("warnings")
+		e.ArrStart()
+		for _, elem := range s.Warnings {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOK = [14]string{
+	0:  "id",
+	1:  "createdAt",
+	2:  "owner",
+	3:  "createdBy",
+	4:  "name",
+	5:  "flavor",
+	6:  "dockerImage",
+	7:  "labels",
+	8:  "sshPublicKeys",
+	9:  "initScript",
+	10: "keepPublicIp",
+	11: "disk",
+	12: "status",
+	13: "warnings",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOK from json.
+func (s *APIVpsNamespaceVpsIdStopPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOK to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.CreatedAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "owner":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Owner.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"owner\"")
+			}
+		case "createdBy":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.CreatedBy.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdBy\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "flavor":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Str()
+				s.Flavor = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"flavor\"")
+			}
+		case "dockerImage":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Str()
+				s.DockerImage = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"dockerImage\"")
+			}
+		case "labels":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				if err := s.Labels.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"labels\"")
+			}
+		case "sshPublicKeys":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				s.SshPublicKeys = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.SshPublicKeys = append(s.SshPublicKeys, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshPublicKeys\"")
+			}
+		case "initScript":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				if err := s.InitScript.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initScript\"")
+			}
+		case "keepPublicIp":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.KeepPublicIp = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"keepPublicIp\"")
+			}
+		case "disk":
+			requiredBitSet[1] |= 1 << 3
+			if err := func() error {
+				if err := s.Disk.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"disk\"")
+			}
+		case "status":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "warnings":
+			requiredBitSet[1] |= 1 << 5
+			if err := func() error {
+				s.Warnings = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Warnings = append(s.Warnings, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"warnings\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOK) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKCreatedBy = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKCreatedBy from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKCreatedBy to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKCreatedBy")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKCreatedBy) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKCreatedBy[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sizeGb")
+		e.Float64(s.SizeGb)
+	}
+	{
+		e.FieldStart("performance")
+		s.Performance.Encode(e)
+	}
+	{
+		e.FieldStart("autoGrow")
+		s.AutoGrow.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDisk = [3]string{
+	0: "sizeGb",
+	1: "performance",
+	2: "autoGrow",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKDisk from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKDisk to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.SizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sizeGb\"")
+			}
+		case "performance":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Performance.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"performance\"")
+			}
+		case "autoGrow":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.AutoGrow.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoGrow\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKDisk")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDisk) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDisk[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("maxSizeGb")
+		e.Float64(s.MaxSizeGb)
+	}
+	{
+		if s.StepGb.Set {
+			e.FieldStart("stepGb")
+			s.StepGb.Encode(e)
+		}
+	}
+	{
+		if s.ThresholdPercent.Set {
+			e.FieldStart("thresholdPercent")
+			s.ThresholdPercent.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow = [3]string{
+	0: "maxSizeGb",
+	1: "stepGb",
+	2: "thresholdPercent",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "maxSizeGb":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.MaxSizeGb = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"maxSizeGb\"")
+			}
+		case "stepGb":
+			if err := func() error {
+				s.StepGb.Reset()
+				if err := s.StepGb.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stepGb\"")
+			}
+		case "thresholdPercent":
+			if err := func() error {
+				s.ThresholdPercent.Reset()
+				if err := s.ThresholdPercent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"thresholdPercent\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("tier")
+		s.Tier.Encode(e)
+	}
+	{
+		e.FieldStart("iops")
+		e.Float64(s.Iops)
+	}
+	{
+		e.FieldStart("throughputMBps")
+		e.Float64(s.ThroughputMBps)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskPerformance = [3]string{
+	0: "tier",
+	1: "iops",
+	2: "throughputMBps",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKDiskPerformance from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKDiskPerformance to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "tier":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Tier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tier\"")
+			}
+		case "iops":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.Iops = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"iops\"")
+			}
+		case "throughputMBps":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Float64()
+				s.ThroughputMBps = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"throughputMBps\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKDiskPerformance")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskPerformance) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKDiskPerformance[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKLabels) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKLabels) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKLabels from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKLabels) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKLabels to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKLabels")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKLabels) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKLabels) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKOwner = [4]string{
+	0: "id",
+	1: "name",
+	2: "type",
+	3: "avatarUrl",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKOwner from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKOwner to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "type":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKOwner")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKOwner) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKOwner[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStopPostOKOwnerType as json.
+func (s APIVpsNamespaceVpsIdStopPostOKOwnerType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKOwnerType from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwnerType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKOwnerType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStopPostOKOwnerType(v) {
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg
+	default:
+		*s = APIVpsNamespaceVpsIdStopPostOKOwnerType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKOwnerType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwnerType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("stage")
+		s.Stage.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		s.Message.Encode(e)
+	}
+	{
+		e.FieldStart("publicIp")
+		s.PublicIp.Encode(e)
+	}
+	{
+		e.FieldStart("sshReady")
+		e.Bool(s.SshReady)
+	}
+	{
+		e.FieldStart("diskChange")
+		s.DiskChange.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatus = [5]string{
+	0: "stage",
+	1: "message",
+	2: "publicIp",
+	3: "sshReady",
+	4: "diskChange",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKStatus from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKStatus to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "stage":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Stage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stage\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "publicIp":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PublicIp.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"publicIp\"")
+			}
+		case "sshReady":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SshReady = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sshReady\"")
+			}
+		case "diskChange":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.DiskChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"diskChange\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKStatus")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatus) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatus[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("state")
+		s.State.Encode(e)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+}
+
+var jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange = [2]string{
+	0: "state",
+	1: "message",
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKStatusDiskChange from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKStatusDiskChange to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "state":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.State.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"state\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdStopPostOKStatusDiskChange")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) {
+					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState as json.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState(v) {
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed
+	default:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStopPostOKStatusStage as json.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusStage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKStatusStage from json.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusStage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdStopPostOKStatusStage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch APIVpsNamespaceVpsIdStopPostOKStatusStage(v) {
+	case APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageERROR
+	default:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusStage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusStage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIWhoamiV2GetOK as json.
 func (s APIWhoamiV2GetOK) Encode(e *jx.Encoder) {
 	switch s.Type {
@@ -172123,6 +186199,886 @@ func (s *NilAPISpacesHardwareGetOKItemAccelerator) UnmarshalJSON(data []byte) er
 	return s.Decode(d)
 }
 
+// Encode encodes APIVpsHardwareGetOKItemAccelerator as json.
+func (o NilAPIVpsHardwareGetOKItemAccelerator) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsHardwareGetOKItemAccelerator from json.
+func (o *NilAPIVpsHardwareGetOKItemAccelerator) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsHardwareGetOKItemAccelerator to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsHardwareGetOKItemAccelerator
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsHardwareGetOKItemAccelerator) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsHardwareGetOKItemAccelerator) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceGetOKItemDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceGetOKItemDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceGetOKItemDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceGetOKItemDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceGetOKItemDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceGetOKItemDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceGetOKItemDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceGetOKItemStatusDiskChange as json.
+func (o NilAPIVpsNamespaceGetOKItemStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceGetOKItemStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceGetOKItemStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceGetOKItemStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceGetOKItemStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceGetOKItemStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceGetOKItemStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespacePostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespacePostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespacePostOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespacePostOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespacePostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespacePostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostOKStatusDiskChange as json.
+func (o NilAPIVpsNamespacePostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespacePostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespacePostOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespacePostOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespacePostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespacePostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskGetOKAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdDiskGetOKAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskGetOKChange as json.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKChange from json.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdDiskGetOKChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdDiskGetOKChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdDiskGetOKChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskGetOKUsage as json.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKUsage) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskGetOKUsage from json.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKUsage) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdDiskGetOKUsage to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdDiskGetOKUsage
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdDiskGetOKUsage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKUsage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdGetOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdGetOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdGetOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdGetOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdGetOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdPatchOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdPatchOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStartPostOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStartPostOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdStartPostOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow as json.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow from json.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdStopPostOKStatusDiskChange as json.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdStopPostOKStatusDiskChange from json.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdStopPostOKStatusDiskChange
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes time.Time as json.
 func (o NilDateTime) Encode(e *jx.Encoder, format func(*jx.Encoder, time.Time)) {
 	if o.Null {
@@ -172167,6 +187123,52 @@ func (s NilDateTime) MarshalJSON() ([]byte, error) {
 func (s *NilDateTime) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d, json.DecodeDateTime)
+}
+
+// Encode encodes float64 as json.
+func (o NilFloat64) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	e.Float64(float64(o.Value))
+}
+
+// Decode decodes float64 from json.
+func (o *NilFloat64) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilFloat64 to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v float64
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	v, err := d.Float64()
+	if err != nil {
+		return err
+	}
+	o.Value = float64(v)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilFloat64) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilFloat64) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
 }
 
 // Encode encodes string as json.
@@ -175552,6 +190554,9 @@ func (o *OptAPIAgentHarnessesGetOKHarnessesItemEnvVars) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIAgentHarnessesGetOKHarnessesItemEnvVars) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175559,6 +190564,10 @@ func (s OptAPIAgentHarnessesGetOKHarnessesItemEnvVars) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIAgentHarnessesGetOKHarnessesItemEnvVars) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIAgentHarnessesGetOKHarnessesItemEnvVars{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175585,6 +190594,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175592,6 +190604,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175618,6 +190634,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175625,6 +190644,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175651,6 +190674,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175658,6 +190684,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175684,6 +190714,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175691,6 +190724,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175717,6 +190754,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175724,6 +190764,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175750,6 +190794,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175757,6 +190804,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175783,6 +190834,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175790,6 +190844,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175816,6 +190874,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175823,6 +190884,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175849,6 +190914,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175856,6 +190924,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175882,6 +190954,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataHi
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175889,6 +190964,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataHid
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175915,6 +190994,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataId
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175922,6 +191004,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataIde
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175948,6 +191034,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175955,6 +191044,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -175981,6 +191074,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -175988,6 +191084,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176014,6 +191114,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176021,6 +191124,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176047,6 +191154,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176054,6 +191164,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176080,6 +191194,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176087,6 +191204,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176113,6 +191234,9 @@ func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostReq) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176120,6 +191244,10 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostReq) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176146,6 +191274,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176153,6 +191284,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176179,6 +191314,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176186,6 +191324,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176212,6 +191354,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImage
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176219,6 +191364,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImageD
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176245,6 +191394,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176252,6 +191404,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176278,6 +191434,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176285,6 +191444,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176311,6 +191474,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthAppImage
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176318,6 +191484,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthAppImageD
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176344,6 +191514,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176351,6 +191524,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176377,6 +191554,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPla
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176384,6 +191564,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176410,6 +191594,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUse
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176417,6 +191604,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUser
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176443,6 +191634,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataHiddenReason) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176450,6 +191644,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataHiddenReason) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176476,6 +191674,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataIdentifiedLangua
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176483,6 +191684,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataIdentifiedLanguag
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176509,6 +191714,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176516,6 +191724,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176542,6 +191754,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor0Pla
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176549,6 +191764,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176575,6 +191794,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176582,6 +191804,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176608,6 +191834,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176615,6 +191844,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176641,6 +191874,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176648,6 +191884,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176674,6 +191914,9 @@ func (o *OptAPIBlogNamespaceSlugCommentPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugCommentPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176681,6 +191924,10 @@ func (s OptAPIBlogNamespaceSlugCommentPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugCommentPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176707,6 +191954,9 @@ func (o *OptAPIBlogNamespaceSlugResourceGroupPostReq) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogNamespaceSlugResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176714,6 +191964,10 @@ func (s OptAPIBlogNamespaceSlugResourceGroupPostReq) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogNamespaceSlugResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176740,6 +191994,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176747,6 +192004,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176773,6 +192034,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176780,6 +192044,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176806,6 +192074,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176813,6 +192084,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppI
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176839,6 +192114,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176846,6 +192124,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176872,6 +192154,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176879,6 +192164,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176905,6 +192194,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176912,6 +192204,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppI
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176938,6 +192234,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryO
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176945,6 +192244,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOr
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -176971,6 +192274,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryO
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -176978,6 +192284,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOr
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177004,6 +192314,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryO
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177011,6 +192324,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOr
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177037,6 +192354,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReaso
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177044,6 +192364,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177070,6 +192394,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedL
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177077,6 +192404,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLa
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177103,6 +192434,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAutho
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177110,6 +192444,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177136,6 +192474,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAutho
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177143,6 +192484,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177169,6 +192514,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAutho
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177176,6 +192524,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177202,6 +192554,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAutho
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177209,6 +192564,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177235,6 +192594,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAutho
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177242,6 +192604,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177268,6 +192634,9 @@ func (o *OptAPIBlogSlugCommentCommentIdReplyPostReq) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177275,6 +192644,10 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177301,6 +192674,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177308,6 +192684,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177334,6 +192714,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177341,6 +192724,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177367,6 +192754,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177374,6 +192764,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177400,6 +192794,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177407,6 +192804,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177433,6 +192834,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177440,6 +192844,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177466,6 +192874,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177473,6 +192884,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177499,6 +192914,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177506,6 +192924,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177532,6 +192954,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177539,6 +192964,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177565,6 +192994,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177572,6 +193004,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177598,6 +193034,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataHiddenReason) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177605,6 +193044,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177631,6 +193074,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177638,6 +193084,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177664,6 +193114,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177671,6 +193124,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177697,6 +193154,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177704,6 +193164,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177730,6 +193194,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177737,6 +193204,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177763,6 +193234,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPl
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177770,6 +193244,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPla
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177796,6 +193274,9 @@ func (o *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUs
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177803,6 +193284,10 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUse
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177829,6 +193314,9 @@ func (o *OptAPIBlogSlugCommentPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBlogSlugCommentPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177836,6 +193324,10 @@ func (s OptAPIBlogSlugCommentPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBlogSlugCommentPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177862,6 +193354,9 @@ func (o *OptAPIBucketsNamespaceGetOKItemDisabled) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceGetOKItemDisabled) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177869,6 +193364,10 @@ func (s OptAPIBucketsNamespaceGetOKItemDisabled) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceGetOKItemDisabled) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceGetOKItemDisabled{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177895,6 +193394,9 @@ func (o *OptAPIBucketsNamespaceGetOKItemResourceGroup) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceGetOKItemResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177902,6 +193404,10 @@ func (s OptAPIBucketsNamespaceGetOKItemResourceGroup) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceGetOKItemResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceGetOKItemResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177928,6 +193434,9 @@ func (o *OptAPIBucketsNamespaceRepoGetOKDisabled) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoGetOKDisabled) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177935,6 +193444,10 @@ func (s OptAPIBucketsNamespaceRepoGetOKDisabled) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoGetOKDisabled) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoGetOKDisabled{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177961,6 +193474,9 @@ func (o *OptAPIBucketsNamespaceRepoGetOKResourceGroup) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -177968,6 +193484,10 @@ func (s OptAPIBucketsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoGetOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoGetOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -177994,6 +193514,9 @@ func (o *OptAPIBucketsNamespaceRepoLfsFilesDuplicatePostReq) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178001,6 +193524,10 @@ func (s OptAPIBucketsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoLfsFilesDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178027,6 +193554,9 @@ func (o *OptAPIBucketsNamespaceRepoPathsInfoPostReq) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoPathsInfoPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178034,6 +193564,10 @@ func (s OptAPIBucketsNamespaceRepoPathsInfoPostReq) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoPathsInfoPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoPathsInfoPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178060,6 +193594,9 @@ func (o *OptAPIBucketsNamespaceRepoPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178067,6 +193604,10 @@ func (s OptAPIBucketsNamespaceRepoPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178093,6 +193634,9 @@ func (o *OptAPIBucketsNamespaceRepoPostReqRegion) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoPostReqRegion) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178100,6 +193644,10 @@ func (s OptAPIBucketsNamespaceRepoPostReqRegion) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoPostReqRegion) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoPostReqRegion{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178126,6 +193674,9 @@ func (o *OptAPIBucketsNamespaceRepoPostReqVisibility) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoPostReqVisibility) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178133,6 +193684,10 @@ func (s OptAPIBucketsNamespaceRepoPostReqVisibility) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoPostReqVisibility) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoPostReqVisibility{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178159,6 +193714,9 @@ func (o *OptAPIBucketsNamespaceRepoResourceGroupPostReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178166,6 +193724,10 @@ func (s OptAPIBucketsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178192,6 +193754,9 @@ func (o *OptAPIBucketsNamespaceRepoSettingsPutReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIBucketsNamespaceRepoSettingsPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178199,6 +193764,10 @@ func (s OptAPIBucketsNamespaceRepoSettingsPutReq) MarshalJSON() ([]byte, error) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIBucketsNamespaceRepoSettingsPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBucketsNamespaceRepoSettingsPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178225,6 +193794,9 @@ func (o *OptAPICollectionsNamespaceSlugIDResourceGroupPostReq) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPICollectionsNamespaceSlugIDResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178232,6 +193804,10 @@ func (s OptAPICollectionsNamespaceSlugIDResourceGroupPostReq) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPICollectionsNamespaceSlugIDResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPICollectionsNamespaceSlugIDResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178258,6 +193834,9 @@ func (o *OptAPICollectionsNamespaceSlugResourceGroupPostReq) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPICollectionsNamespaceSlugResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178265,6 +193844,10 @@ func (s OptAPICollectionsNamespaceSlugResourceGroupPostReq) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPICollectionsNamespaceSlugResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPICollectionsNamespaceSlugResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178291,6 +193874,9 @@ func (o *OptAPIContainersNamespaceGetOKItemDisabled) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceGetOKItemDisabled) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178298,6 +193884,10 @@ func (s OptAPIContainersNamespaceGetOKItemDisabled) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceGetOKItemDisabled) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceGetOKItemDisabled{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178324,6 +193914,9 @@ func (o *OptAPIContainersNamespaceGetOKItemResourceGroup) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceGetOKItemResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178331,6 +193924,10 @@ func (s OptAPIContainersNamespaceGetOKItemResourceGroup) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceGetOKItemResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceGetOKItemResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178357,6 +193954,9 @@ func (o *OptAPIContainersNamespaceRepoGetOKDisabled) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoGetOKDisabled) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178364,6 +193964,10 @@ func (s OptAPIContainersNamespaceRepoGetOKDisabled) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoGetOKDisabled) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoGetOKDisabled{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178390,6 +193994,9 @@ func (o *OptAPIContainersNamespaceRepoGetOKResourceGroup) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178397,6 +194004,10 @@ func (s OptAPIContainersNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoGetOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoGetOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178423,6 +194034,9 @@ func (o *OptAPIContainersNamespaceRepoPathsInfoPostReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoPathsInfoPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178430,6 +194044,10 @@ func (s OptAPIContainersNamespaceRepoPathsInfoPostReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoPathsInfoPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoPathsInfoPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178456,6 +194074,9 @@ func (o *OptAPIContainersNamespaceRepoPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178463,6 +194084,10 @@ func (s OptAPIContainersNamespaceRepoPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178489,6 +194114,9 @@ func (o *OptAPIContainersNamespaceRepoPostReqRegion) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoPostReqRegion) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178496,6 +194124,10 @@ func (s OptAPIContainersNamespaceRepoPostReqRegion) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoPostReqRegion) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoPostReqRegion{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178522,6 +194154,9 @@ func (o *OptAPIContainersNamespaceRepoPostReqVisibility) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoPostReqVisibility) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178529,6 +194164,10 @@ func (s OptAPIContainersNamespaceRepoPostReqVisibility) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoPostReqVisibility) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoPostReqVisibility{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178555,6 +194194,9 @@ func (o *OptAPIContainersNamespaceRepoResourceGroupPostReq) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178562,6 +194204,10 @@ func (s OptAPIContainersNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178588,6 +194234,9 @@ func (o *OptAPIContainersNamespaceRepoSettingsPutReq) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIContainersNamespaceRepoSettingsPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178595,6 +194244,10 @@ func (s OptAPIContainersNamespaceRepoSettingsPutReq) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIContainersNamespaceRepoSettingsPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIContainersNamespaceRepoSettingsPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178621,6 +194274,9 @@ func (o *OptAPIDailyPapersGetOKItemPaperAuthorsItemUser) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDailyPapersGetOKItemPaperAuthorsItemUser) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178628,6 +194284,10 @@ func (s OptAPIDailyPapersGetOKItemPaperAuthorsItemUser) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDailyPapersGetOKItemPaperAuthorsItemUser) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDailyPapersGetOKItemPaperAuthorsItemUser{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178654,6 +194314,9 @@ func (o *OptAPIDailyPapersGetOKItemPaperSubmittedOnDailyBy) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDailyPapersGetOKItemPaperSubmittedOnDailyBy) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178661,6 +194324,10 @@ func (s OptAPIDailyPapersGetOKItemPaperSubmittedOnDailyBy) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDailyPapersGetOKItemPaperSubmittedOnDailyBy) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDailyPapersGetOKItemPaperSubmittedOnDailyBy{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178687,6 +194354,9 @@ func (o *OptAPIDatasetsNamespaceRepoCommitsRevGetOKItemFormatted) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178694,6 +194364,10 @@ func (s OptAPIDatasetsNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoCommitsRevGetOKItemFormatted) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoCommitsRevGetOKItemFormatted{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178720,6 +194394,9 @@ func (o *OptAPIDatasetsNamespaceRepoJwtGetOKEncryptedToken) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178727,6 +194404,10 @@ func (s OptAPIDatasetsNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoJwtGetOKEncryptedToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoJwtGetOKEncryptedToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178753,6 +194434,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor0Plan) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178760,6 +194444,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor0Plan) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178786,6 +194474,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrg) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178793,6 +194484,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrg) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178819,6 +194514,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgPlan) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178826,6 +194524,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgPlan) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178852,6 +194554,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgUserRol
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178859,6 +194564,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgUserRole
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178885,6 +194594,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSource) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSource) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178892,6 +194604,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSource) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSource) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSource{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178918,6 +194634,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178925,6 +194644,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178951,6 +194674,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor0Plan) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178958,6 +194684,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor0Plan) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -178984,6 +194714,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrg)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -178991,6 +194724,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrg) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179017,6 +194754,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgP
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179024,6 +194764,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgPl
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179050,6 +194794,9 @@ func (o *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgU
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179057,6 +194804,10 @@ func (s OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgUs
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLeaderboardGetOKItemSourceAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179083,6 +194834,9 @@ func (o *OptAPIDatasetsNamespaceRepoLfsFilesDuplicatePostReq) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179090,6 +194844,10 @@ func (s OptAPIDatasetsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLfsFilesDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179116,6 +194874,9 @@ func (o *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusher) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179123,6 +194884,10 @@ func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusher) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusher{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179149,6 +194914,9 @@ func (o *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179156,6 +194924,10 @@ func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179182,6 +194954,9 @@ func (o *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179189,6 +194964,10 @@ func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179215,6 +194994,9 @@ func (o *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179222,6 +195004,10 @@ func (s OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179248,6 +195034,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLastCommit) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179255,6 +195044,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179281,6 +195074,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLfs) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179288,6 +195084,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179314,6 +195114,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179321,6 +195124,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179347,6 +195154,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179354,6 +195164,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrog
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179380,6 +195194,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProt
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179387,6 +195204,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179413,6 +195234,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusViru
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179420,6 +195244,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirus
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179446,6 +195274,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179453,6 +195284,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179479,6 +195314,9 @@ func (o *OptAPIDatasetsNamespaceRepoPathsInfoRevPostReqExpand) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179486,6 +195324,10 @@ func (s OptAPIDatasetsNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPathsInfoRevPostReqExpand) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPathsInfoRevPostReqExpand{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179512,6 +195354,9 @@ func (o *OptAPIDatasetsNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179519,6 +195364,10 @@ func (s OptAPIDatasetsNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoPreuploadRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoPreuploadRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179545,6 +195394,9 @@ func (o *OptAPIDatasetsNamespaceRepoResourceGroupPostReq) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179552,6 +195404,10 @@ func (s OptAPIDatasetsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179578,6 +195434,9 @@ func (o *OptAPIDatasetsNamespaceRepoSuperSquashRevPostReq) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179585,6 +195444,10 @@ func (s OptAPIDatasetsNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoSuperSquashRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoSuperSquashRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179611,6 +195474,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLastCommit) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179618,6 +195484,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179644,6 +195514,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLfs) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179651,6 +195524,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179677,6 +195554,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179684,6 +195564,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179710,6 +195594,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogS
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179717,6 +195604,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179743,6 +195634,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179750,6 +195644,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtect
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179776,6 +195674,9 @@ func (o *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusT
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179783,6 +195684,10 @@ func (s OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179809,6 +195714,9 @@ func (o *OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostOKItemError) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostOKItemError) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179816,6 +195724,10 @@ func (s OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostOKItemError) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostOKItemError) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostOKItemError{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179842,6 +195754,9 @@ func (o *OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostReq) Decode(d *jx.
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179849,6 +195764,10 @@ func (s OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostReq) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDatasetsNamespaceRepoUserAccessRequestBatchPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179875,6 +195794,9 @@ func (o *OptAPIDocsSearchFullTextGetOKHitsItemFormatted) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIDocsSearchFullTextGetOKHitsItemFormatted) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179882,6 +195804,10 @@ func (s OptAPIDocsSearchFullTextGetOKHitsItemFormatted) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIDocsSearchFullTextGetOKHitsItemFormatted) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIDocsSearchFullTextGetOKHitsItemFormatted{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179908,6 +195834,9 @@ func (o *OptAPIJobsHardwareGetOKItemAvailability) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIJobsHardwareGetOKItemAvailability) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179915,6 +195844,10 @@ func (s OptAPIJobsHardwareGetOKItemAvailability) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIJobsHardwareGetOKItemAvailability) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIJobsHardwareGetOKItemAvailability{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179941,6 +195874,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData) Decode(d *jx.Decoder) error 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKAuthorData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179948,6 +195884,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKAuthorData) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -179974,6 +195914,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -179981,6 +195924,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180007,6 +195954,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180014,6 +195964,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180040,6 +195994,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Decode(d *jx.
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180047,6 +196004,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180073,6 +196034,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180080,6 +196044,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180106,6 +196074,9 @@ func (o *OptAPIKernelsNamespaceRepoGetOKResourceGroup) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180113,6 +196084,10 @@ func (s OptAPIKernelsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoGetOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoGetOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180139,6 +196114,9 @@ func (o *OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180146,6 +196124,10 @@ func (s OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180172,6 +196154,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180179,6 +196164,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180205,6 +196194,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180212,6 +196204,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180238,6 +196234,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180245,6 +196244,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180271,6 +196274,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180278,6 +196284,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180304,6 +196314,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180311,6 +196324,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180337,6 +196354,9 @@ func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180344,6 +196364,10 @@ func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180370,6 +196394,9 @@ func (o *OptAPIModelsNamespaceRepoCommitsRevGetOKItemFormatted) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180377,6 +196404,10 @@ func (s OptAPIModelsNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoCommitsRevGetOKItemFormatted) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoCommitsRevGetOKItemFormatted{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180403,6 +196434,9 @@ func (o *OptAPIModelsNamespaceRepoJwtGetOKEncryptedToken) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180410,6 +196444,10 @@ func (s OptAPIModelsNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoJwtGetOKEncryptedToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoJwtGetOKEncryptedToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180436,6 +196474,9 @@ func (o *OptAPIModelsNamespaceRepoLfsFilesDuplicatePostReq) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180443,6 +196484,10 @@ func (s OptAPIModelsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoLfsFilesDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180469,6 +196514,9 @@ func (o *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusher) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180476,6 +196524,10 @@ func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusher) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusher{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180502,6 +196554,9 @@ func (o *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180509,6 +196564,10 @@ func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180535,6 +196594,9 @@ func (o *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180542,6 +196604,10 @@ func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180568,6 +196634,9 @@ func (o *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180575,6 +196644,10 @@ func (s OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180601,6 +196674,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLastCommit) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180608,6 +196684,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180634,6 +196714,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLfs) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180641,6 +196724,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180667,6 +196754,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180674,6 +196764,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180700,6 +196794,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogS
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180707,6 +196804,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180733,6 +196834,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180740,6 +196844,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180766,6 +196874,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusT
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180773,6 +196884,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180799,6 +196914,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostReq) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180806,6 +196924,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180832,6 +196954,9 @@ func (o *OptAPIModelsNamespaceRepoPathsInfoRevPostReqExpand) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180839,6 +196964,10 @@ func (s OptAPIModelsNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPathsInfoRevPostReqExpand) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPathsInfoRevPostReqExpand{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180865,6 +196994,9 @@ func (o *OptAPIModelsNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180872,6 +197004,10 @@ func (s OptAPIModelsNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoPreuploadRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoPreuploadRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180898,6 +197034,9 @@ func (o *OptAPIModelsNamespaceRepoResourceGroupPostReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180905,6 +197044,10 @@ func (s OptAPIModelsNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180931,6 +197074,9 @@ func (o *OptAPIModelsNamespaceRepoSuperSquashRevPostReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180938,6 +197084,10 @@ func (s OptAPIModelsNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoSuperSquashRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoSuperSquashRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180964,6 +197114,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLastCommit) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -180971,6 +197124,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -180997,6 +197154,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLfs) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181004,6 +197164,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181030,6 +197194,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181037,6 +197204,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181063,6 +197234,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogSca
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181070,6 +197244,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181096,6 +197274,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectA
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181103,6 +197284,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181129,6 +197314,9 @@ func (o *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTot
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181136,6 +197324,10 @@ func (s OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181162,6 +197354,9 @@ func (o *OptAPIModelsNamespaceRepoUserAccessRequestBatchPostOKItemError) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoUserAccessRequestBatchPostOKItemError) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181169,6 +197364,10 @@ func (s OptAPIModelsNamespaceRepoUserAccessRequestBatchPostOKItemError) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoUserAccessRequestBatchPostOKItemError) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoUserAccessRequestBatchPostOKItemError{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181195,6 +197394,9 @@ func (o *OptAPIModelsNamespaceRepoUserAccessRequestBatchPostReq) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIModelsNamespaceRepoUserAccessRequestBatchPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181202,6 +197404,10 @@ func (s OptAPIModelsNamespaceRepoUserAccessRequestBatchPostReq) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIModelsNamespaceRepoUserAccessRequestBatchPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIModelsNamespaceRepoUserAccessRequestBatchPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181228,6 +197434,9 @@ func (o *OptAPIOrganizationsNameAuditLogExportGetOKItemLocation) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameAuditLogExportGetOKItemLocation) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181235,6 +197444,10 @@ func (s OptAPIOrganizationsNameAuditLogExportGetOKItemLocation) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameAuditLogExportGetOKItemLocation) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameAuditLogExportGetOKItemLocation{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181261,6 +197474,9 @@ func (o *OptAPIOrganizationsNameAuditLogExportGetOKItemOAuth) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameAuditLogExportGetOKItemOAuth) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181268,6 +197484,10 @@ func (s OptAPIOrganizationsNameAuditLogExportGetOKItemOAuth) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameAuditLogExportGetOKItemOAuth) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameAuditLogExportGetOKItemOAuth{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181294,6 +197514,9 @@ func (o *OptAPIOrganizationsNameAuditLogExportGetOKItemToken) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameAuditLogExportGetOKItemToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181301,6 +197524,10 @@ func (s OptAPIOrganizationsNameAuditLogExportGetOKItemToken) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameAuditLogExportGetOKItemToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameAuditLogExportGetOKItemToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181327,6 +197554,9 @@ func (o *OptAPIOrganizationsNameAuditLogExportGetOKItemTokenRole) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameAuditLogExportGetOKItemTokenRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181334,6 +197564,10 @@ func (s OptAPIOrganizationsNameAuditLogExportGetOKItemTokenRole) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameAuditLogExportGetOKItemTokenRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameAuditLogExportGetOKItemTokenRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181360,6 +197594,9 @@ func (o *OptAPIOrganizationsNameBillingPrepaidCreditsPurchaseLinkPostReq) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameBillingPrepaidCreditsPurchaseLinkPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181367,6 +197604,10 @@ func (s OptAPIOrganizationsNameBillingPrepaidCreditsPurchaseLinkPostReq) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameBillingPrepaidCreditsPurchaseLinkPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameBillingPrepaidCreditsPurchaseLinkPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181393,6 +197634,9 @@ func (o *OptAPIOrganizationsNameMembersGetOKItemRole) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameMembersGetOKItemRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181400,6 +197644,10 @@ func (s OptAPIOrganizationsNameMembersGetOKItemRole) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameMembersGetOKItemRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameMembersGetOKItemRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181426,6 +197674,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendP
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181433,6 +197684,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181459,6 +197714,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendP
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthorServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181466,6 +197724,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthorServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKAuthorServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181492,6 +197754,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendP
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKInviteeServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181499,6 +197764,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKInviteeServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKInviteeServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181525,6 +197794,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendP
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181532,6 +197804,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationIDResendPostOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181558,6 +197834,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKIte
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181565,6 +197844,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItem
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181591,6 +197874,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKIte
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthorServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181598,6 +197884,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItem
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthorServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemAuthorServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181624,6 +197914,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKIte
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemInviteeServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181631,6 +197924,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItem
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemInviteeServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemInviteeServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181657,6 +197954,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKIte
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181664,6 +197964,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItem
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitationsGetOKItemResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181690,6 +197994,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthor)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181697,6 +198004,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthor) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181723,6 +198034,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthorS
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthorServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181730,6 +198044,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthorSe
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthorServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKAuthorServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181756,6 +198074,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKInvitee
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKInviteeServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181763,6 +198084,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKInviteeS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKInviteeServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKInviteeServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181789,6 +198114,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKResourc
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181796,6 +198124,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKResource
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostOKResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181822,6 +198154,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostReq) Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181829,6 +198164,10 @@ func (s OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostReq) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsResourceGroupIdInvitePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181855,6 +198194,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsSettingsPostReq) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsSettingsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181862,6 +198204,10 @@ func (s OptAPIOrganizationsNameResourceGroupsSettingsPostReq) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsSettingsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsSettingsPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181888,6 +198234,9 @@ func (o *OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181895,6 +198244,10 @@ func (s OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameResourceGroupsSettingsPostReqMinRoleToCreate{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181921,6 +198274,9 @@ func (o *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181928,6 +198284,10 @@ func (s OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimGroupsGroupIdResourceGroupsResourceGroupIdPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181954,6 +198314,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181961,6 +198324,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2GroupsGroupIdPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -181987,6 +198354,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2GroupsPostReq) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2GroupsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -181994,6 +198364,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2GroupsPostReq) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2GroupsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2GroupsPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182020,6 +198394,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersGetOKResourcesItemEmailsI
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersGetOKResourcesItemEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182027,6 +198404,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersGetOKResourcesItemEmailsIt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersGetOKResourcesItemEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersGetOKResourcesItemEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182053,6 +198434,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersPostCreatedEmailsItemType
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersPostCreatedEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182060,6 +198444,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersPostCreatedEmailsItemType)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersPostCreatedEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersPostCreatedEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182086,6 +198474,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersPostReq) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182093,6 +198484,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersPostReq) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182119,6 +198514,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdGetOKEmailsItemType
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdGetOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182126,6 +198524,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdGetOKEmailsItemType)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdGetOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdGetOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182152,6 +198554,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchOKEmailsItemTy
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182159,6 +198564,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchOKEmailsItemTyp
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182185,6 +198594,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReq) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182192,6 +198604,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReq) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182218,6 +198634,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReqOperationsI
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReqOperationsItemPath) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182225,6 +198644,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReqOperationsIt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReqOperationsItemPath) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPatchReqOperationsItemPath{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182251,6 +198674,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutOKEmailsItemType
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182258,6 +198684,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutOKEmailsItemType)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182284,6 +198714,9 @@ func (o *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutReq) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182291,6 +198724,10 @@ func (s OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutReq) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimProvisioningV2UsersUserIdPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182317,6 +198754,9 @@ func (o *OptAPIOrganizationsNameScimV2GroupsGroupIdPutReq) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2GroupsGroupIdPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182324,6 +198764,10 @@ func (s OptAPIOrganizationsNameScimV2GroupsGroupIdPutReq) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2GroupsGroupIdPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2GroupsGroupIdPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182350,6 +198794,9 @@ func (o *OptAPIOrganizationsNameScimV2GroupsPostReq) Decode(d *jx.Decoder) error
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2GroupsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182357,6 +198804,10 @@ func (s OptAPIOrganizationsNameScimV2GroupsPostReq) MarshalJSON() ([]byte, error
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2GroupsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2GroupsPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182383,6 +198834,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersGetOKResourcesItemEmailsItemType) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersGetOKResourcesItemEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182390,6 +198844,10 @@ func (s OptAPIOrganizationsNameScimV2UsersGetOKResourcesItemEmailsItemType) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersGetOKResourcesItemEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersGetOKResourcesItemEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182416,6 +198874,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersPostCreatedEmailsItemType) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersPostCreatedEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182423,6 +198884,10 @@ func (s OptAPIOrganizationsNameScimV2UsersPostCreatedEmailsItemType) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersPostCreatedEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersPostCreatedEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182449,6 +198914,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersPostReq) Decode(d *jx.Decoder) error 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182456,6 +198924,10 @@ func (s OptAPIOrganizationsNameScimV2UsersPostReq) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182482,6 +198954,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdGetOKEmailsItemType) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdGetOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182489,6 +198964,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdGetOKEmailsItemType) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdGetOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdGetOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182515,6 +198994,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdPatchOKEmailsItemType) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182522,6 +199004,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchOKEmailsItemType) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdPatchOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdPatchOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182548,6 +199034,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdPatchReq) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182555,6 +199044,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchReq) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdPatchReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdPatchReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182581,6 +199074,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdPatchReqOperationsItemPath) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchReqOperationsItemPath) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182588,6 +199084,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdPatchReqOperationsItemPath) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdPatchReqOperationsItemPath) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdPatchReqOperationsItemPath{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182614,6 +199114,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdPutOKEmailsItemType) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdPutOKEmailsItemType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182621,6 +199124,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdPutOKEmailsItemType) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdPutOKEmailsItemType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdPutOKEmailsItemType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182647,6 +199154,9 @@ func (o *OptAPIOrganizationsNameScimV2UsersUserIdPutReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameScimV2UsersUserIdPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182654,6 +199164,10 @@ func (s OptAPIOrganizationsNameScimV2UsersUserIdPutReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameScimV2UsersUserIdPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameScimV2UsersUserIdPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182680,6 +199194,9 @@ func (o *OptAPIOrganizationsNameServiceAccountsPostReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameServiceAccountsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182687,6 +199204,10 @@ func (s OptAPIOrganizationsNameServiceAccountsPostReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameServiceAccountsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameServiceAccountsPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182713,6 +199234,9 @@ func (o *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182720,6 +199244,10 @@ func (s OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182746,6 +199274,9 @@ func (o *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatc
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182753,6 +199284,10 @@ func (s OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatch
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182779,6 +199314,9 @@ func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) Decode(d *jx.
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182786,6 +199324,10 @@ func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecided{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182812,6 +199354,9 @@ func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182819,6 +199364,10 @@ func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182845,6 +199394,9 @@ func (o *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182852,6 +199404,10 @@ func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182878,6 +199434,9 @@ func (o *OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182885,6 +199444,10 @@ func (s OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182911,6 +199474,9 @@ func (o *OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182918,6 +199484,10 @@ func (s OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182944,6 +199514,9 @@ func (o *OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182951,6 +199524,10 @@ func (s OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsTokensGetOKItemFineGrained{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -182977,6 +199554,9 @@ func (o *OptAPIOrganizationsNameSettingsTokensPostReq) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIOrganizationsNameSettingsTokensPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -182984,6 +199564,10 @@ func (s OptAPIOrganizationsNameSettingsTokensPostReq) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIOrganizationsNameSettingsTokensPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsTokensPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183010,6 +199594,9 @@ func (o *OptAPIPapersGetOKItemAuthorsItemUser) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersGetOKItemAuthorsItemUser) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183017,6 +199604,10 @@ func (s OptAPIPapersGetOKItemAuthorsItemUser) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersGetOKItemAuthorsItemUser) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersGetOKItemAuthorsItemUser{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183043,6 +199634,9 @@ func (o *OptAPIPapersGetOKItemOrganization) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersGetOKItemOrganization) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183050,6 +199644,10 @@ func (s OptAPIPapersGetOKItemOrganization) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersGetOKItemOrganization) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersGetOKItemOrganization{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183076,6 +199674,9 @@ func (o *OptAPIPapersIndexPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersIndexPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183083,6 +199684,10 @@ func (s OptAPIPapersIndexPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersIndexPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersIndexPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183109,6 +199714,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183116,6 +199724,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183142,6 +199754,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Oau
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183149,6 +199764,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Oaut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183175,6 +199794,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Oau
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183182,6 +199804,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Oaut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183208,6 +199834,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Pla
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183215,6 +199844,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183241,6 +199874,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Oau
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183248,6 +199884,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Oaut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183274,6 +199914,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Oau
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183281,6 +199924,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Oaut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183307,6 +199954,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183314,6 +199964,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183340,6 +199994,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183347,6 +200004,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183373,6 +200034,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Pri
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183380,6 +200044,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Prim
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183406,6 +200074,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataHidden
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183413,6 +200084,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataHiddenR
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183439,6 +200114,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataIdenti
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183446,6 +200124,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataIdentif
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183472,6 +200154,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatest
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183479,6 +200164,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestA
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183505,6 +200194,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatest
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183512,6 +200204,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestA
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183538,6 +200234,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatest
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183545,6 +200244,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestA
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183571,6 +200274,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatest
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183578,6 +200284,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestA
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183604,6 +200314,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatest
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183611,6 +200324,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestA
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183637,6 +200354,9 @@ func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostReq) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183644,6 +200364,10 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183670,6 +200394,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183677,6 +200404,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183703,6 +200434,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183710,6 +200444,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183736,6 +200474,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183743,6 +200484,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183769,6 +200514,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183776,6 +200524,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183802,6 +200554,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183809,6 +200564,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183835,6 +200594,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthAppImageData
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183842,6 +200604,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthAppImageData)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183868,6 +200634,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183875,6 +200644,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183901,6 +200674,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183908,6 +200684,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183934,6 +200714,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRol
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183941,6 +200724,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -183967,6 +200754,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataHiddenReason) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -183974,6 +200764,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataHiddenReason) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184000,6 +200794,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataIdentifiedLanguage) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184007,6 +200804,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataIdentifiedLanguage) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184033,6 +200834,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184040,6 +200844,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184066,6 +200874,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor0Plan) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184073,6 +200884,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor0Plan) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184099,6 +200914,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1Primary
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184106,6 +200924,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184132,6 +200954,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1Primary
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184139,6 +200964,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184165,6 +200994,9 @@ func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1Primary
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184172,6 +201004,10 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184198,6 +201034,9 @@ func (o *OptAPIPapersPaperIdCommentPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdCommentPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184205,6 +201044,10 @@ func (s OptAPIPapersPaperIdCommentPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdCommentPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184231,6 +201074,9 @@ func (o *OptAPIPapersPaperIdLinksPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdLinksPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184238,6 +201084,10 @@ func (s OptAPIPapersPaperIdLinksPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdLinksPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdLinksPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184264,6 +201114,9 @@ func (o *OptAPIPapersPaperIdMediaPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPapersPaperIdMediaPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184271,6 +201124,10 @@ func (s OptAPIPapersPaperIdMediaPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPapersPaperIdMediaPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdMediaPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184297,6 +201154,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184304,6 +201164,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184330,6 +201194,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184337,6 +201204,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184363,6 +201234,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184370,6 +201244,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184396,6 +201274,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184403,6 +201284,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184429,6 +201314,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184436,6 +201324,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184462,6 +201354,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184469,6 +201364,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184495,6 +201394,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184502,6 +201404,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184528,6 +201434,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184535,6 +201444,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184561,6 +201474,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184568,6 +201484,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184594,6 +201514,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184601,6 +201524,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184627,6 +201554,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184634,6 +201564,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184660,6 +201594,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184667,6 +201604,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184693,6 +201634,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184700,6 +201644,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184726,6 +201674,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184733,6 +201684,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184759,6 +201714,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184766,6 +201724,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184792,6 +201754,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184799,6 +201764,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184825,6 +201794,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostReq) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184832,6 +201804,10 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostReq) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184858,6 +201834,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184865,6 +201844,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184891,6 +201874,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184898,6 +201884,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184924,6 +201914,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppI
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184931,6 +201924,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppIm
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184957,6 +201954,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184964,6 +201964,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184990,6 +201994,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -184997,6 +202004,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185023,6 +202034,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthAppI
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185030,6 +202044,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthAppIm
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185056,6 +202074,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185063,6 +202084,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185089,6 +202114,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185096,6 +202124,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185122,6 +202154,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185129,6 +202164,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185155,6 +202194,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataHiddenReason
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185162,6 +202204,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataHiddenReason)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185188,6 +202234,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataIdentifiedLa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185195,6 +202244,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataIdentifiedLan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185221,6 +202274,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185228,6 +202284,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185254,6 +202314,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185261,6 +202324,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor0
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185287,6 +202354,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185294,6 +202364,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185320,6 +202394,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185327,6 +202404,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185353,6 +202434,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185360,6 +202444,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185386,6 +202474,9 @@ func (o *OptAPIPostsUsernamePostSlugCommentPostReq) Decode(d *jx.Decoder) error 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIPostsUsernamePostSlugCommentPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185393,6 +202484,10 @@ func (s OptAPIPostsUsernamePostSlugCommentPostReq) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIPostsUsernamePostSlugCommentPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185419,6 +202514,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185426,6 +202524,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185452,6 +202554,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor0Plan) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185459,6 +202564,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor0Plan) M
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185485,6 +202594,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primar
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185492,6 +202604,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primary
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185518,6 +202634,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primar
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185525,6 +202644,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primary
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185551,6 +202674,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primar
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185558,6 +202684,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1Primary
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185584,6 +202714,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185591,6 +202724,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185617,6 +202754,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185624,6 +202764,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185650,6 +202794,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185657,6 +202804,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185683,6 +202834,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185690,6 +202844,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185716,6 +202874,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185723,6 +202884,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185749,6 +202914,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185756,6 +202924,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185782,6 +202954,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185789,6 +202964,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185815,6 +202994,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185822,6 +203004,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185848,6 +203034,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185855,6 +203044,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185881,6 +203074,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185888,6 +203084,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185914,6 +203114,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataHiddenReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185921,6 +203124,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataHiddenReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataHiddenReason{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185947,6 +203154,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataIdentifiedLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185954,6 +203164,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataIdentifiedLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataIdentifiedLanguage{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -185980,6 +203194,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -185987,6 +203204,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186013,6 +203234,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186020,6 +203244,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186046,6 +203274,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186053,6 +203284,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186079,6 +203314,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186086,6 +203324,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186112,6 +203354,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186119,6 +203364,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDat
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageDataLatestAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186145,6 +203394,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostReq) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186152,6 +203404,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostReq) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186178,6 +203434,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186185,6 +203444,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) Ma
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186211,6 +203474,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Oa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186218,6 +203484,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Oau
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186244,6 +203514,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Oa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186251,6 +203524,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Oau
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186277,6 +203554,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Pl
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186284,6 +203564,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Pla
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186310,6 +203594,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Oa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186317,6 +203604,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Oau
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186343,6 +203634,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Oa
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186350,6 +203644,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Oau
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186376,6 +203674,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186383,6 +203684,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pri
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186409,6 +203714,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186416,6 +203724,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pri
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186442,6 +203754,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pr
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186449,6 +203764,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Pri
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186475,6 +203794,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostReq) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186482,6 +203804,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostReq) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186508,6 +203834,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186515,6 +203844,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186541,6 +203874,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Oaut
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186548,6 +203884,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Oauth
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186574,6 +203914,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Oaut
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186581,6 +203924,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Oauth
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186607,6 +203954,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186614,6 +203964,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186640,6 +203994,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Oaut
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186647,6 +204004,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Oauth
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186673,6 +204034,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Oaut
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthAppImageData) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186680,6 +204044,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Oauth
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthAppImageData) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthAppImageData{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186706,6 +204074,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prim
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186713,6 +204084,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prima
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186739,6 +204114,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prim
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186746,6 +204124,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prima
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186772,6 +204154,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prim
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186779,6 +204164,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Prima
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186805,6 +204194,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostReq) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186812,6 +204204,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostReq) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186838,6 +204234,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsPostOKReferences) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsPostOKReferences) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186845,6 +204244,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsPostOKReferences) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsPostOKReferences) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsPostOKReferences{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186871,6 +204274,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDiscussionsPostReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDiscussionsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186878,6 +204284,10 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsPostReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186904,6 +204314,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDuplicatePostReq) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186911,6 +204324,10 @@ func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReq) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186937,6 +204354,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDuplicatePostReqHardware) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqHardware) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186944,6 +204364,10 @@ func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqHardware) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDuplicatePostReqHardware) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDuplicatePostReqHardware{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186970,6 +204394,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDuplicatePostReqSleepTimeSeconds) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqSleepTimeSeconds) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -186977,6 +204404,10 @@ func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqSleepTimeSeconds) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDuplicatePostReqSleepTimeSeconds) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDuplicatePostReqSleepTimeSeconds{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187003,6 +204434,9 @@ func (o *OptAPIRepoTypeNamespaceRepoDuplicatePostReqVisibility) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqVisibility) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187010,6 +204444,10 @@ func (s OptAPIRepoTypeNamespaceRepoDuplicatePostReqVisibility) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoDuplicatePostReqVisibility) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDuplicatePostReqVisibility{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187036,6 +204474,9 @@ func (o *OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedIDPatchReq) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedIDPatchReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187043,6 +204484,10 @@ func (s OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedIDPatchReq) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedIDPatchReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedIDPatchReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187069,6 +204514,9 @@ func (o *OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedPostReq) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187076,6 +204524,10 @@ func (s OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedPostReq) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoSQLConsoleEmbedPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187102,6 +204554,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemInitiator) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemInitiator) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187109,6 +204564,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemInitiator) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemInitiator) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemInitiator{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187135,6 +204594,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecArch) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecArch) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187142,6 +204604,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecArch) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecArch) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecArch{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187168,6 +204634,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecDurations) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecDurations) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187175,6 +204644,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecDurations) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecDurations) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecDurations{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187201,6 +204674,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187208,6 +204684,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecExpose{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187234,6 +204714,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187241,6 +204724,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187267,6 +204754,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfTokenTokenRole) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfTokenTokenRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187274,6 +204764,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfTokenTokenRole) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfTokenTokenRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecHfTokenTokenRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187301,6 +204795,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187308,6 +204805,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecLabels{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187334,6 +204835,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187341,6 +204845,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecNetwork{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187367,6 +204875,9 @@ func (o *OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187374,6 +204885,10 @@ func (s OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceGetOKItemJobSpecResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187400,6 +204915,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKInitiator) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKInitiator) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187407,6 +204925,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKInitiator) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKInitiator) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKInitiator{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187433,6 +204955,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecArch) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecArch) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187440,6 +204965,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecArch) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecArch) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecArch{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187466,6 +204995,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecDurations) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecDurations) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187473,6 +205005,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecDurations) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecDurations) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecDurations{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187499,6 +205035,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187506,6 +205045,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecExpose{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187532,6 +205075,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187539,6 +205085,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187565,6 +205115,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfTokenTokenRole) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfTokenTokenRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187572,6 +205125,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfTokenTokenRole) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfTokenTokenRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecHfTokenTokenRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187599,6 +205156,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187606,6 +205166,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecLabels{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187632,6 +205196,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187639,6 +205206,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecNetwork{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187665,6 +205236,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187672,6 +205246,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdGetOKJobSpecResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187698,6 +205276,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKInitiator) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKInitiator) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187705,6 +205286,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKInitiator) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKInitiator) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKInitiator{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187731,6 +205316,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecArch) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecArch) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187738,6 +205326,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecArch) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecArch) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecArch{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187764,6 +205356,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecDurations) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecDurations) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187771,6 +205366,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecDurations) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecDurations) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecDurations{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187797,6 +205396,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187804,6 +205406,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecExpose{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187830,6 +205436,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187837,6 +205446,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187863,6 +205476,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfTokenTokenRole) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfTokenTokenRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187870,6 +205486,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfTokenTokenRole) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfTokenTokenRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecHfTokenTokenRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187897,6 +205517,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187904,6 +205527,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecLabels{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187930,6 +205557,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187937,6 +205567,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecNetwork{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187963,6 +205597,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup) Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -187970,6 +205607,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup) Marsha
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutOKJobSpecResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187996,6 +205637,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdLabelsPutReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188003,6 +205647,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdLabelsPutReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdLabelsPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdLabelsPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188029,6 +205677,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKInitiator) Decode(d *jx.
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKInitiator) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188036,6 +205687,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKInitiator) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKInitiator) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKInitiator{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188062,6 +205717,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecArch) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecArch) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188069,6 +205727,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecArch) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecArch) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecArch{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188095,6 +205757,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecDurations) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecDurations) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188102,6 +205767,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecDurations) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecDurations) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecDurations{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188128,6 +205797,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188135,6 +205807,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecExpose{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188161,6 +205837,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188168,6 +205847,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188194,6 +205877,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfTokenTokenRole)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfTokenTokenRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188201,6 +205887,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfTokenTokenRole) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfTokenTokenRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecHfTokenTokenRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188228,6 +205918,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188235,6 +205928,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecLabels{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188261,6 +205958,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188268,6 +205968,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecNetwork{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188294,6 +205998,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup) De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188301,6 +206008,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostOKJobSpecResourceGroup{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188327,6 +206038,9 @@ func (o *OptAPIScheduledJobsNamespaceJobIdSchedulePostReq) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188334,6 +206048,10 @@ func (s OptAPIScheduledJobsNamespaceJobIdSchedulePostReq) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIScheduledJobsNamespaceJobIdSchedulePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIScheduledJobsNamespaceJobIdSchedulePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188360,6 +206078,9 @@ func (o *OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) Decode(d *jx.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188367,6 +206088,10 @@ func (s OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) MarshalJSON() ([
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISettingsBillingPrepaidCreditsPurchaseLinkPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188393,6 +206118,9 @@ func (o *OptAPISettingsMcpPutReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISettingsMcpPutReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188400,6 +206128,10 @@ func (s OptAPISettingsMcpPutReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISettingsMcpPutReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISettingsMcpPutReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188426,6 +206158,9 @@ func (o *OptAPISettingsPapersClaimPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISettingsPapersClaimPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188433,6 +206168,10 @@ func (s OptAPISettingsPapersClaimPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISettingsPapersClaimPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISettingsPapersClaimPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188459,6 +206198,9 @@ func (o *OptAPISpacesNamespaceRepoCommitsRevGetOKItemFormatted) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188466,6 +206208,10 @@ func (s OptAPISpacesNamespaceRepoCommitsRevGetOKItemFormatted) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoCommitsRevGetOKItemFormatted) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoCommitsRevGetOKItemFormatted{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188492,6 +206238,9 @@ func (o *OptAPISpacesNamespaceRepoJwtGetOKEncryptedToken) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188499,6 +206248,10 @@ func (s OptAPISpacesNamespaceRepoJwtGetOKEncryptedToken) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoJwtGetOKEncryptedToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoJwtGetOKEncryptedToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188525,6 +206278,9 @@ func (o *OptAPISpacesNamespaceRepoLfsFilesDuplicatePostReq) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188532,6 +206288,10 @@ func (s OptAPISpacesNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoLfsFilesDuplicatePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188558,6 +206318,9 @@ func (o *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusher) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188565,6 +206328,10 @@ func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusher) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusher) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusher{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188591,6 +206358,9 @@ func (o *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188598,6 +206368,10 @@ func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188624,6 +206398,9 @@ func (o *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) Decode(
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188631,6 +206408,10 @@ func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) MarshalJ
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188657,6 +206438,9 @@ func (o *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188664,6 +206448,10 @@ func (s OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoLfsFilesGetOKItemPusherPrimaryOrgUserRole{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188690,6 +206478,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLastCommit) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188697,6 +206488,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLastCommit) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188723,6 +206518,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLfs) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188730,6 +206528,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLfs) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188756,6 +206558,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188763,6 +206568,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188789,6 +206598,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogS
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188796,6 +206608,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogSc
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188822,6 +206638,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188829,6 +206648,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtect
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188855,6 +206678,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusT
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188862,6 +206688,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTo
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188888,6 +206718,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostReq) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188895,6 +206728,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostReq) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188921,6 +206758,9 @@ func (o *OptAPISpacesNamespaceRepoPathsInfoRevPostReqExpand) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188928,6 +206768,10 @@ func (s OptAPISpacesNamespaceRepoPathsInfoRevPostReqExpand) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPathsInfoRevPostReqExpand) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPathsInfoRevPostReqExpand{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188954,6 +206798,9 @@ func (o *OptAPISpacesNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188961,6 +206808,10 @@ func (s OptAPISpacesNamespaceRepoPreuploadRevPostReq) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoPreuploadRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoPreuploadRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -188987,6 +206838,9 @@ func (o *OptAPISpacesNamespaceRepoResourceGroupPostReq) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -188994,6 +206848,10 @@ func (s OptAPISpacesNamespaceRepoResourceGroupPostReq) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoResourceGroupPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoResourceGroupPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189020,6 +206878,9 @@ func (o *OptAPISpacesNamespaceRepoSuperSquashRevPostReq) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189027,6 +206888,10 @@ func (s OptAPISpacesNamespaceRepoSuperSquashRevPostReq) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoSuperSquashRevPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoSuperSquashRevPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189053,6 +206918,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLastCommit) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189060,6 +206928,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLastCommit) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLastCommit) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLastCommit{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189086,6 +206958,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLfs) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189093,6 +206968,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLfs) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLfs) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemLfs{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189119,6 +206998,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189126,6 +207008,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) Marshal
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189152,6 +207038,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogSca
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189159,6 +207048,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusJFrogScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189185,6 +207078,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectA
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189192,6 +207088,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAi
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusProtectAiScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189218,6 +207118,9 @@ func (o *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTot
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189225,6 +207128,10 @@ func (s OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTota
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesNamespaceRepoTreeRevPathGetOKItemSecurityFileStatusVirusTotalScan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189251,6 +207158,9 @@ func (o *OptAPISpacesZeroGpuQuotaGetOKRuns) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPISpacesZeroGpuQuotaGetOKRuns) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189258,6 +207168,10 @@ func (s OptAPISpacesZeroGpuQuotaGetOKRuns) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPISpacesZeroGpuQuotaGetOKRuns) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPISpacesZeroGpuQuotaGetOKRuns{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189284,6 +207198,9 @@ func (o *OptAPIUsersUsernameFollowingGetOKItemServiceAccount) Decode(d *jx.Decod
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIUsersUsernameFollowingGetOKItemServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189291,6 +207208,10 @@ func (s OptAPIUsersUsernameFollowingGetOKItemServiceAccount) MarshalJSON() ([]by
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIUsersUsernameFollowingGetOKItemServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIUsersUsernameFollowingGetOKItemServiceAccount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189317,6 +207238,9 @@ func (o *OptAPIUsersUsernameFollowingOrgsGetOKItemOrgType) Decode(d *jx.Decoder)
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIUsersUsernameFollowingOrgsGetOKItemOrgType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189324,6 +207248,10 @@ func (s OptAPIUsersUsernameFollowingOrgsGetOKItemOrgType) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIUsersUsernameFollowingOrgsGetOKItemOrgType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIUsersUsernameFollowingOrgsGetOKItemOrgType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189350,6 +207278,9 @@ func (o *OptAPIUsersUsernameFollowingOrgsGetOKItemPlan) Decode(d *jx.Decoder) er
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIUsersUsernameFollowingOrgsGetOKItemPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189357,6 +207288,10 @@ func (s OptAPIUsersUsernameFollowingOrgsGetOKItemPlan) MarshalJSON() ([]byte, er
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIUsersUsernameFollowingOrgsGetOKItemPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIUsersUsernameFollowingOrgsGetOKItemPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189383,6 +207318,9 @@ func (o *OptAPIUsersUsernameOverviewGetOKServiceAccount) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIUsersUsernameOverviewGetOKServiceAccount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189390,6 +207328,332 @@ func (s OptAPIUsersUsernameOverviewGetOKServiceAccount) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIUsersUsernameOverviewGetOKServiceAccount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIUsersUsernameOverviewGetOKServiceAccount{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostReq as json.
+func (o OptAPIVpsNamespacePostReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostReq from json.
+func (o *OptAPIVpsNamespacePostReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespacePostReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespacePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespacePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespacePostReq{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostReqDiskAutoGrow as json.
+func (o OptAPIVpsNamespacePostReqDiskAutoGrow) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostReqDiskAutoGrow from json.
+func (o *OptAPIVpsNamespacePostReqDiskAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespacePostReqDiskAutoGrow to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespacePostReqDiskAutoGrow) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespacePostReqDiskAutoGrow) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespacePostReqDiskAutoGrow{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostReqDiskPerformance as json.
+func (o OptAPIVpsNamespacePostReqDiskPerformance) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostReqDiskPerformance from json.
+func (o *OptAPIVpsNamespacePostReqDiskPerformance) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespacePostReqDiskPerformance to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespacePostReqDiskPerformance) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespacePostReqDiskPerformance) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespacePostReqDiskPerformance{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespacePostReqLabels as json.
+func (o OptAPIVpsNamespacePostReqLabels) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespacePostReqLabels from json.
+func (o *OptAPIVpsNamespacePostReqLabels) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespacePostReqLabels to nil")
+	}
+	o.Set = true
+	o.Value = make(APIVpsNamespacePostReqLabels)
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespacePostReqLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespacePostReqLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespacePostReqLabels{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdDiskPostReq as json.
+func (o OptAPIVpsNamespaceVpsIdDiskPostReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdDiskPostReq from json.
+func (o *OptAPIVpsNamespaceVpsIdDiskPostReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespaceVpsIdDiskPostReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespaceVpsIdDiskPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespaceVpsIdDiskPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespaceVpsIdDiskPostReq{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchReq as json.
+func (o OptAPIVpsNamespaceVpsIdPatchReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReq from json.
+func (o *OptAPIVpsNamespaceVpsIdPatchReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespaceVpsIdPatchReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespaceVpsIdPatchReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespaceVpsIdPatchReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespaceVpsIdPatchReq{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchReqDiskPerformance as json.
+func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance from json.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchReqLabels as json.
+func (o OptAPIVpsNamespaceVpsIdPatchReqLabels) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqLabels from json.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqLabels) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIVpsNamespaceVpsIdPatchReqLabels to nil")
+	}
+	o.Set = true
+	o.Value = make(APIVpsNamespaceVpsIdPatchReqLabels)
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIVpsNamespaceVpsIdPatchReqLabels) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIVpsNamespaceVpsIdPatchReqLabels) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIVpsNamespaceVpsIdPatchReqLabels{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189416,6 +207680,9 @@ func (o *OptAPIWhoamiV2GetOK0AuthAccessToken) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0AuthAccessToken) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189423,6 +207690,10 @@ func (s OptAPIWhoamiV2GetOK0AuthAccessToken) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0AuthAccessToken) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0AuthAccessToken{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189449,6 +207720,9 @@ func (o *OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189456,6 +207730,10 @@ func (s OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189482,6 +207760,9 @@ func (o *OptAPIWhoamiV2GetOK0AuthResource) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0AuthResource) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189489,6 +207770,10 @@ func (s OptAPIWhoamiV2GetOK0AuthResource) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0AuthResource) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0AuthResource{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189515,6 +207800,9 @@ func (o *OptAPIWhoamiV2GetOK0BillingMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0BillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189522,6 +207810,10 @@ func (s OptAPIWhoamiV2GetOK0BillingMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0BillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0BillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189548,6 +207840,9 @@ func (o *OptAPIWhoamiV2GetOK0OrgsItemBillingMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0OrgsItemBillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189555,6 +207850,10 @@ func (s OptAPIWhoamiV2GetOK0OrgsItemBillingMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0OrgsItemBillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0OrgsItemBillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189581,6 +207880,9 @@ func (o *OptAPIWhoamiV2GetOK0OrgsItemPlan) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0OrgsItemPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189588,6 +207890,10 @@ func (s OptAPIWhoamiV2GetOK0OrgsItemPlan) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0OrgsItemPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0OrgsItemPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189614,6 +207920,9 @@ func (o *OptAPIWhoamiV2GetOK0OrgsItemRoleInOrg) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAPIWhoamiV2GetOK0OrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189621,6 +207930,10 @@ func (s OptAPIWhoamiV2GetOK0OrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAPIWhoamiV2GetOK0OrgsItemRoleInOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0OrgsItemRoleInOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189649,6 +207962,9 @@ func (o *OptBool) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptBool) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189656,6 +207972,10 @@ func (s OptBool) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptBool) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptBool{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189683,6 +208003,9 @@ func (o *OptDatasetsNamespaceRepoAskAccessPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDatasetsNamespaceRepoAskAccessPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189690,6 +208013,10 @@ func (s OptDatasetsNamespaceRepoAskAccessPostReq) MarshalJSON() ([]byte, error) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDatasetsNamespaceRepoAskAccessPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDatasetsNamespaceRepoAskAccessPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189718,6 +208045,9 @@ func (o *OptDateTime) Decode(d *jx.Decoder, format func(*jx.Decoder) (time.Time,
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDateTime) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e, json.EncodeDateTime)
 	return e.Bytes(), nil
@@ -189725,6 +208055,10 @@ func (s OptDateTime) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDateTime) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDateTime{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d, json.DecodeDateTime)
 }
@@ -189753,6 +208087,9 @@ func (o *OptFloat64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptFloat64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189760,6 +208097,10 @@ func (s OptFloat64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptFloat64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptFloat64{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189788,6 +208129,9 @@ func (o *OptInt) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptInt) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189795,6 +208139,10 @@ func (s OptInt) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptInt) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189822,6 +208170,9 @@ func (o *OptNamespaceRepoAskAccessPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNamespaceRepoAskAccessPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189829,6 +208180,62 @@ func (s OptNamespaceRepoAskAccessPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptNamespaceRepoAskAccessPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptNamespaceRepoAskAccessPostReq{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIVpsNamespaceVpsIdPatchReqAutoGrow as json.
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIVpsNamespaceVpsIdPatchReqAutoGrow from json.
+func (o *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v APIVpsNamespaceVpsIdPatchReqAutoGrow
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -189873,6 +208280,9 @@ func (o *OptNilBool) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilBool) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189924,6 +208334,9 @@ func (o *OptNilFloat64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilFloat64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -189975,6 +208388,9 @@ func (o *OptNilString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190026,6 +208442,9 @@ func (o *OptNilURI) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilURI) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190059,6 +208478,9 @@ func (o *OptOAuthDevicePostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthDevicePostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190066,6 +208488,10 @@ func (s OptOAuthDevicePostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthDevicePostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthDevicePostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190092,6 +208518,9 @@ func (o *OptOAuthRegisterPostCreatedTokenEndpointAuthMethod) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthRegisterPostCreatedTokenEndpointAuthMethod) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190099,6 +208528,10 @@ func (s OptOAuthRegisterPostCreatedTokenEndpointAuthMethod) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthRegisterPostCreatedTokenEndpointAuthMethod) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthRegisterPostCreatedTokenEndpointAuthMethod{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190125,6 +208558,9 @@ func (o *OptOAuthRegisterPostReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthRegisterPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190132,6 +208568,10 @@ func (s OptOAuthRegisterPostReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthRegisterPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthRegisterPostReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190158,6 +208598,9 @@ func (o *OptOAuthRegisterPostReqTokenEndpointAuthMethod) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthRegisterPostReqTokenEndpointAuthMethod) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190165,6 +208608,10 @@ func (s OptOAuthRegisterPostReqTokenEndpointAuthMethod) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthRegisterPostReqTokenEndpointAuthMethod) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthRegisterPostReqTokenEndpointAuthMethod{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190191,6 +208638,9 @@ func (o *OptOAuthUserinfoGetOKBillingMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoGetOKBillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190198,6 +208648,10 @@ func (s OptOAuthUserinfoGetOKBillingMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoGetOKBillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoGetOKBillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190224,6 +208678,9 @@ func (o *OptOAuthUserinfoGetOKOrgsItemBillingMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoGetOKOrgsItemBillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190231,6 +208688,10 @@ func (s OptOAuthUserinfoGetOKOrgsItemBillingMode) MarshalJSON() ([]byte, error) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoGetOKOrgsItemBillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoGetOKOrgsItemBillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190257,6 +208718,9 @@ func (o *OptOAuthUserinfoGetOKOrgsItemPlan) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoGetOKOrgsItemPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190264,6 +208728,10 @@ func (s OptOAuthUserinfoGetOKOrgsItemPlan) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoGetOKOrgsItemPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoGetOKOrgsItemPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190290,6 +208758,9 @@ func (o *OptOAuthUserinfoGetOKOrgsItemRoleInOrg) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoGetOKOrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190297,6 +208768,10 @@ func (s OptOAuthUserinfoGetOKOrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoGetOKOrgsItemRoleInOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoGetOKOrgsItemRoleInOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190323,6 +208798,9 @@ func (o *OptOAuthUserinfoPostOKBillingMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoPostOKBillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190330,6 +208808,10 @@ func (s OptOAuthUserinfoPostOKBillingMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoPostOKBillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoPostOKBillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190356,6 +208838,9 @@ func (o *OptOAuthUserinfoPostOKOrgsItemBillingMode) Decode(d *jx.Decoder) error 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoPostOKOrgsItemBillingMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190363,6 +208848,10 @@ func (s OptOAuthUserinfoPostOKOrgsItemBillingMode) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoPostOKOrgsItemBillingMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoPostOKOrgsItemBillingMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190389,6 +208878,9 @@ func (o *OptOAuthUserinfoPostOKOrgsItemPlan) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoPostOKOrgsItemPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190396,6 +208888,10 @@ func (s OptOAuthUserinfoPostOKOrgsItemPlan) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoPostOKOrgsItemPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoPostOKOrgsItemPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190422,6 +208918,9 @@ func (o *OptOAuthUserinfoPostOKOrgsItemRoleInOrg) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOAuthUserinfoPostOKOrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190429,6 +208928,10 @@ func (s OptOAuthUserinfoPostOKOrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOAuthUserinfoPostOKOrgsItemRoleInOrg) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoPostOKOrgsItemRoleInOrg{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190457,6 +208960,9 @@ func (o *OptString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190464,6 +208970,10 @@ func (s OptString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptString) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptString{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -190492,6 +209002,9 @@ func (o *OptURI) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptURI) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -190499,6 +209012,10 @@ func (s OptURI) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptURI) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptURI{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

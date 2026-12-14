@@ -8886,6 +8886,20 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostOKUser) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) SetFake() {
+	{
+		{
+			s.Label = "string"
+		}
+	}
+	{
+		{
+			s.Count = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
 func (s *APIKernelsNamespaceRepoGetOK) SetFake() {
 	{
 		{
@@ -18653,7 +18667,7 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) SetFake() {
 	}
 	{
 		{
-			s.RequestedAt = time.Now()
+			s.RequestedAt.SetFake()
 		}
 	}
 	{
@@ -18791,6 +18805,11 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) SetFake() {
 	}
 	{
 		{
+			s.ExemptExistingClassicTokens = true
+		}
+	}
+	{
+		{
 			s.RequiresApproval = true
 		}
 	}
@@ -18806,6 +18825,11 @@ func (s *APIOrganizationsNameSettingsTokensPostReq) SetFake() {
 	{
 		{
 			s.EnforceFineGrained = true
+		}
+	}
+	{
+		{
+			s.ExemptExistingClassicTokens.SetFake()
 		}
 	}
 	{
@@ -30078,6 +30102,2444 @@ func (s *APIUsersUsernameSocialsGetOKSocialHandles) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *APIVpsDiskPerformancesGetOKItem) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Description = "string"
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+	{
+		{
+			s.Default = true
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsHardwareGetOKItem) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.CPU = float64(0)
+		}
+	}
+	{
+		{
+			s.MemoryGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Accelerator.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsHardwareGetOKItemAccelerator) SetFake() {
+	{
+		{
+			s.Model = "string"
+		}
+	}
+	{
+		{
+			s.Quantity = float64(0)
+		}
+	}
+	{
+		{
+			s.VramGb.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItem) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemOwnerType) SetFake() {
+	*s = APIVpsNamespaceGetOKItemOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceGetOKItemStatusStage) SetFake() {
+	*s = APIVpsNamespaceGetOKItemStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKOwnerType) SetFake() {
+	*s = APIVpsNamespacePostOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespacePostOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostOKStatusStage) SetFake() {
+	*s = APIVpsNamespacePostOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReq) SetFake() {
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReqDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReqDiskPerformance) SetFake() {
+	var variant string
+
+	{
+		variant = "string"
+	}
+	s.SetString(variant)
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReqDiskPerformance1) SetFake() {
+	{
+		{
+			s.Iops = int(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespacePostReqLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+	{
+		{
+			s.Usage.SetFake()
+		}
+	}
+	{
+		{
+			s.UsedPercent.SetFake()
+		}
+	}
+	{
+		{
+			s.Change.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) SetFake() {
+	{
+		{
+			s.UsedBytes = float64(0)
+		}
+	}
+	{
+		{
+			s.CapacityBytes = float64(0)
+		}
+	}
+	{
+		{
+			s.MeasuredAt = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdGetOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdGetOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdGetOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) SetFake() {
+	{
+		{
+			s.Timestamp = "string"
+		}
+	}
+	{
+		{
+			s.Level.SetFake()
+		}
+	}
+	{
+		{
+			s.Stream = "string"
+		}
+	}
+	{
+		{
+			s.Line = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdPatchOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdPatchOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetFake() {
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+	{
+		{
+			s.DiskPerformance.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetFake() {
+	var variant string
+
+	{
+		variant = "string"
+	}
+	s.SetString(variant)
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetFake() {
+	{
+		{
+			s.Iops = int(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdPatchReqLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.CreatedAt = "string"
+		}
+	}
+	{
+		{
+			s.Owner.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedBy.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Flavor = "string"
+		}
+	}
+	{
+		{
+			s.DockerImage = "string"
+		}
+	}
+	{
+		{
+			s.Labels.SetFake()
+		}
+	}
+	{
+		{
+			s.SshPublicKeys = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.SshPublicKeys = append(s.SshPublicKeys, elem)
+			}
+		}
+	}
+	{
+		{
+			s.InitScript.SetFake()
+		}
+	}
+	{
+		{
+			s.KeepPublicIp = true
+		}
+	}
+	{
+		{
+			s.Disk.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.Warnings = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Warnings = append(s.Warnings, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) SetFake() {
+	{
+		{
+			s.SizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.Performance.SetFake()
+		}
+	}
+	{
+		{
+			s.AutoGrow.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetFake() {
+	{
+		{
+			s.MaxSizeGb = float64(0)
+		}
+	}
+	{
+		{
+			s.StepGb.SetFake()
+		}
+	}
+	{
+		{
+			s.ThresholdPercent.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) SetFake() {
+	{
+		{
+			s.Tier.SetFake()
+		}
+	}
+	{
+		{
+			s.Iops = float64(0)
+		}
+	}
+	{
+		{
+			s.ThroughputMBps = float64(0)
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKLabels) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) SetFake() {
+	{
+		{
+			s.ID = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwnerType) SetFake() {
+	*s = APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetFake() {
+	{
+		{
+			s.Stage.SetFake()
+		}
+	}
+	{
+		{
+			s.Message.SetFake()
+		}
+	}
+	{
+		{
+			s.PublicIp.SetFake()
+		}
+	}
+	{
+		{
+			s.SshReady = true
+		}
+	}
+	{
+		{
+			s.DiskChange.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetFake() {
+	{
+		{
+			s.State.SetFake()
+		}
+	}
+	{
+		{
+			s.Message = "string"
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) SetFake() {
+	*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress
+}
+
+// SetFake set fake values.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusStage) SetFake() {
+	*s = APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING
+}
+
+// SetFake set fake values.
 func (s *APIWhoamiV2GetOK) SetFake() {
 	var variant APIWhoamiV2GetOK0
 
@@ -30772,7 +33234,112 @@ func (s *NilAPISpacesHardwareGetOKItemAccelerator) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *NilAPIVpsHardwareGetOKItemAccelerator) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceGetOKItemDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceGetOKItemStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespacePostOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespacePostOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdDiskGetOKUsage) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
 func (s *NilDateTime) SetFake() {
+	s.Null = true
+}
+
+// SetFake set fake values.
+func (s *NilFloat64) SetFake() {
 	s.Null = true
 }
 
@@ -35259,6 +37826,78 @@ func (s *OptAPIUsersUsernameOverviewGetOKServiceAccount) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptAPIVpsNamespacePostReq) SetFake() {
+	var elem APIVpsNamespacePostReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespacePostReqDiskAutoGrow) SetFake() {
+	var elem APIVpsNamespacePostReqDiskAutoGrow
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespacePostReqDiskPerformance) SetFake() {
+	var elem APIVpsNamespacePostReqDiskPerformance
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespacePostReqLabels) SetFake() {
+	var elem APIVpsNamespacePostReqLabels
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespaceVpsIdDiskPostReq) SetFake() {
+	var elem APIVpsNamespaceVpsIdDiskPostReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespaceVpsIdPatchReq) SetFake() {
+	var elem APIVpsNamespaceVpsIdPatchReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) SetFake() {
+	var elem APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIVpsNamespaceVpsIdPatchReqLabels) SetFake() {
+	var elem APIVpsNamespaceVpsIdPatchReqLabels
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIWhoamiV2GetOK0AuthAccessToken) SetFake() {
 	var elem APIWhoamiV2GetOK0AuthAccessToken
 	{
@@ -35373,6 +38012,12 @@ func (s *OptNamespaceRepoAskAccessPostReq) SetFake() {
 		elem.SetFake()
 	}
 	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) SetFake() {
+	s.Null = true
+	s.Set = true
 }
 
 // SetFake set fake values.

@@ -24818,6 +24818,33 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostPerms) UnmarshalText(data []byte
 	}
 }
 
+type APIJobsNamespaceLabelCountsGetOKItem struct {
+	// The label, formatted as 'key=value'.
+	Label string `json:"label"`
+	// The number of jobs with this label.
+	Count float64 `json:"count"`
+}
+
+// GetLabel returns the value of Label.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) GetLabel() string {
+	return s.Label
+}
+
+// GetCount returns the value of Count.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) GetCount() float64 {
+	return s.Count
+}
+
+// SetLabel sets the value of Label.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) SetLabel(val string) {
+	s.Label = val
+}
+
+// SetCount sets the value of Count.
+func (s *APIJobsNamespaceLabelCountsGetOKItem) SetCount(val float64) {
+	s.Count = val
+}
+
 type APIKernelsNamespaceRepoGetOK struct {
 	Author                  string                                                    `json:"author"`
 	Downloads               float64                                                   `json:"downloads"`
@@ -35622,6 +35649,10 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied     APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_approval.authorization_request.denied"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled                       APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.enabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled                      APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_repo_scope.disabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled                     APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_fine_grained.enabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled                    APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_fine_grained.disabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled                APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_classic_exemption.enabled"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled               APIOrganizationsNameAuditLogExportGetOKItemType = "org.token_classic_exemption.disabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled                     APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.enabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled                    APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.disabled"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested                   APIOrganizationsNameAuditLogExportGetOKItemType = "org.oauth_app_approval.requested"
@@ -35680,6 +35711,7 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobRun                                APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.run"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateSchedule                     APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.update_schedule"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels                       APIOrganizationsNameAuditLogExportGetOKItemType = "scheduled_job.update_labels"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess                                   APIOrganizationsNameAuditLogExportGetOKItemType = "vps.ssh_access"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate                        APIOrganizationsNameAuditLogExportGetOKItemType = "org.service_account.create"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountDelete                        APIOrganizationsNameAuditLogExportGetOKItemType = "org.service_account.delete"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountTokenCreate                   APIOrganizationsNameAuditLogExportGetOKItemType = "org.service_account.token.create"
@@ -35775,6 +35807,10 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenApprovalAuthorizationRequestDenied,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeEnabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalRequested,
@@ -35833,6 +35869,7 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobRun,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateSchedule,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountDelete,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountTokenCreate,
@@ -35999,6 +36036,14 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
 		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled:
+		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalDisabled:
@@ -36114,6 +36159,8 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateSchedule:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate:
 		return []byte(s), nil
@@ -36373,6 +36420,18 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenRepoScopeDisabled
 		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedEnabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenFineGrainedDisabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionEnabled
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgTokenClassicExemptionDisabled
+		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgOAuthAppApprovalEnabled
 		return nil
@@ -36546,6 +36605,9 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeScheduledJobUpdateLabels
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeVpsSSHAccess
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgServiceAccountCreate
@@ -47897,6 +47959,7 @@ const (
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemCollectionWrite              APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "collection.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemResourceGroupWrite           APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "resourceGroup.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "job.write"
+	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "vps.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead       APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "org.serviceAccounts.read"
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsWrite      APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "org.serviceAccounts.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgAuditLogWrite             APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItem = "org.auditLog.write"
@@ -47917,6 +47980,7 @@ func (APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPe
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemCollectionWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemResourceGroupWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite,
+		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead,
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgAuditLogWrite,
@@ -47949,6 +48013,8 @@ func (s APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItem
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemResourceGroupWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead:
 		return []byte(s), nil
@@ -47999,6 +48065,9 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensIte
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemJobWrite
+		return nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemVpsWrite
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdGetOKAccessTokensItemPermissionsItemOrgServiceAccountsRead
@@ -48481,6 +48550,7 @@ const (
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemCollectionWrite              APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "collection.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemResourceGroupWrite           APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "resourceGroup.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "job.write"
+	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "vps.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead       APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "org.serviceAccounts.read"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsWrite      APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "org.serviceAccounts.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgAuditLogWrite             APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItem = "org.auditLog.write"
@@ -48501,6 +48571,7 @@ func (APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermission
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemCollectionWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemResourceGroupWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite,
+		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgAuditLogWrite,
@@ -48533,6 +48604,8 @@ func (s APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissi
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemResourceGroupWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead:
 		return []byte(s), nil
@@ -48583,6 +48656,9 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermiss
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemJobWrite
+		return nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemVpsWrite
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensPostReqPermissionsItemOrgServiceAccountsRead
@@ -48980,6 +49056,7 @@ const (
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemCollectionWrite              APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "collection.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemResourceGroupWrite           APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "resourceGroup.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "job.write"
+	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite                     APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "vps.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead       APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "org.serviceAccounts.read"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsWrite      APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "org.serviceAccounts.write"
 	APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgAuditLogWrite             APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItem = "org.auditLog.write"
@@ -49000,6 +49077,7 @@ func (APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPe
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemCollectionWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemResourceGroupWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite,
+		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsWrite,
 		APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgAuditLogWrite,
@@ -49032,6 +49110,8 @@ func (s APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReq
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemResourceGroupWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite:
 		return []byte(s), nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead:
 		return []byte(s), nil
@@ -49082,6 +49162,9 @@ func (s *APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchRe
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemJobWrite
+		return nil
+	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemVpsWrite
 		return nil
 	case APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead:
 		*s = APIOrganizationsNameServiceAccountsServiceAccountIdTokensTokenIdPatchReqPermissionsItemOrgServiceAccountsRead
@@ -49451,6 +49534,7 @@ const (
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships       APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-memberships"
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI          APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "inference-api"
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs                  APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "jobs"
+	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps                   APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "vps"
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints         APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "read-endpoints"
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints        APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "write-endpoints"
 	APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks              APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem = "webhooks"
@@ -49479,6 +49563,7 @@ func (APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) AllValues() []
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadMemberships,
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI,
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs,
+		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps,
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints,
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWriteEndpoints,
 		APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemWebhooks,
@@ -49525,6 +49610,8 @@ func (s APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) MarshalText(
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemInferenceAPI:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
 		return []byte(s), nil
@@ -49597,6 +49684,9 @@ func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItem) UnmarshalTe
 		return nil
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs:
 		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemJobs
+		return nil
+	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps:
+		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemVps
 		return nil
 	case APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints:
 		*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemAppScopeItemReadEndpoints
@@ -50229,7 +50319,8 @@ type APIOrganizationsNameSettingsTokensGetOKItem struct {
 	// Organization member the token belongs to.
 	Owner APIOrganizationsNameSettingsTokensGetOKItemOwner `json:"owner"`
 	// Where the token stands in the organization's approval flow. Reported by organizations that require
-	// administrator approval of member tokens, and on any token whose access has been revoked.
+	// administrator approval of member tokens, on any token whose access has been revoked, and on `exempt`
+	// tokens.
 	Authorization OptAPIOrganizationsNameSettingsTokensGetOKItemAuthorization `json:"authorization"`
 	// Permissions carried by a `fineGrained` token, narrowed to those that bear on the organization.
 	// Absent on `read` and `write` tokens, whose access is not expressed as a permission list, and never
@@ -50328,14 +50419,17 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItem) SetFineGrained(val OptAPIO
 }
 
 // Where the token stands in the organization's approval flow. Reported by organizations that require
-// administrator approval of member tokens, and on any token whose access has been revoked.
+// administrator approval of member tokens, on any token whose access has been revoked, and on `exempt`
+// tokens.
 type APIOrganizationsNameSettingsTokensGetOKItemAuthorization struct {
 	// `pending` while the token awaits an administrator's decision, `approved` once it may act on the
-	// organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew
-	// access it had already been granted.
+	// organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access
+	// it had already been granted, and `exempt` for `read` and `write` tokens created before the
+	// organization exempted existing tokens from its token policy: they work without being fine-grained or
+	// approved, and an administrator can still revoke them.
 	Status APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus `json:"status"`
-	// Date the token first requested access to the organization.
-	RequestedAt time.Time `json:"requestedAt"`
+	// Date the token first requested access to the organization. Absent on `exempt` tokens.
+	RequestedAt OptDateTime `json:"requestedAt"`
 	// Date the token was granted access, recorded when the organization grants it automatically because
 	// the owner already holds write access.
 	AuthorizedAt OptDateTime `json:"authorizedAt"`
@@ -50350,7 +50444,7 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) GetStatus() A
 }
 
 // GetRequestedAt returns the value of RequestedAt.
-func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) GetRequestedAt() time.Time {
+func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) GetRequestedAt() OptDateTime {
 	return s.RequestedAt
 }
 
@@ -50370,7 +50464,7 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) SetStatus(val
 }
 
 // SetRequestedAt sets the value of RequestedAt.
-func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) SetRequestedAt(val time.Time) {
+func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorization) SetRequestedAt(val OptDateTime) {
 	s.RequestedAt = val
 }
 
@@ -50423,8 +50517,10 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorizationAuthorizer) Set
 }
 
 // `pending` while the token awaits an administrator's decision, `approved` once it may act on the
-// organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew
-// access it had already been granted.
+// organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access
+// it had already been granted, and `exempt` for `read` and `write` tokens created before the
+// organization exempted existing tokens from its token policy: they work without being fine-grained or
+// approved, and an administrator can still revoke them.
 type APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus string
 
 const (
@@ -50432,6 +50528,7 @@ const (
 	APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusApproved APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus = "approved"
 	APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusRevoked  APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus = "revoked"
 	APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied   APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus = "denied"
+	APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt   APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus = "exempt"
 )
 
 // AllValues returns all APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus values.
@@ -50441,6 +50538,7 @@ func (APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus) AllValues(
 		APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusApproved,
 		APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusRevoked,
 		APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied,
+		APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt,
 	}
 }
 
@@ -50454,6 +50552,8 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus) MarshalT
 	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusRevoked:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -50474,6 +50574,9 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatus) Unmarsh
 		return nil
 	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusDenied
+		return nil
+	case APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemAuthorizationStatusExempt
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -50744,6 +50847,8 @@ const (
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemSQLConsoleEmbedWrite           APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "sql-console.embed.write"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobRead                        APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "job.read"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite                       APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "job.write"
+	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead                        APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "vps.read"
+	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite                       APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "vps.write"
 )
 
 // AllValues returns all APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem values.
@@ -50833,6 +50938,8 @@ func (APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermission
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemSQLConsoleEmbedWrite,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobRead,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite,
+		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead,
+		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite,
 	}
 }
 
@@ -51006,6 +51113,10 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissi
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobRead:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -51267,6 +51378,12 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite
 		return nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead
+		return nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite
+		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
@@ -51373,14 +51490,20 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemRole) UnmarshalText(data []b
 }
 
 type APIOrganizationsNameSettingsTokensPostOK struct {
-	EnforceFineGrained bool `json:"enforceFineGrained"`
-	RequiresApproval   bool `json:"requiresApproval"`
-	RequiresRepoScope  bool `json:"requiresRepoScope"`
+	EnforceFineGrained          bool `json:"enforceFineGrained"`
+	ExemptExistingClassicTokens bool `json:"exemptExistingClassicTokens"`
+	RequiresApproval            bool `json:"requiresApproval"`
+	RequiresRepoScope           bool `json:"requiresRepoScope"`
 }
 
 // GetEnforceFineGrained returns the value of EnforceFineGrained.
 func (s *APIOrganizationsNameSettingsTokensPostOK) GetEnforceFineGrained() bool {
 	return s.EnforceFineGrained
+}
+
+// GetExemptExistingClassicTokens returns the value of ExemptExistingClassicTokens.
+func (s *APIOrganizationsNameSettingsTokensPostOK) GetExemptExistingClassicTokens() bool {
+	return s.ExemptExistingClassicTokens
 }
 
 // GetRequiresApproval returns the value of RequiresApproval.
@@ -51398,6 +51521,11 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) SetEnforceFineGrained(val boo
 	s.EnforceFineGrained = val
 }
 
+// SetExemptExistingClassicTokens sets the value of ExemptExistingClassicTokens.
+func (s *APIOrganizationsNameSettingsTokensPostOK) SetExemptExistingClassicTokens(val bool) {
+	s.ExemptExistingClassicTokens = val
+}
+
 // SetRequiresApproval sets the value of RequiresApproval.
 func (s *APIOrganizationsNameSettingsTokensPostOK) SetRequiresApproval(val bool) {
 	s.RequiresApproval = val
@@ -51409,14 +51537,20 @@ func (s *APIOrganizationsNameSettingsTokensPostOK) SetRequiresRepoScope(val bool
 }
 
 type APIOrganizationsNameSettingsTokensPostReq struct {
-	EnforceFineGrained bool    `json:"enforceFineGrained"`
-	RequiresApproval   OptBool `json:"requiresApproval"`
-	RequiresRepoScope  OptBool `json:"requiresRepoScope"`
+	EnforceFineGrained          bool    `json:"enforceFineGrained"`
+	ExemptExistingClassicTokens OptBool `json:"exemptExistingClassicTokens"`
+	RequiresApproval            OptBool `json:"requiresApproval"`
+	RequiresRepoScope           OptBool `json:"requiresRepoScope"`
 }
 
 // GetEnforceFineGrained returns the value of EnforceFineGrained.
 func (s *APIOrganizationsNameSettingsTokensPostReq) GetEnforceFineGrained() bool {
 	return s.EnforceFineGrained
+}
+
+// GetExemptExistingClassicTokens returns the value of ExemptExistingClassicTokens.
+func (s *APIOrganizationsNameSettingsTokensPostReq) GetExemptExistingClassicTokens() OptBool {
+	return s.ExemptExistingClassicTokens
 }
 
 // GetRequiresApproval returns the value of RequiresApproval.
@@ -51432,6 +51566,11 @@ func (s *APIOrganizationsNameSettingsTokensPostReq) GetRequiresRepoScope() OptBo
 // SetEnforceFineGrained sets the value of EnforceFineGrained.
 func (s *APIOrganizationsNameSettingsTokensPostReq) SetEnforceFineGrained(val bool) {
 	s.EnforceFineGrained = val
+}
+
+// SetExemptExistingClassicTokens sets the value of ExemptExistingClassicTokens.
+func (s *APIOrganizationsNameSettingsTokensPostReq) SetExemptExistingClassicTokens(val OptBool) {
+	s.ExemptExistingClassicTokens = val
 }
 
 // SetRequiresApproval sets the value of RequiresApproval.
@@ -66588,7 +66727,8 @@ type APIRepoTypeNamespaceRepoDuplicatePostReqVolumesItem struct {
 	MountPath string `json:"mountPath"`
 	// Git revision (only for repos, defaults to 'main').
 	Revision OptString `json:"revision"`
-	// Read-only mount (true for repos, false default for buckets).
+	// Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a
+	// push credential), `false` by default for buckets.
 	ReadOnly OptBool `json:"readOnly"`
 	// Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir'.
 	Path OptString `json:"path"`
@@ -81559,6 +81699,5659 @@ func (s *APIUsersUsernameSocialsGetOKSocialHandles) SetBluesky(val OptString) {
 	s.Bluesky = val
 }
 
+type APIVpsDiskPerformancesGetOKItem struct {
+	Name           string  `json:"name"`
+	Description    string  `json:"description"`
+	Iops           float64 `json:"iops"`
+	ThroughputMBps float64 `json:"throughputMBps"`
+	Default        bool    `json:"default"`
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsDiskPerformancesGetOKItem) GetName() string {
+	return s.Name
+}
+
+// GetDescription returns the value of Description.
+func (s *APIVpsDiskPerformancesGetOKItem) GetDescription() string {
+	return s.Description
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsDiskPerformancesGetOKItem) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsDiskPerformancesGetOKItem) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// GetDefault returns the value of Default.
+func (s *APIVpsDiskPerformancesGetOKItem) GetDefault() bool {
+	return s.Default
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsDiskPerformancesGetOKItem) SetName(val string) {
+	s.Name = val
+}
+
+// SetDescription sets the value of Description.
+func (s *APIVpsDiskPerformancesGetOKItem) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsDiskPerformancesGetOKItem) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsDiskPerformancesGetOKItem) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+// SetDefault sets the value of Default.
+func (s *APIVpsDiskPerformancesGetOKItem) SetDefault(val bool) {
+	s.Default = val
+}
+
+type APIVpsHardwareGetOKItem struct {
+	Name        string                                `json:"name"`
+	CPU         float64                               `json:"cpu"`
+	MemoryGb    float64                               `json:"memoryGb"`
+	Accelerator NilAPIVpsHardwareGetOKItemAccelerator `json:"accelerator"`
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsHardwareGetOKItem) GetName() string {
+	return s.Name
+}
+
+// GetCPU returns the value of CPU.
+func (s *APIVpsHardwareGetOKItem) GetCPU() float64 {
+	return s.CPU
+}
+
+// GetMemoryGb returns the value of MemoryGb.
+func (s *APIVpsHardwareGetOKItem) GetMemoryGb() float64 {
+	return s.MemoryGb
+}
+
+// GetAccelerator returns the value of Accelerator.
+func (s *APIVpsHardwareGetOKItem) GetAccelerator() NilAPIVpsHardwareGetOKItemAccelerator {
+	return s.Accelerator
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsHardwareGetOKItem) SetName(val string) {
+	s.Name = val
+}
+
+// SetCPU sets the value of CPU.
+func (s *APIVpsHardwareGetOKItem) SetCPU(val float64) {
+	s.CPU = val
+}
+
+// SetMemoryGb sets the value of MemoryGb.
+func (s *APIVpsHardwareGetOKItem) SetMemoryGb(val float64) {
+	s.MemoryGb = val
+}
+
+// SetAccelerator sets the value of Accelerator.
+func (s *APIVpsHardwareGetOKItem) SetAccelerator(val NilAPIVpsHardwareGetOKItemAccelerator) {
+	s.Accelerator = val
+}
+
+type APIVpsHardwareGetOKItemAccelerator struct {
+	Model    string     `json:"model"`
+	Quantity float64    `json:"quantity"`
+	VramGb   NilFloat64 `json:"vramGb"`
+}
+
+// GetModel returns the value of Model.
+func (s *APIVpsHardwareGetOKItemAccelerator) GetModel() string {
+	return s.Model
+}
+
+// GetQuantity returns the value of Quantity.
+func (s *APIVpsHardwareGetOKItemAccelerator) GetQuantity() float64 {
+	return s.Quantity
+}
+
+// GetVramGb returns the value of VramGb.
+func (s *APIVpsHardwareGetOKItemAccelerator) GetVramGb() NilFloat64 {
+	return s.VramGb
+}
+
+// SetModel sets the value of Model.
+func (s *APIVpsHardwareGetOKItemAccelerator) SetModel(val string) {
+	s.Model = val
+}
+
+// SetQuantity sets the value of Quantity.
+func (s *APIVpsHardwareGetOKItemAccelerator) SetQuantity(val float64) {
+	s.Quantity = val
+}
+
+// SetVramGb sets the value of VramGb.
+func (s *APIVpsHardwareGetOKItemAccelerator) SetVramGb(val NilFloat64) {
+	s.VramGb = val
+}
+
+// APIVpsNamespaceGetOKHeaders wraps []APIVpsNamespaceGetOKItem with response headers.
+type APIVpsNamespaceGetOKHeaders struct {
+	Link     OptString
+	Response []APIVpsNamespaceGetOKItem
+}
+
+// GetLink returns the value of Link.
+func (s *APIVpsNamespaceGetOKHeaders) GetLink() OptString {
+	return s.Link
+}
+
+// GetResponse returns the value of Response.
+func (s *APIVpsNamespaceGetOKHeaders) GetResponse() []APIVpsNamespaceGetOKItem {
+	return s.Response
+}
+
+// SetLink sets the value of Link.
+func (s *APIVpsNamespaceGetOKHeaders) SetLink(val OptString) {
+	s.Link = val
+}
+
+// SetResponse sets the value of Response.
+func (s *APIVpsNamespaceGetOKHeaders) SetResponse(val []APIVpsNamespaceGetOKItem) {
+	s.Response = val
+}
+
+type APIVpsNamespaceGetOKItem struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                            `json:"createdAt"`
+	Owner         APIVpsNamespaceGetOKItemOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceGetOKItemCreatedBy `json:"createdBy"`
+	Name          NilString                         `json:"name"`
+	Flavor        string                            `json:"flavor"`
+	DockerImage   string                            `json:"dockerImage"`
+	Labels        APIVpsNamespaceGetOKItemLabels    `json:"labels"`
+	SshPublicKeys []string                          `json:"sshPublicKeys"`
+	InitScript    NilString                         `json:"initScript"`
+	KeepPublicIp  bool                              `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceGetOKItemDisk      `json:"disk"`
+	Status        APIVpsNamespaceGetOKItemStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceGetOKItem) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceGetOKItem) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceGetOKItem) GetOwner() APIVpsNamespaceGetOKItemOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceGetOKItem) GetCreatedBy() APIVpsNamespaceGetOKItemCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceGetOKItem) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceGetOKItem) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceGetOKItem) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceGetOKItem) GetLabels() APIVpsNamespaceGetOKItemLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceGetOKItem) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceGetOKItem) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceGetOKItem) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceGetOKItem) GetDisk() APIVpsNamespaceGetOKItemDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceGetOKItem) GetStatus() APIVpsNamespaceGetOKItemStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceGetOKItem) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceGetOKItem) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceGetOKItem) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceGetOKItem) SetOwner(val APIVpsNamespaceGetOKItemOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceGetOKItem) SetCreatedBy(val APIVpsNamespaceGetOKItemCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceGetOKItem) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceGetOKItem) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceGetOKItem) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceGetOKItem) SetLabels(val APIVpsNamespaceGetOKItemLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceGetOKItem) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceGetOKItem) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceGetOKItem) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceGetOKItem) SetDisk(val APIVpsNamespaceGetOKItemDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceGetOKItem) SetStatus(val APIVpsNamespaceGetOKItemStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceGetOKItem) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceGetOKItemCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceGetOKItemCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceGetOKItemDisk struct {
+	SizeGb      float64                                 `json:"sizeGb"`
+	Performance APIVpsNamespaceGetOKItemDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceGetOKItemDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceGetOKItemDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceGetOKItemDisk) GetPerformance() APIVpsNamespaceGetOKItemDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceGetOKItemDisk) GetAutoGrow() NilAPIVpsNamespaceGetOKItemDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceGetOKItemDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceGetOKItemDisk) SetPerformance(val APIVpsNamespaceGetOKItemDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceGetOKItemDisk) SetAutoGrow(val NilAPIVpsNamespaceGetOKItemDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceGetOKItemDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceGetOKItemDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceGetOKItemDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceGetOKItemDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceGetOKItemLabels map[string]string
+
+func (s *APIVpsNamespaceGetOKItemLabels) init() APIVpsNamespaceGetOKItemLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceGetOKItemOwner struct {
+	ID        string                            `json:"id"`
+	Name      string                            `json:"name"`
+	Type      APIVpsNamespaceGetOKItemOwnerType `json:"type"`
+	AvatarUrl string                            `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceGetOKItemOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceGetOKItemOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceGetOKItemOwner) GetType() APIVpsNamespaceGetOKItemOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceGetOKItemOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceGetOKItemOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceGetOKItemOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceGetOKItemOwner) SetType(val APIVpsNamespaceGetOKItemOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceGetOKItemOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceGetOKItemOwnerType string
+
+const (
+	APIVpsNamespaceGetOKItemOwnerTypeUser APIVpsNamespaceGetOKItemOwnerType = "user"
+	APIVpsNamespaceGetOKItemOwnerTypeOrg  APIVpsNamespaceGetOKItemOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceGetOKItemOwnerType values.
+func (APIVpsNamespaceGetOKItemOwnerType) AllValues() []APIVpsNamespaceGetOKItemOwnerType {
+	return []APIVpsNamespaceGetOKItemOwnerType{
+		APIVpsNamespaceGetOKItemOwnerTypeUser,
+		APIVpsNamespaceGetOKItemOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceGetOKItemOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceGetOKItemOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceGetOKItemOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceGetOKItemOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceGetOKItemOwnerType(data) {
+	case APIVpsNamespaceGetOKItemOwnerTypeUser:
+		*s = APIVpsNamespaceGetOKItemOwnerTypeUser
+		return nil
+	case APIVpsNamespaceGetOKItemOwnerTypeOrg:
+		*s = APIVpsNamespaceGetOKItemOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceGetOKItemStatus struct {
+	Stage APIVpsNamespaceGetOKItemStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                        `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceGetOKItemStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceGetOKItemStatus) GetStage() APIVpsNamespaceGetOKItemStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceGetOKItemStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceGetOKItemStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceGetOKItemStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceGetOKItemStatus) GetDiskChange() NilAPIVpsNamespaceGetOKItemStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceGetOKItemStatus) SetStage(val APIVpsNamespaceGetOKItemStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceGetOKItemStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceGetOKItemStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceGetOKItemStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceGetOKItemStatus) SetDiskChange(val NilAPIVpsNamespaceGetOKItemStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceGetOKItemStatusDiskChange struct {
+	State   APIVpsNamespaceGetOKItemStatusDiskChangeState `json:"state"`
+	Message string                                        `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) GetState() APIVpsNamespaceGetOKItemStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) SetState(val APIVpsNamespaceGetOKItemStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceGetOKItemStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress APIVpsNamespaceGetOKItemStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed     APIVpsNamespaceGetOKItemStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceGetOKItemStatusDiskChangeState values.
+func (APIVpsNamespaceGetOKItemStatusDiskChangeState) AllValues() []APIVpsNamespaceGetOKItemStatusDiskChangeState {
+	return []APIVpsNamespaceGetOKItemStatusDiskChangeState{
+		APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress,
+		APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceGetOKItemStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceGetOKItemStatusDiskChangeState(data) {
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceGetOKItemStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceGetOKItemStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceGetOKItemStatusStage string
+
+const (
+	APIVpsNamespaceGetOKItemStatusStagePENDING APIVpsNamespaceGetOKItemStatusStage = "PENDING"
+	APIVpsNamespaceGetOKItemStatusStageRUNNING APIVpsNamespaceGetOKItemStatusStage = "RUNNING"
+	APIVpsNamespaceGetOKItemStatusStageSTOPPED APIVpsNamespaceGetOKItemStatusStage = "STOPPED"
+	APIVpsNamespaceGetOKItemStatusStageERROR   APIVpsNamespaceGetOKItemStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceGetOKItemStatusStage values.
+func (APIVpsNamespaceGetOKItemStatusStage) AllValues() []APIVpsNamespaceGetOKItemStatusStage {
+	return []APIVpsNamespaceGetOKItemStatusStage{
+		APIVpsNamespaceGetOKItemStatusStagePENDING,
+		APIVpsNamespaceGetOKItemStatusStageRUNNING,
+		APIVpsNamespaceGetOKItemStatusStageSTOPPED,
+		APIVpsNamespaceGetOKItemStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceGetOKItemStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceGetOKItemStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceGetOKItemStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceGetOKItemStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceGetOKItemStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceGetOKItemStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceGetOKItemStatusStage(data) {
+	case APIVpsNamespaceGetOKItemStatusStagePENDING:
+		*s = APIVpsNamespaceGetOKItemStatusStagePENDING
+		return nil
+	case APIVpsNamespaceGetOKItemStatusStageRUNNING:
+		*s = APIVpsNamespaceGetOKItemStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceGetOKItemStatusStageSTOPPED:
+		*s = APIVpsNamespaceGetOKItemStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceGetOKItemStatusStageERROR:
+		*s = APIVpsNamespaceGetOKItemStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespacePostOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                         `json:"createdAt"`
+	Owner         APIVpsNamespacePostOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespacePostOKCreatedBy `json:"createdBy"`
+	Name          NilString                      `json:"name"`
+	Flavor        string                         `json:"flavor"`
+	DockerImage   string                         `json:"dockerImage"`
+	Labels        APIVpsNamespacePostOKLabels    `json:"labels"`
+	SshPublicKeys []string                       `json:"sshPublicKeys"`
+	InitScript    NilString                      `json:"initScript"`
+	KeepPublicIp  bool                           `json:"keepPublicIp"`
+	Disk          APIVpsNamespacePostOKDisk      `json:"disk"`
+	Status        APIVpsNamespacePostOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespacePostOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespacePostOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespacePostOK) GetOwner() APIVpsNamespacePostOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespacePostOK) GetCreatedBy() APIVpsNamespacePostOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespacePostOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespacePostOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespacePostOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespacePostOK) GetLabels() APIVpsNamespacePostOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespacePostOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespacePostOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespacePostOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespacePostOK) GetDisk() APIVpsNamespacePostOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespacePostOK) GetStatus() APIVpsNamespacePostOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespacePostOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespacePostOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespacePostOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespacePostOK) SetOwner(val APIVpsNamespacePostOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespacePostOK) SetCreatedBy(val APIVpsNamespacePostOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespacePostOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespacePostOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespacePostOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespacePostOK) SetLabels(val APIVpsNamespacePostOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespacePostOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespacePostOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespacePostOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespacePostOK) SetDisk(val APIVpsNamespacePostOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespacePostOK) SetStatus(val APIVpsNamespacePostOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespacePostOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespacePostOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespacePostOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespacePostOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespacePostOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespacePostOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespacePostOKDisk struct {
+	SizeGb      float64                              `json:"sizeGb"`
+	Performance APIVpsNamespacePostOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespacePostOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespacePostOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespacePostOKDisk) GetPerformance() APIVpsNamespacePostOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespacePostOKDisk) GetAutoGrow() NilAPIVpsNamespacePostOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespacePostOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespacePostOKDisk) SetPerformance(val APIVpsNamespacePostOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespacePostOKDisk) SetAutoGrow(val NilAPIVpsNamespacePostOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespacePostOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespacePostOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespacePostOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespacePostOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespacePostOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespacePostOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespacePostOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespacePostOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespacePostOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespacePostOKLabels map[string]string
+
+func (s *APIVpsNamespacePostOKLabels) init() APIVpsNamespacePostOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespacePostOKOwner struct {
+	ID        string                         `json:"id"`
+	Name      string                         `json:"name"`
+	Type      APIVpsNamespacePostOKOwnerType `json:"type"`
+	AvatarUrl string                         `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespacePostOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespacePostOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespacePostOKOwner) GetType() APIVpsNamespacePostOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespacePostOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespacePostOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespacePostOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespacePostOKOwner) SetType(val APIVpsNamespacePostOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespacePostOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespacePostOKOwnerType string
+
+const (
+	APIVpsNamespacePostOKOwnerTypeUser APIVpsNamespacePostOKOwnerType = "user"
+	APIVpsNamespacePostOKOwnerTypeOrg  APIVpsNamespacePostOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespacePostOKOwnerType values.
+func (APIVpsNamespacePostOKOwnerType) AllValues() []APIVpsNamespacePostOKOwnerType {
+	return []APIVpsNamespacePostOKOwnerType{
+		APIVpsNamespacePostOKOwnerTypeUser,
+		APIVpsNamespacePostOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespacePostOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespacePostOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespacePostOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespacePostOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespacePostOKOwnerType(data) {
+	case APIVpsNamespacePostOKOwnerTypeUser:
+		*s = APIVpsNamespacePostOKOwnerTypeUser
+		return nil
+	case APIVpsNamespacePostOKOwnerTypeOrg:
+		*s = APIVpsNamespacePostOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespacePostOKStatus struct {
+	Stage APIVpsNamespacePostOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                     `json:"sshReady"`
+	DiskChange NilAPIVpsNamespacePostOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespacePostOKStatus) GetStage() APIVpsNamespacePostOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespacePostOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespacePostOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespacePostOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespacePostOKStatus) GetDiskChange() NilAPIVpsNamespacePostOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespacePostOKStatus) SetStage(val APIVpsNamespacePostOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespacePostOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespacePostOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespacePostOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespacePostOKStatus) SetDiskChange(val NilAPIVpsNamespacePostOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespacePostOKStatusDiskChange struct {
+	State   APIVpsNamespacePostOKStatusDiskChangeState `json:"state"`
+	Message string                                     `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespacePostOKStatusDiskChange) GetState() APIVpsNamespacePostOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespacePostOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespacePostOKStatusDiskChange) SetState(val APIVpsNamespacePostOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespacePostOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespacePostOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespacePostOKStatusDiskChangeStateInProgress APIVpsNamespacePostOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespacePostOKStatusDiskChangeStateFailed     APIVpsNamespacePostOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespacePostOKStatusDiskChangeState values.
+func (APIVpsNamespacePostOKStatusDiskChangeState) AllValues() []APIVpsNamespacePostOKStatusDiskChangeState {
+	return []APIVpsNamespacePostOKStatusDiskChangeState{
+		APIVpsNamespacePostOKStatusDiskChangeStateInProgress,
+		APIVpsNamespacePostOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespacePostOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespacePostOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespacePostOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespacePostOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespacePostOKStatusDiskChangeState(data) {
+	case APIVpsNamespacePostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespacePostOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespacePostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespacePostOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespacePostOKStatusStage string
+
+const (
+	APIVpsNamespacePostOKStatusStagePENDING APIVpsNamespacePostOKStatusStage = "PENDING"
+	APIVpsNamespacePostOKStatusStageRUNNING APIVpsNamespacePostOKStatusStage = "RUNNING"
+	APIVpsNamespacePostOKStatusStageSTOPPED APIVpsNamespacePostOKStatusStage = "STOPPED"
+	APIVpsNamespacePostOKStatusStageERROR   APIVpsNamespacePostOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespacePostOKStatusStage values.
+func (APIVpsNamespacePostOKStatusStage) AllValues() []APIVpsNamespacePostOKStatusStage {
+	return []APIVpsNamespacePostOKStatusStage{
+		APIVpsNamespacePostOKStatusStagePENDING,
+		APIVpsNamespacePostOKStatusStageRUNNING,
+		APIVpsNamespacePostOKStatusStageSTOPPED,
+		APIVpsNamespacePostOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespacePostOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespacePostOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespacePostOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespacePostOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespacePostOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespacePostOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespacePostOKStatusStage(data) {
+	case APIVpsNamespacePostOKStatusStagePENDING:
+		*s = APIVpsNamespacePostOKStatusStagePENDING
+		return nil
+	case APIVpsNamespacePostOKStatusStageRUNNING:
+		*s = APIVpsNamespacePostOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespacePostOKStatusStageSTOPPED:
+		*s = APIVpsNamespacePostOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespacePostOKStatusStageERROR:
+		*s = APIVpsNamespacePostOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespacePostReq struct {
+	// Hardware flavor, from `GET /api/vps/hardware`.
+	Flavor string `json:"flavor"`
+	// Docker image the VPS boots from, e.g. `ubuntu:24.04`.
+	DockerImage string `json:"dockerImage"`
+	// Free text, not unique within the namespace.
+	Name OptString `json:"name"`
+	// OpenSSH public keys allowed to log in as root. When empty, users with write access to the namespace
+	// log in with their Hub SSH keys.
+	SshPublicKeys []string                   `json:"sshPublicKeys"`
+	Disk          APIVpsNamespacePostReqDisk `json:"disk"`
+	// Shell script of at most 16 KiB run once as root at the first boot. Stored in clear: no secrets.
+	InitScript OptString `json:"initScript"`
+	// Keep the public IP while the VPS is stopped (billed) instead of releasing it.
+	KeepPublicIp OptBool `json:"keepPublicIp"`
+	// At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job.
+	Labels OptAPIVpsNamespacePostReqLabels `json:"labels"`
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespacePostReq) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespacePostReq) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespacePostReq) GetName() OptString {
+	return s.Name
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespacePostReq) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespacePostReq) GetDisk() APIVpsNamespacePostReqDisk {
+	return s.Disk
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespacePostReq) GetInitScript() OptString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespacePostReq) GetKeepPublicIp() OptBool {
+	return s.KeepPublicIp
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespacePostReq) GetLabels() OptAPIVpsNamespacePostReqLabels {
+	return s.Labels
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespacePostReq) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespacePostReq) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespacePostReq) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespacePostReq) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespacePostReq) SetDisk(val APIVpsNamespacePostReqDisk) {
+	s.Disk = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespacePostReq) SetInitScript(val OptString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespacePostReq) SetKeepPublicIp(val OptBool) {
+	s.KeepPublicIp = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespacePostReq) SetLabels(val OptAPIVpsNamespacePostReqLabels) {
+	s.Labels = val
+}
+
+type APIVpsNamespacePostReqDisk struct {
+	// Rounded up to a whole GiB.
+	SizeGb float64 `json:"sizeGb"`
+	// A disk performance tier, or custom IOPS and throughput.
+	Performance OptAPIVpsNamespacePostReqDiskPerformance `json:"performance"`
+	AutoGrow    OptAPIVpsNamespacePostReqDiskAutoGrow    `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespacePostReqDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespacePostReqDisk) GetPerformance() OptAPIVpsNamespacePostReqDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespacePostReqDisk) GetAutoGrow() OptAPIVpsNamespacePostReqDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespacePostReqDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespacePostReqDisk) SetPerformance(val OptAPIVpsNamespacePostReqDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespacePostReqDisk) SetAutoGrow(val OptAPIVpsNamespacePostReqDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespacePostReqDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespacePostReqDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+// A disk performance tier, or custom IOPS and throughput.
+// APIVpsNamespacePostReqDiskPerformance represents sum type.
+type APIVpsNamespacePostReqDiskPerformance struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                                   APIVpsNamespacePostReqDiskPerformanceType
+	String                                 string
+	APIVpsNamespacePostReqDiskPerformance1 APIVpsNamespacePostReqDiskPerformance1
+}
+
+// APIVpsNamespacePostReqDiskPerformanceType is oneOf type of APIVpsNamespacePostReqDiskPerformance.
+type APIVpsNamespacePostReqDiskPerformanceType string
+
+// Possible values for APIVpsNamespacePostReqDiskPerformanceType.
+const (
+	StringAPIVpsNamespacePostReqDiskPerformance                                 APIVpsNamespacePostReqDiskPerformanceType = "string"
+	APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance APIVpsNamespacePostReqDiskPerformanceType = "APIVpsNamespacePostReqDiskPerformance1"
+)
+
+// IsString reports whether APIVpsNamespacePostReqDiskPerformance is string.
+func (s APIVpsNamespacePostReqDiskPerformance) IsString() bool {
+	return s.Type == StringAPIVpsNamespacePostReqDiskPerformance
+}
+
+// IsAPIVpsNamespacePostReqDiskPerformance1 reports whether APIVpsNamespacePostReqDiskPerformance is APIVpsNamespacePostReqDiskPerformance1.
+func (s APIVpsNamespacePostReqDiskPerformance) IsAPIVpsNamespacePostReqDiskPerformance1() bool {
+	return s.Type == APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
+}
+
+// SetString sets APIVpsNamespacePostReqDiskPerformance to string.
+func (s *APIVpsNamespacePostReqDiskPerformance) SetString(v string) {
+	s.Type = StringAPIVpsNamespacePostReqDiskPerformance
+	s.String = v
+}
+
+// GetString returns string and true boolean if APIVpsNamespacePostReqDiskPerformance is string.
+func (s APIVpsNamespacePostReqDiskPerformance) GetString() (v string, ok bool) {
+	if !s.IsString() {
+		return v, false
+	}
+	return s.String, true
+}
+
+// NewStringAPIVpsNamespacePostReqDiskPerformance returns new APIVpsNamespacePostReqDiskPerformance from string.
+func NewStringAPIVpsNamespacePostReqDiskPerformance(v string) APIVpsNamespacePostReqDiskPerformance {
+	var s APIVpsNamespacePostReqDiskPerformance
+	s.SetString(v)
+	return s
+}
+
+// SetAPIVpsNamespacePostReqDiskPerformance1 sets APIVpsNamespacePostReqDiskPerformance to APIVpsNamespacePostReqDiskPerformance1.
+func (s *APIVpsNamespacePostReqDiskPerformance) SetAPIVpsNamespacePostReqDiskPerformance1(v APIVpsNamespacePostReqDiskPerformance1) {
+	s.Type = APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
+	s.APIVpsNamespacePostReqDiskPerformance1 = v
+}
+
+// GetAPIVpsNamespacePostReqDiskPerformance1 returns APIVpsNamespacePostReqDiskPerformance1 and true boolean if APIVpsNamespacePostReqDiskPerformance is APIVpsNamespacePostReqDiskPerformance1.
+func (s APIVpsNamespacePostReqDiskPerformance) GetAPIVpsNamespacePostReqDiskPerformance1() (v APIVpsNamespacePostReqDiskPerformance1, ok bool) {
+	if !s.IsAPIVpsNamespacePostReqDiskPerformance1() {
+		return v, false
+	}
+	return s.APIVpsNamespacePostReqDiskPerformance1, true
+}
+
+// NewAPIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance returns new APIVpsNamespacePostReqDiskPerformance from APIVpsNamespacePostReqDiskPerformance1.
+func NewAPIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance(v APIVpsNamespacePostReqDiskPerformance1) APIVpsNamespacePostReqDiskPerformance {
+	var s APIVpsNamespacePostReqDiskPerformance
+	s.SetAPIVpsNamespacePostReqDiskPerformance1(v)
+	return s
+}
+
+type APIVpsNamespacePostReqDiskPerformance1 struct {
+	Iops           int     `json:"iops"`
+	ThroughputMBps float64 `json:"throughputMBps"`
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespacePostReqDiskPerformance1) GetIops() int {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespacePostReqDiskPerformance1) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespacePostReqDiskPerformance1) SetIops(val int) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespacePostReqDiskPerformance1) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+// At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job.
+type APIVpsNamespacePostReqLabels map[string]string
+
+func (s *APIVpsNamespacePostReqLabels) init() APIVpsNamespacePostReqLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdDiskGetOK struct {
+	SizeGb      float64                                  `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdDiskGetOKPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow `json:"autoGrow"`
+	// `null` until the VPS has run long enough to be measured.
+	Usage       NilAPIVpsNamespaceVpsIdDiskGetOKUsage  `json:"usage"`
+	UsedPercent NilFloat64                             `json:"usedPercent"`
+	Change      NilAPIVpsNamespaceVpsIdDiskGetOKChange `json:"change"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetPerformance() APIVpsNamespaceVpsIdDiskGetOKPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetAutoGrow() NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow {
+	return s.AutoGrow
+}
+
+// GetUsage returns the value of Usage.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetUsage() NilAPIVpsNamespaceVpsIdDiskGetOKUsage {
+	return s.Usage
+}
+
+// GetUsedPercent returns the value of UsedPercent.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetUsedPercent() NilFloat64 {
+	return s.UsedPercent
+}
+
+// GetChange returns the value of Change.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) GetChange() NilAPIVpsNamespaceVpsIdDiskGetOKChange {
+	return s.Change
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetPerformance(val APIVpsNamespaceVpsIdDiskGetOKPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetAutoGrow(val NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) {
+	s.AutoGrow = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetUsage(val NilAPIVpsNamespaceVpsIdDiskGetOKUsage) {
+	s.Usage = val
+}
+
+// SetUsedPercent sets the value of UsedPercent.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetUsedPercent(val NilFloat64) {
+	s.UsedPercent = val
+}
+
+// SetChange sets the value of Change.
+func (s *APIVpsNamespaceVpsIdDiskGetOK) SetChange(val NilAPIVpsNamespaceVpsIdDiskGetOKChange) {
+	s.Change = val
+}
+
+type APIVpsNamespaceVpsIdDiskGetOKAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdDiskGetOKChange struct {
+	State   APIVpsNamespaceVpsIdDiskGetOKChangeState `json:"state"`
+	Message string                                   `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) GetState() APIVpsNamespaceVpsIdDiskGetOKChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) SetState(val APIVpsNamespaceVpsIdDiskGetOKChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdDiskGetOKChangeState string
+
+const (
+	APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress APIVpsNamespaceVpsIdDiskGetOKChangeState = "in_progress"
+	APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed     APIVpsNamespaceVpsIdDiskGetOKChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdDiskGetOKChangeState values.
+func (APIVpsNamespaceVpsIdDiskGetOKChangeState) AllValues() []APIVpsNamespaceVpsIdDiskGetOKChangeState {
+	return []APIVpsNamespaceVpsIdDiskGetOKChangeState{
+		APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress,
+		APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdDiskGetOKChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskGetOKChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdDiskGetOKChangeState(data) {
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdDiskGetOKChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdDiskGetOKChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdDiskGetOKPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdDiskGetOKPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdDiskGetOKUsage struct {
+	UsedBytes     float64 `json:"usedBytes"`
+	CapacityBytes float64 `json:"capacityBytes"`
+	MeasuredAt    string  `json:"measuredAt"`
+}
+
+// GetUsedBytes returns the value of UsedBytes.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) GetUsedBytes() float64 {
+	return s.UsedBytes
+}
+
+// GetCapacityBytes returns the value of CapacityBytes.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) GetCapacityBytes() float64 {
+	return s.CapacityBytes
+}
+
+// GetMeasuredAt returns the value of MeasuredAt.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) GetMeasuredAt() string {
+	return s.MeasuredAt
+}
+
+// SetUsedBytes sets the value of UsedBytes.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) SetUsedBytes(val float64) {
+	s.UsedBytes = val
+}
+
+// SetCapacityBytes sets the value of CapacityBytes.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) SetCapacityBytes(val float64) {
+	s.CapacityBytes = val
+}
+
+// SetMeasuredAt sets the value of MeasuredAt.
+func (s *APIVpsNamespaceVpsIdDiskGetOKUsage) SetMeasuredAt(val string) {
+	s.MeasuredAt = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                                  `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdDiskPostOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdDiskPostOKCreatedBy `json:"createdBy"`
+	Name          NilString                               `json:"name"`
+	Flavor        string                                  `json:"flavor"`
+	DockerImage   string                                  `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdDiskPostOKLabels    `json:"labels"`
+	SshPublicKeys []string                                `json:"sshPublicKeys"`
+	InitScript    NilString                               `json:"initScript"`
+	KeepPublicIp  bool                                    `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdDiskPostOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdDiskPostOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetOwner() APIVpsNamespaceVpsIdDiskPostOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetCreatedBy() APIVpsNamespaceVpsIdDiskPostOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetLabels() APIVpsNamespaceVpsIdDiskPostOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetDisk() APIVpsNamespaceVpsIdDiskPostOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetStatus() APIVpsNamespaceVpsIdDiskPostOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetOwner(val APIVpsNamespaceVpsIdDiskPostOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetCreatedBy(val APIVpsNamespaceVpsIdDiskPostOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetLabels(val APIVpsNamespaceVpsIdDiskPostOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetDisk(val APIVpsNamespaceVpsIdDiskPostOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetStatus(val APIVpsNamespaceVpsIdDiskPostOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdDiskPostOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKDisk struct {
+	SizeGb      float64                                       `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdDiskPostOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) GetPerformance() APIVpsNamespaceVpsIdDiskPostOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) SetPerformance(val APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdDiskPostOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdDiskPostOKLabels) init() APIVpsNamespaceVpsIdDiskPostOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKOwner struct {
+	ID        string                                  `json:"id"`
+	Name      string                                  `json:"name"`
+	Type      APIVpsNamespaceVpsIdDiskPostOKOwnerType `json:"type"`
+	AvatarUrl string                                  `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) GetType() APIVpsNamespaceVpsIdDiskPostOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) SetType(val APIVpsNamespaceVpsIdDiskPostOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser APIVpsNamespaceVpsIdDiskPostOKOwnerType = "user"
+	APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg  APIVpsNamespaceVpsIdDiskPostOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdDiskPostOKOwnerType values.
+func (APIVpsNamespaceVpsIdDiskPostOKOwnerType) AllValues() []APIVpsNamespaceVpsIdDiskPostOKOwnerType {
+	return []APIVpsNamespaceVpsIdDiskPostOKOwnerType{
+		APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdDiskPostOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdDiskPostOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdDiskPostOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKStatus struct {
+	Stage APIVpsNamespaceVpsIdDiskPostOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                              `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) GetStage() APIVpsNamespaceVpsIdDiskPostOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetStage(val APIVpsNamespaceVpsIdDiskPostOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState `json:"state"`
+	Message string                                              `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdDiskPostOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING APIVpsNamespaceVpsIdDiskPostOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING APIVpsNamespaceVpsIdDiskPostOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED APIVpsNamespaceVpsIdDiskPostOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR   APIVpsNamespaceVpsIdDiskPostOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdDiskPostOKStatusStage values.
+func (APIVpsNamespaceVpsIdDiskPostOKStatusStage) AllValues() []APIVpsNamespaceVpsIdDiskPostOKStatusStage {
+	return []APIVpsNamespaceVpsIdDiskPostOKStatusStage{
+		APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdDiskPostOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdDiskPostOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdDiskPostOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdDiskPostOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdDiskPostReq struct {
+	// New disk size, rounded up to a whole GiB: a disk can only grow.
+	SizeGb float64 `json:"sizeGb"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdDiskPostReq) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+type APIVpsNamespaceVpsIdGetOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                             `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdGetOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdGetOKCreatedBy `json:"createdBy"`
+	Name          NilString                          `json:"name"`
+	Flavor        string                             `json:"flavor"`
+	DockerImage   string                             `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdGetOKLabels    `json:"labels"`
+	SshPublicKeys []string                           `json:"sshPublicKeys"`
+	InitScript    NilString                          `json:"initScript"`
+	KeepPublicIp  bool                               `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdGetOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdGetOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdGetOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdGetOK) GetOwner() APIVpsNamespaceVpsIdGetOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdGetOK) GetCreatedBy() APIVpsNamespaceVpsIdGetOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdGetOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdGetOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdGetOK) GetLabels() APIVpsNamespaceVpsIdGetOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdGetOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdGetOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdGetOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdGetOK) GetDisk() APIVpsNamespaceVpsIdGetOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdGetOK) GetStatus() APIVpsNamespaceVpsIdGetOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdGetOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdGetOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdGetOK) SetOwner(val APIVpsNamespaceVpsIdGetOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdGetOK) SetCreatedBy(val APIVpsNamespaceVpsIdGetOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdGetOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdGetOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdGetOK) SetLabels(val APIVpsNamespaceVpsIdGetOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdGetOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdGetOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdGetOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdGetOK) SetDisk(val APIVpsNamespaceVpsIdGetOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdGetOK) SetStatus(val APIVpsNamespaceVpsIdGetOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdGetOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdGetOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdGetOKDisk struct {
+	SizeGb      float64                                  `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdGetOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) GetPerformance() APIVpsNamespaceVpsIdGetOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) SetPerformance(val APIVpsNamespaceVpsIdGetOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdGetOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdGetOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdGetOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdGetOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdGetOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdGetOKLabels) init() APIVpsNamespaceVpsIdGetOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdGetOKOwner struct {
+	ID        string                             `json:"id"`
+	Name      string                             `json:"name"`
+	Type      APIVpsNamespaceVpsIdGetOKOwnerType `json:"type"`
+	AvatarUrl string                             `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) GetType() APIVpsNamespaceVpsIdGetOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) SetType(val APIVpsNamespaceVpsIdGetOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdGetOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdGetOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdGetOKOwnerTypeUser APIVpsNamespaceVpsIdGetOKOwnerType = "user"
+	APIVpsNamespaceVpsIdGetOKOwnerTypeOrg  APIVpsNamespaceVpsIdGetOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdGetOKOwnerType values.
+func (APIVpsNamespaceVpsIdGetOKOwnerType) AllValues() []APIVpsNamespaceVpsIdGetOKOwnerType {
+	return []APIVpsNamespaceVpsIdGetOKOwnerType{
+		APIVpsNamespaceVpsIdGetOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdGetOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdGetOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdGetOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdGetOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdGetOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdGetOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdGetOKStatus struct {
+	Stage APIVpsNamespaceVpsIdGetOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                         `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) GetStage() APIVpsNamespaceVpsIdGetOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetStage(val APIVpsNamespaceVpsIdGetOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdGetOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdGetOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdGetOKStatusDiskChangeState `json:"state"`
+	Message string                                         `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdGetOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdGetOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdGetOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdGetOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdGetOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdGetOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdGetOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdGetOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdGetOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdGetOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdGetOKStatusStagePENDING APIVpsNamespaceVpsIdGetOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdGetOKStatusStageRUNNING APIVpsNamespaceVpsIdGetOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED APIVpsNamespaceVpsIdGetOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdGetOKStatusStageERROR   APIVpsNamespaceVpsIdGetOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdGetOKStatusStage values.
+func (APIVpsNamespaceVpsIdGetOKStatusStage) AllValues() []APIVpsNamespaceVpsIdGetOKStatusStage {
+	return []APIVpsNamespaceVpsIdGetOKStatusStage{
+		APIVpsNamespaceVpsIdGetOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdGetOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdGetOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdGetOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdGetOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdGetOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdGetOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdGetOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdGetOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdGetOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// APIVpsNamespaceVpsIdLogsGetOKHeaders wraps []APIVpsNamespaceVpsIdLogsGetOKItem with response headers.
+type APIVpsNamespaceVpsIdLogsGetOKHeaders struct {
+	Link     OptString
+	Response []APIVpsNamespaceVpsIdLogsGetOKItem
+}
+
+// GetLink returns the value of Link.
+func (s *APIVpsNamespaceVpsIdLogsGetOKHeaders) GetLink() OptString {
+	return s.Link
+}
+
+// GetResponse returns the value of Response.
+func (s *APIVpsNamespaceVpsIdLogsGetOKHeaders) GetResponse() []APIVpsNamespaceVpsIdLogsGetOKItem {
+	return s.Response
+}
+
+// SetLink sets the value of Link.
+func (s *APIVpsNamespaceVpsIdLogsGetOKHeaders) SetLink(val OptString) {
+	s.Link = val
+}
+
+// SetResponse sets the value of Response.
+func (s *APIVpsNamespaceVpsIdLogsGetOKHeaders) SetResponse(val []APIVpsNamespaceVpsIdLogsGetOKItem) {
+	s.Response = val
+}
+
+type APIVpsNamespaceVpsIdLogsGetOKItem struct {
+	Timestamp string    `json:"timestamp"`
+	Level     NilString `json:"level"`
+	Stream    string    `json:"stream"`
+	Line      string    `json:"line"`
+}
+
+// GetTimestamp returns the value of Timestamp.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) GetTimestamp() string {
+	return s.Timestamp
+}
+
+// GetLevel returns the value of Level.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) GetLevel() NilString {
+	return s.Level
+}
+
+// GetStream returns the value of Stream.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) GetStream() string {
+	return s.Stream
+}
+
+// GetLine returns the value of Line.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) GetLine() string {
+	return s.Line
+}
+
+// SetTimestamp sets the value of Timestamp.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) SetTimestamp(val string) {
+	s.Timestamp = val
+}
+
+// SetLevel sets the value of Level.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) SetLevel(val NilString) {
+	s.Level = val
+}
+
+// SetStream sets the value of Stream.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) SetStream(val string) {
+	s.Stream = val
+}
+
+// SetLine sets the value of Line.
+func (s *APIVpsNamespaceVpsIdLogsGetOKItem) SetLine(val string) {
+	s.Line = val
+}
+
+// JSON only.
+type APIVpsNamespaceVpsIdLogsGetOrder string
+
+const (
+	APIVpsNamespaceVpsIdLogsGetOrderAsc  APIVpsNamespaceVpsIdLogsGetOrder = "asc"
+	APIVpsNamespaceVpsIdLogsGetOrderDesc APIVpsNamespaceVpsIdLogsGetOrder = "desc"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdLogsGetOrder values.
+func (APIVpsNamespaceVpsIdLogsGetOrder) AllValues() []APIVpsNamespaceVpsIdLogsGetOrder {
+	return []APIVpsNamespaceVpsIdLogsGetOrder{
+		APIVpsNamespaceVpsIdLogsGetOrderAsc,
+		APIVpsNamespaceVpsIdLogsGetOrderDesc,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdLogsGetOrder) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdLogsGetOrderAsc:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdLogsGetOrderDesc:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdLogsGetOrder) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdLogsGetOrder(data) {
+	case APIVpsNamespaceVpsIdLogsGetOrderAsc:
+		*s = APIVpsNamespaceVpsIdLogsGetOrderAsc
+		return nil
+	case APIVpsNamespaceVpsIdLogsGetOrderDesc:
+		*s = APIVpsNamespaceVpsIdLogsGetOrderDesc
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdPatchOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                               `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdPatchOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdPatchOKCreatedBy `json:"createdBy"`
+	Name          NilString                            `json:"name"`
+	Flavor        string                               `json:"flavor"`
+	DockerImage   string                               `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdPatchOKLabels    `json:"labels"`
+	SshPublicKeys []string                             `json:"sshPublicKeys"`
+	InitScript    NilString                            `json:"initScript"`
+	KeepPublicIp  bool                                 `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdPatchOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdPatchOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetOwner() APIVpsNamespaceVpsIdPatchOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetCreatedBy() APIVpsNamespaceVpsIdPatchOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetLabels() APIVpsNamespaceVpsIdPatchOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetDisk() APIVpsNamespaceVpsIdPatchOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetStatus() APIVpsNamespaceVpsIdPatchOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdPatchOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetOwner(val APIVpsNamespaceVpsIdPatchOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetCreatedBy(val APIVpsNamespaceVpsIdPatchOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetLabels(val APIVpsNamespaceVpsIdPatchOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetDisk(val APIVpsNamespaceVpsIdPatchOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetStatus(val APIVpsNamespaceVpsIdPatchOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdPatchOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKDisk struct {
+	SizeGb      float64                                    `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdPatchOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) GetPerformance() APIVpsNamespaceVpsIdPatchOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) SetPerformance(val APIVpsNamespaceVpsIdPatchOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdPatchOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdPatchOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdPatchOKLabels) init() APIVpsNamespaceVpsIdPatchOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdPatchOKOwner struct {
+	ID        string                               `json:"id"`
+	Name      string                               `json:"name"`
+	Type      APIVpsNamespaceVpsIdPatchOKOwnerType `json:"type"`
+	AvatarUrl string                               `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) GetType() APIVpsNamespaceVpsIdPatchOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) SetType(val APIVpsNamespaceVpsIdPatchOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdPatchOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdPatchOKOwnerTypeUser APIVpsNamespaceVpsIdPatchOKOwnerType = "user"
+	APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg  APIVpsNamespaceVpsIdPatchOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdPatchOKOwnerType values.
+func (APIVpsNamespaceVpsIdPatchOKOwnerType) AllValues() []APIVpsNamespaceVpsIdPatchOKOwnerType {
+	return []APIVpsNamespaceVpsIdPatchOKOwnerType{
+		APIVpsNamespaceVpsIdPatchOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdPatchOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdPatchOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdPatchOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdPatchOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdPatchOKStatus struct {
+	Stage APIVpsNamespaceVpsIdPatchOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                           `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) GetStage() APIVpsNamespaceVpsIdPatchOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetStage(val APIVpsNamespaceVpsIdPatchOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdPatchOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdPatchOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState `json:"state"`
+	Message string                                           `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdPatchOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdPatchOKStatusStagePENDING APIVpsNamespaceVpsIdPatchOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING APIVpsNamespaceVpsIdPatchOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED APIVpsNamespaceVpsIdPatchOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdPatchOKStatusStageERROR   APIVpsNamespaceVpsIdPatchOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdPatchOKStatusStage values.
+func (APIVpsNamespaceVpsIdPatchOKStatusStage) AllValues() []APIVpsNamespaceVpsIdPatchOKStatusStage {
+	return []APIVpsNamespaceVpsIdPatchOKStatusStage{
+		APIVpsNamespaceVpsIdPatchOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdPatchOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdPatchOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdPatchOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdPatchOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdPatchOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdPatchOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdPatchOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdPatchOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdPatchReq struct {
+	// `null` clears the name.
+	Name OptNilString `json:"name"`
+	// Replaces all the labels; an empty object clears them.
+	Labels       OptAPIVpsNamespaceVpsIdPatchReqLabels `json:"labels"`
+	KeepPublicIp OptBool                               `json:"keepPublicIp"`
+	// `null` turns auto-grow off.
+	AutoGrow OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow `json:"autoGrow"`
+	// Changes the disk performance live.
+	DiskPerformance OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance `json:"diskPerformance"`
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchReq) GetName() OptNilString {
+	return s.Name
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdPatchReq) GetLabels() OptAPIVpsNamespaceVpsIdPatchReqLabels {
+	return s.Labels
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdPatchReq) GetKeepPublicIp() OptBool {
+	return s.KeepPublicIp
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdPatchReq) GetAutoGrow() OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow {
+	return s.AutoGrow
+}
+
+// GetDiskPerformance returns the value of DiskPerformance.
+func (s *APIVpsNamespaceVpsIdPatchReq) GetDiskPerformance() OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance {
+	return s.DiskPerformance
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetName(val OptNilString) {
+	s.Name = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetLabels(val OptAPIVpsNamespaceVpsIdPatchReqLabels) {
+	s.Labels = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetKeepPublicIp(val OptBool) {
+	s.KeepPublicIp = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetAutoGrow(val OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) {
+	s.AutoGrow = val
+}
+
+// SetDiskPerformance sets the value of DiskPerformance.
+func (s *APIVpsNamespaceVpsIdPatchReq) SetDiskPerformance(val OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) {
+	s.DiskPerformance = val
+}
+
+type APIVpsNamespaceVpsIdPatchReqAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+// Changes the disk performance live.
+// APIVpsNamespaceVpsIdPatchReqDiskPerformance represents sum type.
+type APIVpsNamespaceVpsIdPatchReqDiskPerformance struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                                         APIVpsNamespaceVpsIdPatchReqDiskPerformanceType
+	String                                       string
+	APIVpsNamespaceVpsIdPatchReqDiskPerformance1 APIVpsNamespaceVpsIdPatchReqDiskPerformance1
+}
+
+// APIVpsNamespaceVpsIdPatchReqDiskPerformanceType is oneOf type of APIVpsNamespaceVpsIdPatchReqDiskPerformance.
+type APIVpsNamespaceVpsIdPatchReqDiskPerformanceType string
+
+// Possible values for APIVpsNamespaceVpsIdPatchReqDiskPerformanceType.
+const (
+	StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance                                       APIVpsNamespaceVpsIdPatchReqDiskPerformanceType = "string"
+	APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance APIVpsNamespaceVpsIdPatchReqDiskPerformanceType = "APIVpsNamespaceVpsIdPatchReqDiskPerformance1"
+)
+
+// IsString reports whether APIVpsNamespaceVpsIdPatchReqDiskPerformance is string.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) IsString() bool {
+	return s.Type == StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
+}
+
+// IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 reports whether APIVpsNamespaceVpsIdPatchReqDiskPerformance is APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() bool {
+	return s.Type == APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
+}
+
+// SetString sets APIVpsNamespaceVpsIdPatchReqDiskPerformance to string.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetString(v string) {
+	s.Type = StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
+	s.String = v
+}
+
+// GetString returns string and true boolean if APIVpsNamespaceVpsIdPatchReqDiskPerformance is string.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) GetString() (v string, ok bool) {
+	if !s.IsString() {
+		return v, false
+	}
+	return s.String, true
+}
+
+// NewStringAPIVpsNamespaceVpsIdPatchReqDiskPerformance returns new APIVpsNamespaceVpsIdPatchReqDiskPerformance from string.
+func NewStringAPIVpsNamespaceVpsIdPatchReqDiskPerformance(v string) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
+	var s APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	s.SetString(v)
+	return s
+}
+
+// SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 sets APIVpsNamespaceVpsIdPatchReqDiskPerformance to APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1(v APIVpsNamespaceVpsIdPatchReqDiskPerformance1) {
+	s.Type = APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1 = v
+}
+
+// GetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 returns APIVpsNamespaceVpsIdPatchReqDiskPerformance1 and true boolean if APIVpsNamespaceVpsIdPatchReqDiskPerformance is APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
+func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) GetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() (v APIVpsNamespaceVpsIdPatchReqDiskPerformance1, ok bool) {
+	if !s.IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() {
+		return v, false
+	}
+	return s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1, true
+}
+
+// NewAPIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance returns new APIVpsNamespaceVpsIdPatchReqDiskPerformance from APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
+func NewAPIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance(v APIVpsNamespaceVpsIdPatchReqDiskPerformance1) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
+	var s APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	s.SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1(v)
+	return s
+}
+
+type APIVpsNamespaceVpsIdPatchReqDiskPerformance1 struct {
+	Iops           int     `json:"iops"`
+	ThroughputMBps float64 `json:"throughputMBps"`
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) GetIops() int {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetIops(val int) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+// Replaces all the labels; an empty object clears them.
+type APIVpsNamespaceVpsIdPatchReqLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdPatchReqLabels) init() APIVpsNamespaceVpsIdPatchReqLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdRestartPostOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                                     `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdRestartPostOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdRestartPostOKCreatedBy `json:"createdBy"`
+	Name          NilString                                  `json:"name"`
+	Flavor        string                                     `json:"flavor"`
+	DockerImage   string                                     `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdRestartPostOKLabels    `json:"labels"`
+	SshPublicKeys []string                                   `json:"sshPublicKeys"`
+	InitScript    NilString                                  `json:"initScript"`
+	KeepPublicIp  bool                                       `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdRestartPostOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdRestartPostOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetOwner() APIVpsNamespaceVpsIdRestartPostOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetCreatedBy() APIVpsNamespaceVpsIdRestartPostOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetLabels() APIVpsNamespaceVpsIdRestartPostOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetDisk() APIVpsNamespaceVpsIdRestartPostOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetStatus() APIVpsNamespaceVpsIdRestartPostOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetOwner(val APIVpsNamespaceVpsIdRestartPostOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetCreatedBy(val APIVpsNamespaceVpsIdRestartPostOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetLabels(val APIVpsNamespaceVpsIdRestartPostOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetDisk(val APIVpsNamespaceVpsIdRestartPostOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetStatus(val APIVpsNamespaceVpsIdRestartPostOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdRestartPostOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKDisk struct {
+	SizeGb      float64                                          `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdRestartPostOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) GetPerformance() APIVpsNamespaceVpsIdRestartPostOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) SetPerformance(val APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdRestartPostOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdRestartPostOKLabels) init() APIVpsNamespaceVpsIdRestartPostOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKOwner struct {
+	ID        string                                     `json:"id"`
+	Name      string                                     `json:"name"`
+	Type      APIVpsNamespaceVpsIdRestartPostOKOwnerType `json:"type"`
+	AvatarUrl string                                     `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) GetType() APIVpsNamespaceVpsIdRestartPostOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) SetType(val APIVpsNamespaceVpsIdRestartPostOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser APIVpsNamespaceVpsIdRestartPostOKOwnerType = "user"
+	APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg  APIVpsNamespaceVpsIdRestartPostOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdRestartPostOKOwnerType values.
+func (APIVpsNamespaceVpsIdRestartPostOKOwnerType) AllValues() []APIVpsNamespaceVpsIdRestartPostOKOwnerType {
+	return []APIVpsNamespaceVpsIdRestartPostOKOwnerType{
+		APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdRestartPostOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdRestartPostOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdRestartPostOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKStatus struct {
+	Stage APIVpsNamespaceVpsIdRestartPostOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                                 `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) GetStage() APIVpsNamespaceVpsIdRestartPostOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetStage(val APIVpsNamespaceVpsIdRestartPostOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState `json:"state"`
+	Message string                                                 `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdRestartPostOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING APIVpsNamespaceVpsIdRestartPostOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING APIVpsNamespaceVpsIdRestartPostOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED APIVpsNamespaceVpsIdRestartPostOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR   APIVpsNamespaceVpsIdRestartPostOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdRestartPostOKStatusStage values.
+func (APIVpsNamespaceVpsIdRestartPostOKStatusStage) AllValues() []APIVpsNamespaceVpsIdRestartPostOKStatusStage {
+	return []APIVpsNamespaceVpsIdRestartPostOKStatusStage{
+		APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdRestartPostOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdRestartPostOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdRestartPostOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdRestartPostOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStartPostOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                                   `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdStartPostOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdStartPostOKCreatedBy `json:"createdBy"`
+	Name          NilString                                `json:"name"`
+	Flavor        string                                   `json:"flavor"`
+	DockerImage   string                                   `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdStartPostOKLabels    `json:"labels"`
+	SshPublicKeys []string                                 `json:"sshPublicKeys"`
+	InitScript    NilString                                `json:"initScript"`
+	KeepPublicIp  bool                                     `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdStartPostOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdStartPostOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetOwner() APIVpsNamespaceVpsIdStartPostOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetCreatedBy() APIVpsNamespaceVpsIdStartPostOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetLabels() APIVpsNamespaceVpsIdStartPostOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetDisk() APIVpsNamespaceVpsIdStartPostOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetStatus() APIVpsNamespaceVpsIdStartPostOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdStartPostOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetOwner(val APIVpsNamespaceVpsIdStartPostOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetCreatedBy(val APIVpsNamespaceVpsIdStartPostOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetLabels(val APIVpsNamespaceVpsIdStartPostOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetDisk(val APIVpsNamespaceVpsIdStartPostOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetStatus(val APIVpsNamespaceVpsIdStartPostOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdStartPostOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKDisk struct {
+	SizeGb      float64                                        `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdStartPostOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) GetPerformance() APIVpsNamespaceVpsIdStartPostOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) SetPerformance(val APIVpsNamespaceVpsIdStartPostOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdStartPostOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdStartPostOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdStartPostOKLabels) init() APIVpsNamespaceVpsIdStartPostOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdStartPostOKOwner struct {
+	ID        string                                   `json:"id"`
+	Name      string                                   `json:"name"`
+	Type      APIVpsNamespaceVpsIdStartPostOKOwnerType `json:"type"`
+	AvatarUrl string                                   `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) GetType() APIVpsNamespaceVpsIdStartPostOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) SetType(val APIVpsNamespaceVpsIdStartPostOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser APIVpsNamespaceVpsIdStartPostOKOwnerType = "user"
+	APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg  APIVpsNamespaceVpsIdStartPostOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStartPostOKOwnerType values.
+func (APIVpsNamespaceVpsIdStartPostOKOwnerType) AllValues() []APIVpsNamespaceVpsIdStartPostOKOwnerType {
+	return []APIVpsNamespaceVpsIdStartPostOKOwnerType{
+		APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStartPostOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdStartPostOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdStartPostOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStartPostOKStatus struct {
+	Stage APIVpsNamespaceVpsIdStartPostOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                               `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) GetStage() APIVpsNamespaceVpsIdStartPostOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetStage(val APIVpsNamespaceVpsIdStartPostOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdStartPostOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState `json:"state"`
+	Message string                                               `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStartPostOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING APIVpsNamespaceVpsIdStartPostOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING APIVpsNamespaceVpsIdStartPostOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED APIVpsNamespaceVpsIdStartPostOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdStartPostOKStatusStageERROR   APIVpsNamespaceVpsIdStartPostOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStartPostOKStatusStage values.
+func (APIVpsNamespaceVpsIdStartPostOKStatusStage) AllValues() []APIVpsNamespaceVpsIdStartPostOKStatusStage {
+	return []APIVpsNamespaceVpsIdStartPostOKStatusStage{
+		APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdStartPostOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStartPostOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStartPostOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStartPostOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdStartPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdStartPostOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStopPostOK struct {
+	ID string `json:"id"`
+	// RFC 3339 date.
+	CreatedAt     string                                  `json:"createdAt"`
+	Owner         APIVpsNamespaceVpsIdStopPostOKOwner     `json:"owner"`
+	CreatedBy     APIVpsNamespaceVpsIdStopPostOKCreatedBy `json:"createdBy"`
+	Name          NilString                               `json:"name"`
+	Flavor        string                                  `json:"flavor"`
+	DockerImage   string                                  `json:"dockerImage"`
+	Labels        APIVpsNamespaceVpsIdStopPostOKLabels    `json:"labels"`
+	SshPublicKeys []string                                `json:"sshPublicKeys"`
+	InitScript    NilString                               `json:"initScript"`
+	KeepPublicIp  bool                                    `json:"keepPublicIp"`
+	Disk          APIVpsNamespaceVpsIdStopPostOKDisk      `json:"disk"`
+	Status        APIVpsNamespaceVpsIdStopPostOKStatus    `json:"status"`
+	// Accepted settings worth a second look, e.g. a small auto-grow step.
+	Warnings []string `json:"warnings"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetID() string {
+	return s.ID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetOwner returns the value of Owner.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetOwner() APIVpsNamespaceVpsIdStopPostOKOwner {
+	return s.Owner
+}
+
+// GetCreatedBy returns the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetCreatedBy() APIVpsNamespaceVpsIdStopPostOKCreatedBy {
+	return s.CreatedBy
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetName() NilString {
+	return s.Name
+}
+
+// GetFlavor returns the value of Flavor.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetFlavor() string {
+	return s.Flavor
+}
+
+// GetDockerImage returns the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetDockerImage() string {
+	return s.DockerImage
+}
+
+// GetLabels returns the value of Labels.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetLabels() APIVpsNamespaceVpsIdStopPostOKLabels {
+	return s.Labels
+}
+
+// GetSshPublicKeys returns the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetSshPublicKeys() []string {
+	return s.SshPublicKeys
+}
+
+// GetInitScript returns the value of InitScript.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetInitScript() NilString {
+	return s.InitScript
+}
+
+// GetKeepPublicIp returns the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetKeepPublicIp() bool {
+	return s.KeepPublicIp
+}
+
+// GetDisk returns the value of Disk.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetDisk() APIVpsNamespaceVpsIdStopPostOKDisk {
+	return s.Disk
+}
+
+// GetStatus returns the value of Status.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetStatus() APIVpsNamespaceVpsIdStopPostOKStatus {
+	return s.Status
+}
+
+// GetWarnings returns the value of Warnings.
+func (s *APIVpsNamespaceVpsIdStopPostOK) GetWarnings() []string {
+	return s.Warnings
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetID(val string) {
+	s.ID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetOwner sets the value of Owner.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetOwner(val APIVpsNamespaceVpsIdStopPostOKOwner) {
+	s.Owner = val
+}
+
+// SetCreatedBy sets the value of CreatedBy.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetCreatedBy(val APIVpsNamespaceVpsIdStopPostOKCreatedBy) {
+	s.CreatedBy = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetName(val NilString) {
+	s.Name = val
+}
+
+// SetFlavor sets the value of Flavor.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetFlavor(val string) {
+	s.Flavor = val
+}
+
+// SetDockerImage sets the value of DockerImage.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetDockerImage(val string) {
+	s.DockerImage = val
+}
+
+// SetLabels sets the value of Labels.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetLabels(val APIVpsNamespaceVpsIdStopPostOKLabels) {
+	s.Labels = val
+}
+
+// SetSshPublicKeys sets the value of SshPublicKeys.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetSshPublicKeys(val []string) {
+	s.SshPublicKeys = val
+}
+
+// SetInitScript sets the value of InitScript.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetInitScript(val NilString) {
+	s.InitScript = val
+}
+
+// SetKeepPublicIp sets the value of KeepPublicIp.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetKeepPublicIp(val bool) {
+	s.KeepPublicIp = val
+}
+
+// SetDisk sets the value of Disk.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetDisk(val APIVpsNamespaceVpsIdStopPostOKDisk) {
+	s.Disk = val
+}
+
+// SetStatus sets the value of Status.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetStatus(val APIVpsNamespaceVpsIdStopPostOKStatus) {
+	s.Status = val
+}
+
+// SetWarnings sets the value of Warnings.
+func (s *APIVpsNamespaceVpsIdStopPostOK) SetWarnings(val []string) {
+	s.Warnings = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKCreatedBy struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOKCreatedBy) SetName(val string) {
+	s.Name = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKDisk struct {
+	SizeGb      float64                                       `json:"sizeGb"`
+	Performance APIVpsNamespaceVpsIdStopPostOKDiskPerformance `json:"performance"`
+	AutoGrow    NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow `json:"autoGrow"`
+}
+
+// GetSizeGb returns the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) GetSizeGb() float64 {
+	return s.SizeGb
+}
+
+// GetPerformance returns the value of Performance.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) GetPerformance() APIVpsNamespaceVpsIdStopPostOKDiskPerformance {
+	return s.Performance
+}
+
+// GetAutoGrow returns the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) GetAutoGrow() NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow {
+	return s.AutoGrow
+}
+
+// SetSizeGb sets the value of SizeGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) SetSizeGb(val float64) {
+	s.SizeGb = val
+}
+
+// SetPerformance sets the value of Performance.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) SetPerformance(val APIVpsNamespaceVpsIdStopPostOKDiskPerformance) {
+	s.Performance = val
+}
+
+// SetAutoGrow sets the value of AutoGrow.
+func (s *APIVpsNamespaceVpsIdStopPostOKDisk) SetAutoGrow(val NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) {
+	s.AutoGrow = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow struct {
+	// Size the disk never grows past.
+	MaxSizeGb float64 `json:"maxSizeGb"`
+	// Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB).
+	StepGb OptNilFloat64 `json:"stepGb"`
+	// Usage that triggers a grow.
+	ThresholdPercent OptInt `json:"thresholdPercent"`
+}
+
+// GetMaxSizeGb returns the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) GetMaxSizeGb() float64 {
+	return s.MaxSizeGb
+}
+
+// GetStepGb returns the value of StepGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) GetStepGb() OptNilFloat64 {
+	return s.StepGb
+}
+
+// GetThresholdPercent returns the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) GetThresholdPercent() OptInt {
+	return s.ThresholdPercent
+}
+
+// SetMaxSizeGb sets the value of MaxSizeGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetMaxSizeGb(val float64) {
+	s.MaxSizeGb = val
+}
+
+// SetStepGb sets the value of StepGb.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetStepGb(val OptNilFloat64) {
+	s.StepGb = val
+}
+
+// SetThresholdPercent sets the value of ThresholdPercent.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetThresholdPercent(val OptInt) {
+	s.ThresholdPercent = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKDiskPerformance struct {
+	// `null` for custom IOPS and throughput.
+	Tier           NilString `json:"tier"`
+	Iops           float64   `json:"iops"`
+	ThroughputMBps float64   `json:"throughputMBps"`
+}
+
+// GetTier returns the value of Tier.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) GetTier() NilString {
+	return s.Tier
+}
+
+// GetIops returns the value of Iops.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) GetIops() float64 {
+	return s.Iops
+}
+
+// GetThroughputMBps returns the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) GetThroughputMBps() float64 {
+	return s.ThroughputMBps
+}
+
+// SetTier sets the value of Tier.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) SetTier(val NilString) {
+	s.Tier = val
+}
+
+// SetIops sets the value of Iops.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) SetIops(val float64) {
+	s.Iops = val
+}
+
+// SetThroughputMBps sets the value of ThroughputMBps.
+func (s *APIVpsNamespaceVpsIdStopPostOKDiskPerformance) SetThroughputMBps(val float64) {
+	s.ThroughputMBps = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKLabels map[string]string
+
+func (s *APIVpsNamespaceVpsIdStopPostOKLabels) init() APIVpsNamespaceVpsIdStopPostOKLabels {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type APIVpsNamespaceVpsIdStopPostOKOwner struct {
+	ID        string                                  `json:"id"`
+	Name      string                                  `json:"name"`
+	Type      APIVpsNamespaceVpsIdStopPostOKOwnerType `json:"type"`
+	AvatarUrl string                                  `json:"avatarUrl"`
+}
+
+// GetID returns the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) GetName() string {
+	return s.Name
+}
+
+// GetType returns the value of Type.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) GetType() APIVpsNamespaceVpsIdStopPostOKOwnerType {
+	return s.Type
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetID sets the value of ID.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) SetName(val string) {
+	s.Name = val
+}
+
+// SetType sets the value of Type.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) SetType(val APIVpsNamespaceVpsIdStopPostOKOwnerType) {
+	s.Type = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwner) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKOwnerType string
+
+const (
+	APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser APIVpsNamespaceVpsIdStopPostOKOwnerType = "user"
+	APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg  APIVpsNamespaceVpsIdStopPostOKOwnerType = "org"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStopPostOKOwnerType values.
+func (APIVpsNamespaceVpsIdStopPostOKOwnerType) AllValues() []APIVpsNamespaceVpsIdStopPostOKOwnerType {
+	return []APIVpsNamespaceVpsIdStopPostOKOwnerType{
+		APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser,
+		APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKOwnerType) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKOwnerType) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStopPostOKOwnerType(data) {
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser:
+		*s = APIVpsNamespaceVpsIdStopPostOKOwnerTypeUser
+		return nil
+	case APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg:
+		*s = APIVpsNamespaceVpsIdStopPostOKOwnerTypeOrg
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStopPostOKStatus struct {
+	Stage APIVpsNamespaceVpsIdStopPostOKStatusStage `json:"stage"`
+	// Why the VPS is not running, when known.
+	Message  NilString `json:"message"`
+	PublicIp NilString `json:"publicIp"`
+	// Whether the VPS answers SSH on its public IP.
+	SshReady   bool                                              `json:"sshReady"`
+	DiskChange NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange `json:"diskChange"`
+}
+
+// GetStage returns the value of Stage.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) GetStage() APIVpsNamespaceVpsIdStopPostOKStatusStage {
+	return s.Stage
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) GetMessage() NilString {
+	return s.Message
+}
+
+// GetPublicIp returns the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) GetPublicIp() NilString {
+	return s.PublicIp
+}
+
+// GetSshReady returns the value of SshReady.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) GetSshReady() bool {
+	return s.SshReady
+}
+
+// GetDiskChange returns the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) GetDiskChange() NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange {
+	return s.DiskChange
+}
+
+// SetStage sets the value of Stage.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetStage(val APIVpsNamespaceVpsIdStopPostOKStatusStage) {
+	s.Stage = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetMessage(val NilString) {
+	s.Message = val
+}
+
+// SetPublicIp sets the value of PublicIp.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetPublicIp(val NilString) {
+	s.PublicIp = val
+}
+
+// SetSshReady sets the value of SshReady.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetSshReady(val bool) {
+	s.SshReady = val
+}
+
+// SetDiskChange sets the value of DiskChange.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatus) SetDiskChange(val NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) {
+	s.DiskChange = val
+}
+
+// A disk size or performance change not applied yet, or refused.
+type APIVpsNamespaceVpsIdStopPostOKStatusDiskChange struct {
+	State   APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState `json:"state"`
+	Message string                                              `json:"message"`
+}
+
+// GetState returns the value of State.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) GetState() APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState {
+	return s.State
+}
+
+// GetMessage returns the value of Message.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) GetMessage() string {
+	return s.Message
+}
+
+// SetState sets the value of State.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetState(val APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) {
+	s.State = val
+}
+
+// SetMessage sets the value of Message.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetMessage(val string) {
+	s.Message = val
+}
+
+type APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState string
+
+const (
+	APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState = "in_progress"
+	APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed     APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState = "failed"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState values.
+func (APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) AllValues() []APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState {
+	return []APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState{
+		APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress,
+		APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState(data) {
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateInProgress
+		return nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeStateFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type APIVpsNamespaceVpsIdStopPostOKStatusStage string
+
+const (
+	APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING APIVpsNamespaceVpsIdStopPostOKStatusStage = "PENDING"
+	APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING APIVpsNamespaceVpsIdStopPostOKStatusStage = "RUNNING"
+	APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED APIVpsNamespaceVpsIdStopPostOKStatusStage = "STOPPED"
+	APIVpsNamespaceVpsIdStopPostOKStatusStageERROR   APIVpsNamespaceVpsIdStopPostOKStatusStage = "ERROR"
+)
+
+// AllValues returns all APIVpsNamespaceVpsIdStopPostOKStatusStage values.
+func (APIVpsNamespaceVpsIdStopPostOKStatusStage) AllValues() []APIVpsNamespaceVpsIdStopPostOKStatusStage {
+	return []APIVpsNamespaceVpsIdStopPostOKStatusStage{
+		APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING,
+		APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING,
+		APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED,
+		APIVpsNamespaceVpsIdStopPostOKStatusStageERROR,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s APIVpsNamespaceVpsIdStopPostOKStatusStage) MarshalText() ([]byte, error) {
+	switch s {
+	case APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED:
+		return []byte(s), nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageERROR:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *APIVpsNamespaceVpsIdStopPostOKStatusStage) UnmarshalText(data []byte) error {
+	switch APIVpsNamespaceVpsIdStopPostOKStatusStage(data) {
+	case APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStagePENDING
+		return nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageRUNNING
+		return nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageSTOPPED
+		return nil
+	case APIVpsNamespaceVpsIdStopPostOKStatusStageERROR:
+		*s = APIVpsNamespaceVpsIdStopPostOKStatusStageERROR
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // APIWhoamiV2GetOK represents sum type.
 type APIWhoamiV2GetOK struct {
 	// Type selects the active sum variant, switch on this field.
@@ -83531,6 +89324,906 @@ func (o NilAPISpacesHardwareGetOKItemAccelerator) Or(d APISpacesHardwareGetOKIte
 	return d
 }
 
+// NewNilAPIVpsHardwareGetOKItemAccelerator returns new NilAPIVpsHardwareGetOKItemAccelerator with value set to v.
+func NewNilAPIVpsHardwareGetOKItemAccelerator(v APIVpsHardwareGetOKItemAccelerator) NilAPIVpsHardwareGetOKItemAccelerator {
+	return NilAPIVpsHardwareGetOKItemAccelerator{
+		Value: v,
+	}
+}
+
+// NilAPIVpsHardwareGetOKItemAccelerator is nullable APIVpsHardwareGetOKItemAccelerator.
+type NilAPIVpsHardwareGetOKItemAccelerator struct {
+	Value APIVpsHardwareGetOKItemAccelerator
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsHardwareGetOKItemAccelerator) SetTo(v APIVpsHardwareGetOKItemAccelerator) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsHardwareGetOKItemAccelerator) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsHardwareGetOKItemAccelerator) SetToNull() {
+	o.Null = true
+	var v APIVpsHardwareGetOKItemAccelerator
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsHardwareGetOKItemAccelerator) Get() (v APIVpsHardwareGetOKItemAccelerator, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsHardwareGetOKItemAccelerator) Or(d APIVpsHardwareGetOKItemAccelerator) APIVpsHardwareGetOKItemAccelerator {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceGetOKItemDiskAutoGrow returns new NilAPIVpsNamespaceGetOKItemDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceGetOKItemDiskAutoGrow(v APIVpsNamespaceGetOKItemDiskAutoGrow) NilAPIVpsNamespaceGetOKItemDiskAutoGrow {
+	return NilAPIVpsNamespaceGetOKItemDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceGetOKItemDiskAutoGrow is nullable APIVpsNamespaceGetOKItemDiskAutoGrow.
+type NilAPIVpsNamespaceGetOKItemDiskAutoGrow struct {
+	Value APIVpsNamespaceGetOKItemDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceGetOKItemDiskAutoGrow) SetTo(v APIVpsNamespaceGetOKItemDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceGetOKItemDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceGetOKItemDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceGetOKItemDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceGetOKItemDiskAutoGrow) Get() (v APIVpsNamespaceGetOKItemDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceGetOKItemDiskAutoGrow) Or(d APIVpsNamespaceGetOKItemDiskAutoGrow) APIVpsNamespaceGetOKItemDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceGetOKItemStatusDiskChange returns new NilAPIVpsNamespaceGetOKItemStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceGetOKItemStatusDiskChange(v APIVpsNamespaceGetOKItemStatusDiskChange) NilAPIVpsNamespaceGetOKItemStatusDiskChange {
+	return NilAPIVpsNamespaceGetOKItemStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceGetOKItemStatusDiskChange is nullable APIVpsNamespaceGetOKItemStatusDiskChange.
+type NilAPIVpsNamespaceGetOKItemStatusDiskChange struct {
+	Value APIVpsNamespaceGetOKItemStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceGetOKItemStatusDiskChange) SetTo(v APIVpsNamespaceGetOKItemStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceGetOKItemStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceGetOKItemStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceGetOKItemStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceGetOKItemStatusDiskChange) Get() (v APIVpsNamespaceGetOKItemStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceGetOKItemStatusDiskChange) Or(d APIVpsNamespaceGetOKItemStatusDiskChange) APIVpsNamespaceGetOKItemStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespacePostOKDiskAutoGrow returns new NilAPIVpsNamespacePostOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespacePostOKDiskAutoGrow(v APIVpsNamespacePostOKDiskAutoGrow) NilAPIVpsNamespacePostOKDiskAutoGrow {
+	return NilAPIVpsNamespacePostOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespacePostOKDiskAutoGrow is nullable APIVpsNamespacePostOKDiskAutoGrow.
+type NilAPIVpsNamespacePostOKDiskAutoGrow struct {
+	Value APIVpsNamespacePostOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespacePostOKDiskAutoGrow) SetTo(v APIVpsNamespacePostOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespacePostOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespacePostOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespacePostOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespacePostOKDiskAutoGrow) Get() (v APIVpsNamespacePostOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespacePostOKDiskAutoGrow) Or(d APIVpsNamespacePostOKDiskAutoGrow) APIVpsNamespacePostOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespacePostOKStatusDiskChange returns new NilAPIVpsNamespacePostOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespacePostOKStatusDiskChange(v APIVpsNamespacePostOKStatusDiskChange) NilAPIVpsNamespacePostOKStatusDiskChange {
+	return NilAPIVpsNamespacePostOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespacePostOKStatusDiskChange is nullable APIVpsNamespacePostOKStatusDiskChange.
+type NilAPIVpsNamespacePostOKStatusDiskChange struct {
+	Value APIVpsNamespacePostOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespacePostOKStatusDiskChange) SetTo(v APIVpsNamespacePostOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespacePostOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespacePostOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespacePostOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespacePostOKStatusDiskChange) Get() (v APIVpsNamespacePostOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespacePostOKStatusDiskChange) Or(d APIVpsNamespacePostOKStatusDiskChange) APIVpsNamespacePostOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow returns new NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow(v APIVpsNamespaceVpsIdDiskGetOKAutoGrow) NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow {
+	return NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow is nullable APIVpsNamespaceVpsIdDiskGetOKAutoGrow.
+type NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow struct {
+	Value APIVpsNamespaceVpsIdDiskGetOKAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetTo(v APIVpsNamespaceVpsIdDiskGetOKAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdDiskGetOKAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) Get() (v APIVpsNamespaceVpsIdDiskGetOKAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKAutoGrow) Or(d APIVpsNamespaceVpsIdDiskGetOKAutoGrow) APIVpsNamespaceVpsIdDiskGetOKAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdDiskGetOKChange returns new NilAPIVpsNamespaceVpsIdDiskGetOKChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdDiskGetOKChange(v APIVpsNamespaceVpsIdDiskGetOKChange) NilAPIVpsNamespaceVpsIdDiskGetOKChange {
+	return NilAPIVpsNamespaceVpsIdDiskGetOKChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdDiskGetOKChange is nullable APIVpsNamespaceVpsIdDiskGetOKChange.
+type NilAPIVpsNamespaceVpsIdDiskGetOKChange struct {
+	Value APIVpsNamespaceVpsIdDiskGetOKChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKChange) SetTo(v APIVpsNamespaceVpsIdDiskGetOKChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdDiskGetOKChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKChange) Get() (v APIVpsNamespaceVpsIdDiskGetOKChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKChange) Or(d APIVpsNamespaceVpsIdDiskGetOKChange) APIVpsNamespaceVpsIdDiskGetOKChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdDiskGetOKUsage returns new NilAPIVpsNamespaceVpsIdDiskGetOKUsage with value set to v.
+func NewNilAPIVpsNamespaceVpsIdDiskGetOKUsage(v APIVpsNamespaceVpsIdDiskGetOKUsage) NilAPIVpsNamespaceVpsIdDiskGetOKUsage {
+	return NilAPIVpsNamespaceVpsIdDiskGetOKUsage{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdDiskGetOKUsage is nullable APIVpsNamespaceVpsIdDiskGetOKUsage.
+type NilAPIVpsNamespaceVpsIdDiskGetOKUsage struct {
+	Value APIVpsNamespaceVpsIdDiskGetOKUsage
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKUsage) SetTo(v APIVpsNamespaceVpsIdDiskGetOKUsage) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKUsage) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdDiskGetOKUsage) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdDiskGetOKUsage
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKUsage) Get() (v APIVpsNamespaceVpsIdDiskGetOKUsage, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdDiskGetOKUsage) Or(d APIVpsNamespaceVpsIdDiskGetOKUsage) APIVpsNamespaceVpsIdDiskGetOKUsage {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow(v APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow) APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange(v APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange is nullable APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange) APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow(v APIVpsNamespaceVpsIdGetOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdGetOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdGetOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdGetOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdGetOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdGetOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdGetOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdGetOKDiskAutoGrow) APIVpsNamespaceVpsIdGetOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdGetOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdGetOKStatusDiskChange(v APIVpsNamespaceVpsIdGetOKStatusDiskChange) NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange is nullable APIVpsNamespaceVpsIdGetOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdGetOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdGetOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdGetOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdGetOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdGetOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdGetOKStatusDiskChange) APIVpsNamespaceVpsIdGetOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow(v APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdPatchOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdPatchOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdPatchOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdPatchOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdPatchOKDiskAutoGrow) APIVpsNamespaceVpsIdPatchOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange(v APIVpsNamespaceVpsIdPatchOKStatusDiskChange) NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange is nullable APIVpsNamespaceVpsIdPatchOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdPatchOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdPatchOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdPatchOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdPatchOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdPatchOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdPatchOKStatusDiskChange) APIVpsNamespaceVpsIdPatchOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow(v APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow) APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange(v APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange is nullable APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange) APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow(v APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow) APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange(v APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange is nullable APIVpsNamespaceVpsIdStartPostOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdStartPostOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdStartPostOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdStartPostOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdStartPostOKStatusDiskChange) APIVpsNamespaceVpsIdStartPostOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow returns new NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow with value set to v.
+func NewNilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow(v APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow {
+	return NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow is nullable APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow.
+type NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow struct {
+	Value APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetTo(v APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Get() (v APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) Or(d APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow) APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange returns new NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange with value set to v.
+func NewNilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange(v APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange {
+	return NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange{
+		Value: v,
+	}
+}
+
+// NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange is nullable APIVpsNamespaceVpsIdStopPostOKStatusDiskChange.
+type NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange struct {
+	Value APIVpsNamespaceVpsIdStopPostOKStatusDiskChange
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetTo(v APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) SetToNull() {
+	o.Null = true
+	var v APIVpsNamespaceVpsIdStopPostOKStatusDiskChange
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Get() (v APIVpsNamespaceVpsIdStopPostOKStatusDiskChange, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange) Or(d APIVpsNamespaceVpsIdStopPostOKStatusDiskChange) APIVpsNamespaceVpsIdStopPostOKStatusDiskChange {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewNilDateTime returns new NilDateTime with value set to v.
 func NewNilDateTime(v time.Time) NilDateTime {
 	return NilDateTime{
@@ -83570,6 +90263,51 @@ func (o NilDateTime) Get() (v time.Time, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o NilDateTime) Or(d time.Time) time.Time {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilFloat64 returns new NilFloat64 with value set to v.
+func NewNilFloat64(v float64) NilFloat64 {
+	return NilFloat64{
+		Value: v,
+	}
+}
+
+// NilFloat64 is nullable float64.
+type NilFloat64 struct {
+	Value float64
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilFloat64) SetTo(v float64) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilFloat64) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilFloat64) SetToNull() {
+	o.Null = true
+	var v float64
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilFloat64) Get() (v float64, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilFloat64) Or(d float64) float64 {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -106580,6 +113318,420 @@ func (o OptAPIUsersUsernameOverviewGetOKServiceAccount) Or(d APIUsersUsernameOve
 	return d
 }
 
+// NewOptAPIVpsNamespacePostReq returns new OptAPIVpsNamespacePostReq with value set to v.
+func NewOptAPIVpsNamespacePostReq(v APIVpsNamespacePostReq) OptAPIVpsNamespacePostReq {
+	return OptAPIVpsNamespacePostReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespacePostReq is optional APIVpsNamespacePostReq.
+type OptAPIVpsNamespacePostReq struct {
+	Value APIVpsNamespacePostReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespacePostReq was set.
+func (o OptAPIVpsNamespacePostReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespacePostReq) Reset() {
+	var v APIVpsNamespacePostReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespacePostReq) SetTo(v APIVpsNamespacePostReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespacePostReq) Get() (v APIVpsNamespacePostReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespacePostReq) Or(d APIVpsNamespacePostReq) APIVpsNamespacePostReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespacePostReqDiskAutoGrow returns new OptAPIVpsNamespacePostReqDiskAutoGrow with value set to v.
+func NewOptAPIVpsNamespacePostReqDiskAutoGrow(v APIVpsNamespacePostReqDiskAutoGrow) OptAPIVpsNamespacePostReqDiskAutoGrow {
+	return OptAPIVpsNamespacePostReqDiskAutoGrow{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespacePostReqDiskAutoGrow is optional APIVpsNamespacePostReqDiskAutoGrow.
+type OptAPIVpsNamespacePostReqDiskAutoGrow struct {
+	Value APIVpsNamespacePostReqDiskAutoGrow
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespacePostReqDiskAutoGrow was set.
+func (o OptAPIVpsNamespacePostReqDiskAutoGrow) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespacePostReqDiskAutoGrow) Reset() {
+	var v APIVpsNamespacePostReqDiskAutoGrow
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespacePostReqDiskAutoGrow) SetTo(v APIVpsNamespacePostReqDiskAutoGrow) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespacePostReqDiskAutoGrow) Get() (v APIVpsNamespacePostReqDiskAutoGrow, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespacePostReqDiskAutoGrow) Or(d APIVpsNamespacePostReqDiskAutoGrow) APIVpsNamespacePostReqDiskAutoGrow {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespacePostReqDiskPerformance returns new OptAPIVpsNamespacePostReqDiskPerformance with value set to v.
+func NewOptAPIVpsNamespacePostReqDiskPerformance(v APIVpsNamespacePostReqDiskPerformance) OptAPIVpsNamespacePostReqDiskPerformance {
+	return OptAPIVpsNamespacePostReqDiskPerformance{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespacePostReqDiskPerformance is optional APIVpsNamespacePostReqDiskPerformance.
+type OptAPIVpsNamespacePostReqDiskPerformance struct {
+	Value APIVpsNamespacePostReqDiskPerformance
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespacePostReqDiskPerformance was set.
+func (o OptAPIVpsNamespacePostReqDiskPerformance) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespacePostReqDiskPerformance) Reset() {
+	var v APIVpsNamespacePostReqDiskPerformance
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespacePostReqDiskPerformance) SetTo(v APIVpsNamespacePostReqDiskPerformance) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespacePostReqDiskPerformance) Get() (v APIVpsNamespacePostReqDiskPerformance, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespacePostReqDiskPerformance) Or(d APIVpsNamespacePostReqDiskPerformance) APIVpsNamespacePostReqDiskPerformance {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespacePostReqLabels returns new OptAPIVpsNamespacePostReqLabels with value set to v.
+func NewOptAPIVpsNamespacePostReqLabels(v APIVpsNamespacePostReqLabels) OptAPIVpsNamespacePostReqLabels {
+	return OptAPIVpsNamespacePostReqLabels{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespacePostReqLabels is optional APIVpsNamespacePostReqLabels.
+type OptAPIVpsNamespacePostReqLabels struct {
+	Value APIVpsNamespacePostReqLabels
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespacePostReqLabels was set.
+func (o OptAPIVpsNamespacePostReqLabels) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespacePostReqLabels) Reset() {
+	var v APIVpsNamespacePostReqLabels
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespacePostReqLabels) SetTo(v APIVpsNamespacePostReqLabels) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespacePostReqLabels) Get() (v APIVpsNamespacePostReqLabels, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespacePostReqLabels) Or(d APIVpsNamespacePostReqLabels) APIVpsNamespacePostReqLabels {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespaceVpsIdDiskPostReq returns new OptAPIVpsNamespaceVpsIdDiskPostReq with value set to v.
+func NewOptAPIVpsNamespaceVpsIdDiskPostReq(v APIVpsNamespaceVpsIdDiskPostReq) OptAPIVpsNamespaceVpsIdDiskPostReq {
+	return OptAPIVpsNamespaceVpsIdDiskPostReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespaceVpsIdDiskPostReq is optional APIVpsNamespaceVpsIdDiskPostReq.
+type OptAPIVpsNamespaceVpsIdDiskPostReq struct {
+	Value APIVpsNamespaceVpsIdDiskPostReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespaceVpsIdDiskPostReq was set.
+func (o OptAPIVpsNamespaceVpsIdDiskPostReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespaceVpsIdDiskPostReq) Reset() {
+	var v APIVpsNamespaceVpsIdDiskPostReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespaceVpsIdDiskPostReq) SetTo(v APIVpsNamespaceVpsIdDiskPostReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespaceVpsIdDiskPostReq) Get() (v APIVpsNamespaceVpsIdDiskPostReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespaceVpsIdDiskPostReq) Or(d APIVpsNamespaceVpsIdDiskPostReq) APIVpsNamespaceVpsIdDiskPostReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespaceVpsIdLogsGetOrder returns new OptAPIVpsNamespaceVpsIdLogsGetOrder with value set to v.
+func NewOptAPIVpsNamespaceVpsIdLogsGetOrder(v APIVpsNamespaceVpsIdLogsGetOrder) OptAPIVpsNamespaceVpsIdLogsGetOrder {
+	return OptAPIVpsNamespaceVpsIdLogsGetOrder{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespaceVpsIdLogsGetOrder is optional APIVpsNamespaceVpsIdLogsGetOrder.
+type OptAPIVpsNamespaceVpsIdLogsGetOrder struct {
+	Value APIVpsNamespaceVpsIdLogsGetOrder
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespaceVpsIdLogsGetOrder was set.
+func (o OptAPIVpsNamespaceVpsIdLogsGetOrder) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespaceVpsIdLogsGetOrder) Reset() {
+	var v APIVpsNamespaceVpsIdLogsGetOrder
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespaceVpsIdLogsGetOrder) SetTo(v APIVpsNamespaceVpsIdLogsGetOrder) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespaceVpsIdLogsGetOrder) Get() (v APIVpsNamespaceVpsIdLogsGetOrder, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespaceVpsIdLogsGetOrder) Or(d APIVpsNamespaceVpsIdLogsGetOrder) APIVpsNamespaceVpsIdLogsGetOrder {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespaceVpsIdPatchReq returns new OptAPIVpsNamespaceVpsIdPatchReq with value set to v.
+func NewOptAPIVpsNamespaceVpsIdPatchReq(v APIVpsNamespaceVpsIdPatchReq) OptAPIVpsNamespaceVpsIdPatchReq {
+	return OptAPIVpsNamespaceVpsIdPatchReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespaceVpsIdPatchReq is optional APIVpsNamespaceVpsIdPatchReq.
+type OptAPIVpsNamespaceVpsIdPatchReq struct {
+	Value APIVpsNamespaceVpsIdPatchReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespaceVpsIdPatchReq was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespaceVpsIdPatchReq) Reset() {
+	var v APIVpsNamespaceVpsIdPatchReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespaceVpsIdPatchReq) SetTo(v APIVpsNamespaceVpsIdPatchReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReq) Get() (v APIVpsNamespaceVpsIdPatchReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespaceVpsIdPatchReq) Or(d APIVpsNamespaceVpsIdPatchReq) APIVpsNamespaceVpsIdPatchReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespaceVpsIdPatchReqDiskPerformance returns new OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance with value set to v.
+func NewOptAPIVpsNamespaceVpsIdPatchReqDiskPerformance(v APIVpsNamespaceVpsIdPatchReqDiskPerformance) OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance {
+	return OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance is optional APIVpsNamespaceVpsIdPatchReqDiskPerformance.
+type OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance struct {
+	Value APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Reset() {
+	var v APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) SetTo(v APIVpsNamespaceVpsIdPatchReqDiskPerformance) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Get() (v APIVpsNamespaceVpsIdPatchReqDiskPerformance, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Or(d APIVpsNamespaceVpsIdPatchReqDiskPerformance) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIVpsNamespaceVpsIdPatchReqLabels returns new OptAPIVpsNamespaceVpsIdPatchReqLabels with value set to v.
+func NewOptAPIVpsNamespaceVpsIdPatchReqLabels(v APIVpsNamespaceVpsIdPatchReqLabels) OptAPIVpsNamespaceVpsIdPatchReqLabels {
+	return OptAPIVpsNamespaceVpsIdPatchReqLabels{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIVpsNamespaceVpsIdPatchReqLabels is optional APIVpsNamespaceVpsIdPatchReqLabels.
+type OptAPIVpsNamespaceVpsIdPatchReqLabels struct {
+	Value APIVpsNamespaceVpsIdPatchReqLabels
+	Set   bool
+}
+
+// IsSet returns true if OptAPIVpsNamespaceVpsIdPatchReqLabels was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReqLabels) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqLabels) Reset() {
+	var v APIVpsNamespaceVpsIdPatchReqLabels
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIVpsNamespaceVpsIdPatchReqLabels) SetTo(v APIVpsNamespaceVpsIdPatchReqLabels) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIVpsNamespaceVpsIdPatchReqLabels) Get() (v APIVpsNamespaceVpsIdPatchReqLabels, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIVpsNamespaceVpsIdPatchReqLabels) Or(d APIVpsNamespaceVpsIdPatchReqLabels) APIVpsNamespaceVpsIdPatchReqLabels {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIWhoamiV2GetOK0AuthAccessToken returns new OptAPIWhoamiV2GetOK0AuthAccessToken with value set to v.
 func NewOptAPIWhoamiV2GetOK0AuthAccessToken(v APIWhoamiV2GetOK0AuthAccessToken) OptAPIWhoamiV2GetOK0AuthAccessToken {
 	return OptAPIWhoamiV2GetOK0AuthAccessToken{
@@ -107218,6 +114370,74 @@ func (o OptNamespaceRepoAskAccessPostReq) Get() (v NamespaceRepoAskAccessPostReq
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNamespaceRepoAskAccessPostReq) Or(d NamespaceRepoAskAccessPostReq) NamespaceRepoAskAccessPostReq {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow returns new OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow with value set to v.
+func NewOptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow(v APIVpsNamespaceVpsIdPatchReqAutoGrow) OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow {
+	return OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow is optional nullable APIVpsNamespaceVpsIdPatchReqAutoGrow.
+type OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow struct {
+	Value APIVpsNamespaceVpsIdPatchReqAutoGrow
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow was set.
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) Reset() {
+	var v APIVpsNamespaceVpsIdPatchReqAutoGrow
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) SetTo(v APIVpsNamespaceVpsIdPatchReqAutoGrow) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v APIVpsNamespaceVpsIdPatchReqAutoGrow
+	o.Value = v
+}
+
+// IsEmpty returns true if the field was omitted from the payload (not Set and not Null).
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) IsEmpty() bool {
+	return !o.Set && !o.Null
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) Get() (v APIVpsNamespaceVpsIdPatchReqAutoGrow, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow) Or(d APIVpsNamespaceVpsIdPatchReqAutoGrow) APIVpsNamespaceVpsIdPatchReqAutoGrow {
 	if v, ok := o.Get(); ok {
 		return v
 	}
