@@ -4841,6 +4841,18 @@ func TestAPIJobsNamespaceJobIdAuthCheckPermsPostOKUser_EncodeDecode(t *testing.T
 	var typ2 APIJobsNamespaceJobIdAuthCheckPermsPostOKUser
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIJobsNamespaceLabelCountsGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIJobsNamespaceLabelCountsGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIJobsNamespaceLabelCountsGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIKernelsNamespaceRepoGetOK_EncodeDecode(t *testing.T) {
 	var typ APIKernelsNamespaceRepoGetOK
 	typ.SetFake()
@@ -16287,6 +16299,1442 @@ func TestAPIUsersUsernameSocialsGetOKSocialHandles_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIUsersUsernameSocialsGetOKSocialHandles
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsDiskPerformancesGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIVpsDiskPerformancesGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsDiskPerformancesGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsHardwareGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIVpsHardwareGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsHardwareGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsHardwareGetOKItemAccelerator_EncodeDecode(t *testing.T) {
+	var typ APIVpsHardwareGetOKItemAccelerator
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsHardwareGetOKItemAccelerator
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemLabels
+	typ = make(APIVpsNamespaceGetOKItemLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemLabels
+	typ2 = make(APIVpsNamespaceGetOKItemLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceGetOKItemStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceGetOKItemStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceGetOKItemStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKLabels
+	typ = make(APIVpsNamespacePostOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKLabels
+	typ2 = make(APIVpsNamespacePostOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReq_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReqDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReqDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReqDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReqDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReqDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReqDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReqDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReqDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReqDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReqDiskPerformance1_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReqDiskPerformance1
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReqDiskPerformance1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespacePostReqLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespacePostReqLabels
+	typ = make(APIVpsNamespacePostReqLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespacePostReqLabels
+	typ2 = make(APIVpsNamespacePostReqLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOKAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOKAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOKAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOKChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOKChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOKChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOKChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOKChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOKChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOKPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOKPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOKPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskGetOKUsage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskGetOKUsage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskGetOKUsage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKLabels
+	typ = make(APIVpsNamespaceVpsIdDiskPostOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdDiskPostOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdDiskPostReq_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdDiskPostReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdDiskPostReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKLabels
+	typ = make(APIVpsNamespaceVpsIdGetOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdGetOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdGetOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdGetOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdGetOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdLogsGetOKItem_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdLogsGetOKItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdLogsGetOKItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKLabels
+	typ = make(APIVpsNamespaceVpsIdPatchOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdPatchOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchReq_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchReq
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchReqAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchReqAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchReqAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchReqDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchReqDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchReqDiskPerformance1_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchReqDiskPerformance1
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchReqDiskPerformance1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdPatchReqLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdPatchReqLabels
+	typ = make(APIVpsNamespaceVpsIdPatchReqLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdPatchReqLabels
+	typ2 = make(APIVpsNamespaceVpsIdPatchReqLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKLabels
+	typ = make(APIVpsNamespaceVpsIdRestartPostOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdRestartPostOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdRestartPostOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdRestartPostOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdRestartPostOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKLabels
+	typ = make(APIVpsNamespaceVpsIdStartPostOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdStartPostOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStartPostOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStartPostOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStartPostOKStatusStage
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOK_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKCreatedBy_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKCreatedBy
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKCreatedBy
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKDisk_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKDisk
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKDisk
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKDiskAutoGrow_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKDiskAutoGrow
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKDiskPerformance_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKDiskPerformance
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKDiskPerformance
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKLabels_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKLabels
+	typ = make(APIVpsNamespaceVpsIdStopPostOKLabels)
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKLabels
+	typ2 = make(APIVpsNamespaceVpsIdStopPostOKLabels)
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKOwner_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKOwner
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKOwner
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKOwnerType_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKOwnerType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKOwnerType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKStatus_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKStatusDiskChange_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKStatusDiskChange
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKStatusDiskChange
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKStatusDiskChangeState
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIVpsNamespaceVpsIdStopPostOKStatusStage_EncodeDecode(t *testing.T) {
+	var typ APIVpsNamespaceVpsIdStopPostOKStatusStage
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIVpsNamespaceVpsIdStopPostOKStatusStage
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIWhoamiV2GetOK_EncodeDecode(t *testing.T) {
