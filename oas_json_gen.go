@@ -19229,8 +19229,10 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) enco
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -19266,11 +19268,9 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Deco
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -19299,7 +19299,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Deco
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -19516,8 +19516,10 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) encodeFields(
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -19553,11 +19555,9 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -19586,7 +19586,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -19767,8 +19767,10 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) encodeFields(
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		if s.Filename.Set {
@@ -19806,11 +19808,9 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -19837,7 +19837,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -33398,8 +33398,10 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) enc
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -33435,11 +33437,9 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Dec
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -33468,7 +33468,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Dec
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -33685,8 +33685,10 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) encodeFields
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -33722,11 +33724,9 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -33755,7 +33755,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -33936,8 +33936,10 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) encodeFields
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		if s.Filename.Set {
@@ -33975,11 +33977,9 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -34006,7 +34006,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -39097,13 +39097,20 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) encodeFields(e *jx
 			s.Oid.Encode(e)
 		}
 	}
+	{
+		if s.XetHash.Set {
+			e.FieldStart("xetHash")
+			s.XetHash.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem = [4]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem = [5]string{
 	0: "path",
 	1: "uploadMode",
 	2: "shouldIgnore",
 	3: "oid",
+	4: "xetHash",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem from json.
@@ -39158,6 +39165,16 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) Decode(d *jx.Decod
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oid\"")
+			}
+		case "xetHash":
+			if err := func() error {
+				s.XetHash.Reset()
+				if err := s.XetHash.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
@@ -39235,6 +39252,8 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Decode(d
 		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs
 	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 	default:
 		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode(v)
 	}
@@ -39284,12 +39303,19 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) encodeFields(e *jx.Encoder
 			s.GitIgnore.Encode(e)
 		}
 	}
+	{
+		if s.SupportsXetUploadMode.Set {
+			e.FieldStart("supportsXetUploadMode")
+			s.SupportsXetUploadMode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIDatasetsNamespaceRepoPreuploadRevPostReq = [3]string{
+var jsonFieldsNameOfAPIDatasetsNamespaceRepoPreuploadRevPostReq = [4]string{
 	0: "files",
 	1: "gitAttributes",
 	2: "gitIgnore",
+	3: "supportsXetUploadMode",
 }
 
 // Decode decodes APIDatasetsNamespaceRepoPreuploadRevPostReq from json.
@@ -39338,6 +39364,16 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) erro
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"gitIgnore\"")
+			}
+		case "supportsXetUploadMode":
+			if err := func() error {
+				s.SupportsXetUploadMode.Reset()
+				if err := s.SupportsXetUploadMode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"supportsXetUploadMode\"")
 			}
 		default:
 			return d.Skip()
@@ -50295,1690 +50331,6 @@ func (s *APIJobsNamespaceLabelCountsGetOKItem) UnmarshalJSON(data []byte) error 
 }
 
 // Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoGetOK) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("author")
-		e.Str(s.Author)
-	}
-	{
-		e.FieldStart("downloads")
-		e.Float64(s.Downloads)
-	}
-	{
-		e.FieldStart("id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("isLikedByUser")
-		e.Bool(s.IsLikedByUser)
-	}
-	{
-		e.FieldStart("lastModified")
-		json.EncodeDateTime(e, s.LastModified)
-	}
-	{
-		e.FieldStart("likes")
-		e.Float64(s.Likes)
-	}
-	{
-		e.FieldStart("private")
-		e.Bool(s.Private)
-	}
-	{
-		e.FieldStart("repoType")
-		e.Str("kernel")
-	}
-	{
-		e.FieldStart("sha")
-		e.Str(s.Sha)
-	}
-	{
-		e.FieldStart("gated")
-		s.Gated.Encode(e)
-	}
-	{
-		if s.ResourceGroup.Set {
-			e.FieldStart("resourceGroup")
-			s.ResourceGroup.Encode(e)
-		}
-	}
-	{
-		if s.AuthorData.Set {
-			e.FieldStart("authorData")
-			s.AuthorData.Encode(e)
-		}
-	}
-	{
-		if s.Files != nil {
-			e.FieldStart("files")
-			e.ArrStart()
-			for _, elem := range s.Files {
-				e.Str(elem)
-			}
-			e.ArrEnd()
-		}
-	}
-	{
-		if s.SupportedDriverFamilies != nil {
-			e.FieldStart("supportedDriverFamilies")
-			e.ArrStart()
-			for _, elem := range s.SupportedDriverFamilies {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
-		}
-	}
-	{
-		if s.TrustedPublisher.Set {
-			e.FieldStart("trustedPublisher")
-			s.TrustedPublisher.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoGetOK = [15]string{
-	0:  "author",
-	1:  "downloads",
-	2:  "id",
-	3:  "isLikedByUser",
-	4:  "lastModified",
-	5:  "likes",
-	6:  "private",
-	7:  "repoType",
-	8:  "sha",
-	9:  "gated",
-	10: "resourceGroup",
-	11: "authorData",
-	12: "files",
-	13: "supportedDriverFamilies",
-	14: "trustedPublisher",
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOK from json.
-func (s *APIKernelsNamespaceRepoGetOK) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOK to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "author":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Author = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"author\"")
-			}
-		case "downloads":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Float64()
-				s.Downloads = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"downloads\"")
-			}
-		case "id":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
-			}
-		case "isLikedByUser":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsLikedByUser = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isLikedByUser\"")
-			}
-		case "lastModified":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.LastModified = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"lastModified\"")
-			}
-		case "likes":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Float64()
-				s.Likes = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"likes\"")
-			}
-		case "private":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.Private = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"private\"")
-			}
-		case "repoType":
-			requiredBitSet[0] |= 1 << 7
-			if err := func() error {
-				v, err := d.Str()
-				s.RepoType = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"repoType\"")
-			}
-		case "sha":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Sha = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"sha\"")
-			}
-		case "gated":
-			requiredBitSet[1] |= 1 << 1
-			if err := func() error {
-				if err := s.Gated.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"gated\"")
-			}
-		case "resourceGroup":
-			if err := func() error {
-				s.ResourceGroup.Reset()
-				if err := s.ResourceGroup.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"resourceGroup\"")
-			}
-		case "authorData":
-			if err := func() error {
-				s.AuthorData.Reset()
-				if err := s.AuthorData.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"authorData\"")
-			}
-		case "files":
-			if err := func() error {
-				s.Files = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
-						return err
-					}
-					s.Files = append(s.Files, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"files\"")
-			}
-		case "supportedDriverFamilies":
-			if err := func() error {
-				s.SupportedDriverFamilies = make([]APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem
-					if err := elem.Decode(d); err != nil {
-						return err
-					}
-					s.SupportedDriverFamilies = append(s.SupportedDriverFamilies, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"supportedDriverFamilies\"")
-			}
-		case "trustedPublisher":
-			if err := func() error {
-				s.TrustedPublisher.Reset()
-				if err := s.TrustedPublisher.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"trustedPublisher\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoGetOK")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11111111,
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoGetOK) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoGetOK[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData as json.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData:
-		s.APIKernelsNamespaceRepoGetOKAuthorData0.Encode(e)
-	case APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData:
-		s.APIKernelsNamespaceRepoGetOKAuthorData1.Encode(e)
-	}
-}
-
-func (s APIKernelsNamespaceRepoGetOKAuthorData) encodeFields(e *jx.Encoder) {
-	switch s.Type {
-	case APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData:
-		s.APIKernelsNamespaceRepoGetOKAuthorData0.encodeFields(e)
-	case APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData:
-		s.APIKernelsNamespaceRepoGetOKAuthorData1.encodeFields(e)
-	}
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData to nil")
-	}
-	// Sum type fields.
-	if typ := d.Next(); typ != jx.Object {
-		return errors.Errorf("unexpected json type %q", typ)
-	}
-
-	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			switch string(key) {
-			case "isPro":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.Bool {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "plan":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.String {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "primaryOrg":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.Object {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			}
-			return d.Skip()
-		})
-	}); err != nil {
-		return errors.Wrap(err, "capture")
-	}
-	if !found {
-		return errors.New("unable to detect sum type variant")
-	}
-	switch s.Type {
-	case APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoGetOKAuthorData0.Decode(d); err != nil {
-			return err
-		}
-	case APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoGetOKAuthorData1.Decode(d); err != nil {
-			return err
-		}
-	default:
-		return errors.Errorf("inferred invalid type: %s", s.Type)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("_id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		e.FieldStart("isHfAdmin")
-		e.Bool(s.IsHfAdmin)
-	}
-	{
-		e.FieldStart("isMod")
-		e.Bool(s.IsMod)
-	}
-	{
-		if s.FollowerCount.Set {
-			e.FieldStart("followerCount")
-			s.FollowerCount.Encode(e)
-		}
-	}
-	{
-		e.FieldStart("type")
-		e.Str("org")
-	}
-	{
-		if s.Plan.Set {
-			e.FieldStart("plan")
-			s.Plan.Encode(e)
-		}
-	}
-	{
-		if s.IsUserFollowing.Set {
-			e.FieldStart("isUserFollowing")
-			s.IsUserFollowing.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData0 = [11]string{
-	0:  "_id",
-	1:  "avatarUrl",
-	2:  "fullname",
-	3:  "name",
-	4:  "isHf",
-	5:  "isHfAdmin",
-	6:  "isMod",
-	7:  "followerCount",
-	8:  "type",
-	9:  "plan",
-	10: "isUserFollowing",
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData0 from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData0 to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "_id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"_id\"")
-			}
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isHfAdmin":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHfAdmin = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHfAdmin\"")
-			}
-		case "isMod":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsMod = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isMod\"")
-			}
-		case "followerCount":
-			if err := func() error {
-				s.FollowerCount.Reset()
-				if err := s.FollowerCount.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"followerCount\"")
-			}
-		case "type":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "plan":
-			if err := func() error {
-				s.Plan.Reset()
-				if err := s.Plan.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"plan\"")
-			}
-		case "isUserFollowing":
-			if err := func() error {
-				s.IsUserFollowing.Reset()
-				if err := s.IsUserFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isUserFollowing\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoGetOKAuthorData0")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b01111111,
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData0) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData0[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData0Plan as json.
-func (s APIKernelsNamespaceRepoGetOKAuthorData0Plan) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData0Plan from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0Plan) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData0Plan to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoGetOKAuthorData0Plan(v) {
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia
-	default:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0Plan(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("_id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		e.FieldStart("isHfAdmin")
-		e.Bool(s.IsHfAdmin)
-	}
-	{
-		e.FieldStart("isMod")
-		e.Bool(s.IsMod)
-	}
-	{
-		if s.FollowerCount.Set {
-			e.FieldStart("followerCount")
-			s.FollowerCount.Encode(e)
-		}
-	}
-	{
-		e.FieldStart("type")
-		e.Str("user")
-	}
-	{
-		e.FieldStart("isPro")
-		e.Bool(s.IsPro)
-	}
-	{
-		if s.IsUserFollowing.Set {
-			e.FieldStart("isUserFollowing")
-			s.IsUserFollowing.Encode(e)
-		}
-	}
-	{
-		if s.PrimaryOrg.Set {
-			e.FieldStart("primaryOrg")
-			s.PrimaryOrg.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1 = [12]string{
-	0:  "_id",
-	1:  "avatarUrl",
-	2:  "fullname",
-	3:  "name",
-	4:  "isHf",
-	5:  "isHfAdmin",
-	6:  "isMod",
-	7:  "followerCount",
-	8:  "type",
-	9:  "isPro",
-	10: "isUserFollowing",
-	11: "primaryOrg",
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1 from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData1 to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "_id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"_id\"")
-			}
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isHfAdmin":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHfAdmin = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHfAdmin\"")
-			}
-		case "isMod":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsMod = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isMod\"")
-			}
-		case "followerCount":
-			if err := func() error {
-				s.FollowerCount.Reset()
-				if err := s.FollowerCount.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"followerCount\"")
-			}
-		case "type":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "isPro":
-			requiredBitSet[1] |= 1 << 1
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsPro = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isPro\"")
-			}
-		case "isUserFollowing":
-			if err := func() error {
-				s.IsUserFollowing.Reset()
-				if err := s.IsUserFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isUserFollowing\"")
-			}
-		case "primaryOrg":
-			if err := func() error {
-				s.PrimaryOrg.Reset()
-				if err := s.PrimaryOrg.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"primaryOrg\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoGetOKAuthorData1")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b01111111,
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("type")
-		e.Str("org")
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		if s.IsFollowing.Set {
-			e.FieldStart("isFollowing")
-			s.IsFollowing.Encode(e)
-		}
-	}
-	{
-		if s.Plan.Set {
-			e.FieldStart("plan")
-			s.Plan.Encode(e)
-		}
-	}
-	{
-		if s.Details.Set {
-			e.FieldStart("details")
-			s.Details.Encode(e)
-		}
-	}
-	{
-		if s.HasPrivateMembersList.Set {
-			e.FieldStart("hasPrivateMembersList")
-			s.HasPrivateMembersList.Encode(e)
-		}
-	}
-	{
-		if s.UserRole.Set {
-			e.FieldStart("userRole")
-			s.UserRole.Encode(e)
-		}
-	}
-	{
-		if s.NumUsers.Set {
-			e.FieldStart("numUsers")
-			s.NumUsers.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg = [11]string{
-	0:  "avatarUrl",
-	1:  "fullname",
-	2:  "name",
-	3:  "type",
-	4:  "isHf",
-	5:  "isFollowing",
-	6:  "plan",
-	7:  "details",
-	8:  "hasPrivateMembersList",
-	9:  "userRole",
-	10: "numUsers",
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "type":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isFollowing":
-			if err := func() error {
-				s.IsFollowing.Reset()
-				if err := s.IsFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isFollowing\"")
-			}
-		case "plan":
-			if err := func() error {
-				s.Plan.Reset()
-				if err := s.Plan.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"plan\"")
-			}
-		case "details":
-			if err := func() error {
-				s.Details.Reset()
-				if err := s.Details.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"details\"")
-			}
-		case "hasPrivateMembersList":
-			if err := func() error {
-				s.HasPrivateMembersList.Reset()
-				if err := s.HasPrivateMembersList.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"hasPrivateMembersList\"")
-			}
-		case "userRole":
-			if err := func() error {
-				s.UserRole.Reset()
-				if err := s.UserRole.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"userRole\"")
-			}
-		case "numUsers":
-			if err := func() error {
-				s.NumUsers.Reset()
-				if err := s.NumUsers.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"numUsers\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b00011111,
-		0b00000000,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan as json.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan(v) {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia
-	default:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole as json.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole from json.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole(v) {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess
-	default:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKGated as json.
-func (s APIKernelsNamespaceRepoGetOKGated) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case BoolAPIKernelsNamespaceRepoGetOKGated:
-		e.Bool(s.Bool)
-	case APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated:
-		s.APIKernelsNamespaceRepoGetOKGated1.Encode(e)
-	}
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKGated from json.
-func (s *APIKernelsNamespaceRepoGetOKGated) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKGated to nil")
-	}
-	// Sum type type_discriminator.
-	switch t := d.Next(); t {
-	case jx.Bool:
-		v, err := d.Bool()
-		s.Bool = bool(v)
-		if err != nil {
-			return err
-		}
-		s.Type = BoolAPIKernelsNamespaceRepoGetOKGated
-	case jx.String:
-		if err := s.APIKernelsNamespaceRepoGetOKGated1.Decode(d); err != nil {
-			return err
-		}
-		s.Type = APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated
-	default:
-		return errors.Errorf("unexpected json type %q", t)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKGated) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKGated) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKGated1 as json.
-func (s APIKernelsNamespaceRepoGetOKGated1) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKGated1 from json.
-func (s *APIKernelsNamespaceRepoGetOKGated1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKGated1 to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoGetOKGated1(v) {
-	case APIKernelsNamespaceRepoGetOKGated1Auto:
-		*s = APIKernelsNamespaceRepoGetOKGated1Auto
-	case APIKernelsNamespaceRepoGetOKGated1Manual:
-		*s = APIKernelsNamespaceRepoGetOKGated1Manual
-	default:
-		*s = APIKernelsNamespaceRepoGetOKGated1(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKGated1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKGated1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		if s.NumUsers.Set {
-			e.FieldStart("numUsers")
-			s.NumUsers.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKResourceGroup = [3]string{
-	0: "id",
-	1: "name",
-	2: "numUsers",
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKResourceGroup from json.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKResourceGroup to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "numUsers":
-			if err := func() error {
-				s.NumUsers.Reset()
-				if err := s.NumUsers.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"numUsers\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoGetOKResourceGroup")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKResourceGroup) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoGetOKResourceGroup[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem as json.
-func (s APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem from json.
-func (s *APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem(v) {
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu
-	default:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
 func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -52149,8 +50501,10 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) enco
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -52186,11 +50540,9 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Deco
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -52219,7 +50571,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Deco
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -52436,8 +50788,10 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) encodeFields(
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -52473,11 +50827,9 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -52506,7 +50858,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -52687,8 +51039,10 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) encodeFields(
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		if s.Filename.Set {
@@ -52726,11 +51080,9 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -52757,7 +51109,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -52954,1690 +51306,6 @@ func (s APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("author")
-		e.Str(s.Author)
-	}
-	{
-		e.FieldStart("downloads")
-		e.Float64(s.Downloads)
-	}
-	{
-		e.FieldStart("id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("isLikedByUser")
-		e.Bool(s.IsLikedByUser)
-	}
-	{
-		e.FieldStart("lastModified")
-		json.EncodeDateTime(e, s.LastModified)
-	}
-	{
-		e.FieldStart("likes")
-		e.Float64(s.Likes)
-	}
-	{
-		e.FieldStart("private")
-		e.Bool(s.Private)
-	}
-	{
-		e.FieldStart("repoType")
-		e.Str("kernel")
-	}
-	{
-		e.FieldStart("sha")
-		e.Str(s.Sha)
-	}
-	{
-		e.FieldStart("gated")
-		s.Gated.Encode(e)
-	}
-	{
-		if s.ResourceGroup.Set {
-			e.FieldStart("resourceGroup")
-			s.ResourceGroup.Encode(e)
-		}
-	}
-	{
-		if s.AuthorData.Set {
-			e.FieldStart("authorData")
-			s.AuthorData.Encode(e)
-		}
-	}
-	{
-		if s.Files != nil {
-			e.FieldStart("files")
-			e.ArrStart()
-			for _, elem := range s.Files {
-				e.Str(elem)
-			}
-			e.ArrEnd()
-		}
-	}
-	{
-		if s.SupportedDriverFamilies != nil {
-			e.FieldStart("supportedDriverFamilies")
-			e.ArrStart()
-			for _, elem := range s.SupportedDriverFamilies {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
-		}
-	}
-	{
-		if s.TrustedPublisher.Set {
-			e.FieldStart("trustedPublisher")
-			s.TrustedPublisher.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOK = [15]string{
-	0:  "author",
-	1:  "downloads",
-	2:  "id",
-	3:  "isLikedByUser",
-	4:  "lastModified",
-	5:  "likes",
-	6:  "private",
-	7:  "repoType",
-	8:  "sha",
-	9:  "gated",
-	10: "resourceGroup",
-	11: "authorData",
-	12: "files",
-	13: "supportedDriverFamilies",
-	14: "trustedPublisher",
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOK from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOK to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "author":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Author = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"author\"")
-			}
-		case "downloads":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Float64()
-				s.Downloads = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"downloads\"")
-			}
-		case "id":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
-			}
-		case "isLikedByUser":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsLikedByUser = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isLikedByUser\"")
-			}
-		case "lastModified":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.LastModified = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"lastModified\"")
-			}
-		case "likes":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Float64()
-				s.Likes = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"likes\"")
-			}
-		case "private":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.Private = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"private\"")
-			}
-		case "repoType":
-			requiredBitSet[0] |= 1 << 7
-			if err := func() error {
-				v, err := d.Str()
-				s.RepoType = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"repoType\"")
-			}
-		case "sha":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Sha = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"sha\"")
-			}
-		case "gated":
-			requiredBitSet[1] |= 1 << 1
-			if err := func() error {
-				if err := s.Gated.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"gated\"")
-			}
-		case "resourceGroup":
-			if err := func() error {
-				s.ResourceGroup.Reset()
-				if err := s.ResourceGroup.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"resourceGroup\"")
-			}
-		case "authorData":
-			if err := func() error {
-				s.AuthorData.Reset()
-				if err := s.AuthorData.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"authorData\"")
-			}
-		case "files":
-			if err := func() error {
-				s.Files = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
-						return err
-					}
-					s.Files = append(s.Files, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"files\"")
-			}
-		case "supportedDriverFamilies":
-			if err := func() error {
-				s.SupportedDriverFamilies = make([]APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem
-					if err := elem.Decode(d); err != nil {
-						return err
-					}
-					s.SupportedDriverFamilies = append(s.SupportedDriverFamilies, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"supportedDriverFamilies\"")
-			}
-		case "trustedPublisher":
-			if err := func() error {
-				s.TrustedPublisher.Reset()
-				if err := s.TrustedPublisher.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"trustedPublisher\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoRevisionRevGetOK")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11111111,
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOK) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOK[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.Encode(e)
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.Encode(e)
-	}
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) encodeFields(e *jx.Encoder) {
-	switch s.Type {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.encodeFields(e)
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.encodeFields(e)
-	}
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData to nil")
-	}
-	// Sum type fields.
-	if typ := d.Next(); typ != jx.Object {
-		return errors.Errorf("unexpected json type %q", typ)
-	}
-
-	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			switch string(key) {
-			case "isPro":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.Bool {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "plan":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.String {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			case "primaryOrg":
-				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != jx.Object {
-					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
-				}
-				match := APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			}
-			return d.Skip()
-		})
-	}); err != nil {
-		return errors.Wrap(err, "capture")
-	}
-	if !found {
-		return errors.New("unable to detect sum type variant")
-	}
-	switch s.Type {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.Decode(d); err != nil {
-			return err
-		}
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.Decode(d); err != nil {
-			return err
-		}
-	default:
-		return errors.Errorf("inferred invalid type: %s", s.Type)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("_id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		e.FieldStart("isHfAdmin")
-		e.Bool(s.IsHfAdmin)
-	}
-	{
-		e.FieldStart("isMod")
-		e.Bool(s.IsMod)
-	}
-	{
-		if s.FollowerCount.Set {
-			e.FieldStart("followerCount")
-			s.FollowerCount.Encode(e)
-		}
-	}
-	{
-		e.FieldStart("type")
-		e.Str("org")
-	}
-	{
-		if s.Plan.Set {
-			e.FieldStart("plan")
-			s.Plan.Encode(e)
-		}
-	}
-	{
-		if s.IsUserFollowing.Set {
-			e.FieldStart("isUserFollowing")
-			s.IsUserFollowing.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 = [11]string{
-	0:  "_id",
-	1:  "avatarUrl",
-	2:  "fullname",
-	3:  "name",
-	4:  "isHf",
-	5:  "isHfAdmin",
-	6:  "isMod",
-	7:  "followerCount",
-	8:  "type",
-	9:  "plan",
-	10: "isUserFollowing",
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "_id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"_id\"")
-			}
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isHfAdmin":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHfAdmin = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHfAdmin\"")
-			}
-		case "isMod":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsMod = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isMod\"")
-			}
-		case "followerCount":
-			if err := func() error {
-				s.FollowerCount.Reset()
-				if err := s.FollowerCount.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"followerCount\"")
-			}
-		case "type":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "plan":
-			if err := func() error {
-				s.Plan.Reset()
-				if err := s.Plan.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"plan\"")
-			}
-		case "isUserFollowing":
-			if err := func() error {
-				s.IsUserFollowing.Reset()
-				if err := s.IsUserFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isUserFollowing\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b01111111,
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan(v) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia
-	default:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("_id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		e.FieldStart("isHfAdmin")
-		e.Bool(s.IsHfAdmin)
-	}
-	{
-		e.FieldStart("isMod")
-		e.Bool(s.IsMod)
-	}
-	{
-		if s.FollowerCount.Set {
-			e.FieldStart("followerCount")
-			s.FollowerCount.Encode(e)
-		}
-	}
-	{
-		e.FieldStart("type")
-		e.Str("user")
-	}
-	{
-		e.FieldStart("isPro")
-		e.Bool(s.IsPro)
-	}
-	{
-		if s.IsUserFollowing.Set {
-			e.FieldStart("isUserFollowing")
-			s.IsUserFollowing.Encode(e)
-		}
-	}
-	{
-		if s.PrimaryOrg.Set {
-			e.FieldStart("primaryOrg")
-			s.PrimaryOrg.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 = [12]string{
-	0:  "_id",
-	1:  "avatarUrl",
-	2:  "fullname",
-	3:  "name",
-	4:  "isHf",
-	5:  "isHfAdmin",
-	6:  "isMod",
-	7:  "followerCount",
-	8:  "type",
-	9:  "isPro",
-	10: "isUserFollowing",
-	11: "primaryOrg",
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "_id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"_id\"")
-			}
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isHfAdmin":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHfAdmin = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHfAdmin\"")
-			}
-		case "isMod":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsMod = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isMod\"")
-			}
-		case "followerCount":
-			if err := func() error {
-				s.FollowerCount.Reset()
-				if err := s.FollowerCount.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"followerCount\"")
-			}
-		case "type":
-			requiredBitSet[1] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "isPro":
-			requiredBitSet[1] |= 1 << 1
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsPro = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isPro\"")
-			}
-		case "isUserFollowing":
-			if err := func() error {
-				s.IsUserFollowing.Reset()
-				if err := s.IsUserFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isUserFollowing\"")
-			}
-		case "primaryOrg":
-			if err := func() error {
-				s.PrimaryOrg.Reset()
-				if err := s.PrimaryOrg.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"primaryOrg\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b01111111,
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("avatarUrl")
-		e.Str(s.AvatarUrl)
-	}
-	{
-		e.FieldStart("fullname")
-		e.Str(s.Fullname)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("type")
-		e.Str("org")
-	}
-	{
-		e.FieldStart("isHf")
-		e.Bool(s.IsHf)
-	}
-	{
-		if s.IsFollowing.Set {
-			e.FieldStart("isFollowing")
-			s.IsFollowing.Encode(e)
-		}
-	}
-	{
-		if s.Plan.Set {
-			e.FieldStart("plan")
-			s.Plan.Encode(e)
-		}
-	}
-	{
-		if s.Details.Set {
-			e.FieldStart("details")
-			s.Details.Encode(e)
-		}
-	}
-	{
-		if s.HasPrivateMembersList.Set {
-			e.FieldStart("hasPrivateMembersList")
-			s.HasPrivateMembersList.Encode(e)
-		}
-	}
-	{
-		if s.UserRole.Set {
-			e.FieldStart("userRole")
-			s.UserRole.Encode(e)
-		}
-	}
-	{
-		if s.NumUsers.Set {
-			e.FieldStart("numUsers")
-			s.NumUsers.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg = [11]string{
-	0:  "avatarUrl",
-	1:  "fullname",
-	2:  "name",
-	3:  "type",
-	4:  "isHf",
-	5:  "isFollowing",
-	6:  "plan",
-	7:  "details",
-	8:  "hasPrivateMembersList",
-	9:  "userRole",
-	10: "numUsers",
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg to nil")
-	}
-	var requiredBitSet [2]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.AvatarUrl = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"avatarUrl\"")
-			}
-		case "fullname":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.Fullname = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fullname\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "type":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
-			}
-		case "isHf":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := d.Bool()
-				s.IsHf = bool(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isHf\"")
-			}
-		case "isFollowing":
-			if err := func() error {
-				s.IsFollowing.Reset()
-				if err := s.IsFollowing.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isFollowing\"")
-			}
-		case "plan":
-			if err := func() error {
-				s.Plan.Reset()
-				if err := s.Plan.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"plan\"")
-			}
-		case "details":
-			if err := func() error {
-				s.Details.Reset()
-				if err := s.Details.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"details\"")
-			}
-		case "hasPrivateMembersList":
-			if err := func() error {
-				s.HasPrivateMembersList.Reset()
-				if err := s.HasPrivateMembersList.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"hasPrivateMembersList\"")
-			}
-		case "userRole":
-			if err := func() error {
-				s.UserRole.Reset()
-				if err := s.UserRole.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"userRole\"")
-			}
-		case "numUsers":
-			if err := func() error {
-				s.NumUsers.Reset()
-				if err := s.NumUsers.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"numUsers\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b00011111,
-		0b00000000,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan(v) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia
-	default:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole(v) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess
-	default:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKGated as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated:
-		e.Bool(s.Bool)
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated:
-		s.APIKernelsNamespaceRepoRevisionRevGetOKGated1.Encode(e)
-	}
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKGated from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKGated to nil")
-	}
-	// Sum type type_discriminator.
-	switch t := d.Next(); t {
-	case jx.Bool:
-		v, err := d.Bool()
-		s.Bool = bool(v)
-		if err != nil {
-			return err
-		}
-		s.Type = BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated
-	case jx.String:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKGated1.Decode(d); err != nil {
-			return err
-		}
-		s.Type = APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated
-	default:
-		return errors.Errorf("unexpected json type %q", t)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKGated1 as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated1) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKGated1 from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKGated1 to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoRevisionRevGetOKGated1(v) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual
-	default:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("id")
-		e.Str(s.ID)
-	}
-	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		if s.NumUsers.Set {
-			e.FieldStart("numUsers")
-			s.NumUsers.Encode(e)
-		}
-	}
-}
-
-var jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup = [3]string{
-	0: "id",
-	1: "name",
-	2: "numUsers",
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "id":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
-			}
-		case "name":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
-			}
-		case "numUsers":
-			if err := func() error {
-				s.NumUsers.Reset()
-				if err := s.NumUsers.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"numUsers\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) {
-					name = jsonFieldsNameOfAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem as json.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem from json.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem(v) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu
-	default:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -55938,8 +52606,10 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) encod
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -55975,11 +52645,9 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Decod
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -56008,7 +52676,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Decod
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -56225,8 +52893,10 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) encodeFields(e
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -56262,11 +52932,9 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -56295,7 +52963,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -56476,8 +53144,10 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) encodeFields(e
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		if s.Filename.Set {
@@ -56515,11 +53185,9 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -56546,7 +53214,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -61637,13 +58305,20 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) encodeFields(e *jx.E
 			s.Oid.Encode(e)
 		}
 	}
+	{
+		if s.XetHash.Set {
+			e.FieldStart("xetHash")
+			s.XetHash.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPreuploadRevPostOKFilesItem = [4]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPreuploadRevPostOKFilesItem = [5]string{
 	0: "path",
 	1: "uploadMode",
 	2: "shouldIgnore",
 	3: "oid",
+	4: "xetHash",
 }
 
 // Decode decodes APIModelsNamespaceRepoPreuploadRevPostOKFilesItem from json.
@@ -61698,6 +58373,16 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) Decode(d *jx.Decoder
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oid\"")
+			}
+		case "xetHash":
+			if err := func() error {
+				s.XetHash.Reset()
+				if err := s.XetHash.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
@@ -61775,6 +58460,8 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Decode(d *
 		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs
 	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 	default:
 		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode(v)
 	}
@@ -61824,12 +58511,19 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostReq) encodeFields(e *jx.Encoder) 
 			s.GitIgnore.Encode(e)
 		}
 	}
+	{
+		if s.SupportsXetUploadMode.Set {
+			e.FieldStart("supportsXetUploadMode")
+			s.SupportsXetUploadMode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIModelsNamespaceRepoPreuploadRevPostReq = [3]string{
+var jsonFieldsNameOfAPIModelsNamespaceRepoPreuploadRevPostReq = [4]string{
 	0: "files",
 	1: "gitAttributes",
 	2: "gitIgnore",
+	3: "supportsXetUploadMode",
 }
 
 // Decode decodes APIModelsNamespaceRepoPreuploadRevPostReq from json.
@@ -61878,6 +58572,16 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) error 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"gitIgnore\"")
+			}
+		case "supportsXetUploadMode":
+			if err := func() error {
+				s.SupportsXetUploadMode.Reset()
+				if err := s.SupportsXetUploadMode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"supportsXetUploadMode\"")
 			}
 		default:
 			return d.Skip()
@@ -72319,6 +69023,8 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) Decode(d *jx.Decoder) 
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsResourceGroups
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProvidersKeysAdd:
@@ -104414,6 +101120,198 @@ func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) UnmarshalJSON(dat
 }
 
 // Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("requiresApproval")
+		e.Bool(s.RequiresApproval)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostOK = [1]string{
+	0: "requiresApproval",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsPostOK from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsPostOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "requiresApproval":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.RequiresApproval = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresApproval\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsPostOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostOK) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("requiresApproval")
+		e.Bool(s.RequiresApproval)
+	}
+}
+
+var jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostReq = [1]string{
+	0: "requiresApproval",
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsPostReq from json.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIOrganizationsNameSettingsOAuthAppsPostReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "requiresApproval":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.RequiresApproval = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requiresApproval\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIOrganizationsNameSettingsOAuthAppsPostReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostReq) {
+					name = jsonFieldsNameOfAPIOrganizationsNameSettingsOAuthAppsPostReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *APIOrganizationsNameSettingsRepositoriesGetOKItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -105814,6 +102712,8 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite
 	default:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem(v)
 	}
@@ -152663,8 +149563,10 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) encod
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -152700,11 +149602,9 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Decod
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -152733,7 +149633,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Decod
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -152950,8 +149850,10 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) encodeFields(e
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("error")
@@ -152987,11 +149889,9 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -153020,7 +149920,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -153201,8 +150101,10 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) encodeFields(e
 		e.Str(s.XetHash)
 	}
 	{
-		e.FieldStart("sha256")
-		e.Str(s.SHA256)
+		if s.SHA256.Set {
+			e.FieldStart("sha256")
+			s.SHA256.Encode(e)
+		}
 	}
 	{
 		if s.Filename.Set {
@@ -153240,11 +150142,9 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		case "sha256":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.SHA256 = string(v)
-				if err != nil {
+				s.SHA256.Reset()
+				if err := s.SHA256.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -153271,7 +150171,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -158362,13 +155262,20 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) encodeFields(e *jx.E
 			s.Oid.Encode(e)
 		}
 	}
+	{
+		if s.XetHash.Set {
+			e.FieldStart("xetHash")
+			s.XetHash.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPreuploadRevPostOKFilesItem = [4]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPreuploadRevPostOKFilesItem = [5]string{
 	0: "path",
 	1: "uploadMode",
 	2: "shouldIgnore",
 	3: "oid",
+	4: "xetHash",
 }
 
 // Decode decodes APISpacesNamespaceRepoPreuploadRevPostOKFilesItem from json.
@@ -158423,6 +155330,16 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) Decode(d *jx.Decoder
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oid\"")
+			}
+		case "xetHash":
+			if err := func() error {
+				s.XetHash.Reset()
+				if err := s.XetHash.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"xetHash\"")
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
@@ -158500,6 +155417,8 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Decode(d *
 		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs
 	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 	default:
 		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode(v)
 	}
@@ -158549,12 +155468,19 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostReq) encodeFields(e *jx.Encoder) 
 			s.GitIgnore.Encode(e)
 		}
 	}
+	{
+		if s.SupportsXetUploadMode.Set {
+			e.FieldStart("supportsXetUploadMode")
+			s.SupportsXetUploadMode.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPISpacesNamespaceRepoPreuploadRevPostReq = [3]string{
+var jsonFieldsNameOfAPISpacesNamespaceRepoPreuploadRevPostReq = [4]string{
 	0: "files",
 	1: "gitAttributes",
 	2: "gitIgnore",
+	3: "supportsXetUploadMode",
 }
 
 // Decode decodes APISpacesNamespaceRepoPreuploadRevPostReq from json.
@@ -158603,6 +155529,16 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostReq) Decode(d *jx.Decoder) error 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"gitIgnore\"")
+			}
+		case "supportsXetUploadMode":
+			if err := func() error {
+				s.SupportsXetUploadMode.Reset()
+				if err := s.SupportsXetUploadMode.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"supportsXetUploadMode\"")
 			}
 		default:
 			return d.Skip()
@@ -195852,246 +192788,6 @@ func (s *OptAPIJobsHardwareGetOKItemAvailability) UnmarshalJSON(data []byte) err
 	return s.Decode(d)
 }
 
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData as json.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKAuthorData to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKAuthorData) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData0Plan as json.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData0Plan from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg as json.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan as json.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole as json.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoGetOKResourceGroup as json.
-func (o OptAPIKernelsNamespaceRepoGetOKResourceGroup) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoGetOKResourceGroup from json.
-func (o *OptAPIKernelsNamespaceRepoGetOKResourceGroup) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoGetOKResourceGroup to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoGetOKResourceGroup) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoGetOKResourceGroup) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoGetOKResourceGroup{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes APIKernelsNamespaceRepoLfsFilesDuplicatePostReq as json.
 func (o OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -196126,246 +192822,6 @@ func (s OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) MarshalJSON() ([]byt
 func (s *OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup as json.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup from json.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -199406,6 +195862,46 @@ func (s OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) MarshalJSO
 func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIOrganizationsNameSettingsOAuthAppsPostReq as json.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsPostReq) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIOrganizationsNameSettingsOAuthAppsPostReq from json.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsPostReq) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIOrganizationsNameSettingsOAuthAppsPostReq to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIOrganizationsNameSettingsOAuthAppsPostReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsPostReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIOrganizationsNameSettingsOAuthAppsPostReq{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

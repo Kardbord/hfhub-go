@@ -294,7 +294,6 @@ type APIDatasetsNamespaceRepoLfsFilesDuplicatePostParams struct {
 type APIDatasetsNamespaceRepoLfsFilesGetParams struct {
 	Namespace string
 	Repo      string
-	Cursor    OptString                                       `json:",omitempty,omitzero"`
 	Direction OptAPIDatasetsNamespaceRepoLfsFilesGetDirection `json:",omitempty,omitzero"`
 	Limit     OptInt                                          `json:",omitempty,omitzero"`
 	Sort      OptAPIDatasetsNamespaceRepoLfsFilesGetSort      `json:",omitempty,omitzero"`
@@ -408,27 +407,29 @@ type APIDocsSearchGetParams struct {
 
 // APIInferenceEndpointsNamespaceAuthCheckPermsPostParams is parameters of POST /api/inference-endpoints/{namespace}/auth-check/{perms} operation.
 type APIInferenceEndpointsNamespaceAuthCheckPermsPostParams struct {
-	Namespace       string
-	Perms           APIInferenceEndpointsNamespaceAuthCheckPermsPostPerms
-	Own             OptString `json:",omitempty,omitzero"`
-	IsCreator       OptString `json:",omitempty,omitzero"`
-	CreatorID       OptString `json:",omitempty,omitzero"`
-	IncurCost       OptString `json:",omitempty,omitzero"`
-	ResourceGroupID OptString `json:",omitempty,omitzero"`
-	RepoID          OptString `json:",omitempty,omitzero"`
+	Namespace             string
+	Perms                 APIInferenceEndpointsNamespaceAuthCheckPermsPostPerms
+	Own                   OptString `json:",omitempty,omitzero"`
+	IsCreator             OptString `json:",omitempty,omitzero"`
+	CreatorID             OptString `json:",omitempty,omitzero"`
+	IncurCost             OptString `json:",omitempty,omitzero"`
+	ResourceGroupID       OptString `json:",omitempty,omitzero"`
+	BilledResourceGroupID OptString `json:",omitempty,omitzero"`
+	RepoID                OptString `json:",omitempty,omitzero"`
 }
 
 // APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostParams is parameters of POST /api/inference-endpoints/{namespace}/{endpoint}/auth-check/{perms} operation.
 type APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostParams struct {
-	Namespace       string
-	Endpoint        string
-	Perms           APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostPerms
-	Own             OptString `json:",omitempty,omitzero"`
-	IsCreator       OptString `json:",omitempty,omitzero"`
-	CreatorID       OptString `json:",omitempty,omitzero"`
-	IncurCost       OptString `json:",omitempty,omitzero"`
-	ResourceGroupID OptString `json:",omitempty,omitzero"`
-	RepoID          OptString `json:",omitempty,omitzero"`
+	Namespace             string
+	Endpoint              string
+	Perms                 APIInferenceEndpointsNamespaceEndpointAuthCheckPermsPostPerms
+	Own                   OptString `json:",omitempty,omitzero"`
+	IsCreator             OptString `json:",omitempty,omitzero"`
+	CreatorID             OptString `json:",omitempty,omitzero"`
+	IncurCost             OptString `json:",omitempty,omitzero"`
+	ResourceGroupID       OptString `json:",omitempty,omitzero"`
+	BilledResourceGroupID OptString `json:",omitempty,omitzero"`
+	RepoID                OptString `json:",omitempty,omitzero"`
 }
 
 // APIJobsHardwareGetParams is parameters of GET /api/jobs/hardware operation.
@@ -459,23 +460,10 @@ type APIJobsNamespaceLabelCountsGetParams struct {
 	Namespace string
 }
 
-// APIKernelsNamespaceRepoGetParams is parameters of GET /api/kernels/{namespace}/{repo} operation.
-type APIKernelsNamespaceRepoGetParams struct {
-	Namespace string
-	Repo      string
-}
-
 // APIKernelsNamespaceRepoLfsFilesDuplicatePostParams is parameters of POST /api/kernels/{namespace}/{repo}/lfs-files/duplicate operation.
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostParams struct {
 	Namespace string
 	Repo      string
-}
-
-// APIKernelsNamespaceRepoRevisionRevGetParams is parameters of GET /api/kernels/{namespace}/{repo}/revision/{rev} operation.
-type APIKernelsNamespaceRepoRevisionRevGetParams struct {
-	Namespace string
-	Repo      string
-	Rev       string
 }
 
 // APIKernelsNamespaceRepoScanGetParams is parameters of GET /api/kernels/{namespace}/{repo}/scan operation.
@@ -534,7 +522,6 @@ type APIModelsNamespaceRepoLfsFilesDuplicatePostParams struct {
 type APIModelsNamespaceRepoLfsFilesGetParams struct {
 	Namespace string
 	Repo      string
-	Cursor    OptString                                     `json:",omitempty,omitzero"`
 	Direction OptAPIModelsNamespaceRepoLfsFilesGetDirection `json:",omitempty,omitzero"`
 	Limit     OptInt                                        `json:",omitempty,omitzero"`
 	Sort      OptAPIModelsNamespaceRepoLfsFilesGetSort      `json:",omitempty,omitzero"`
@@ -965,6 +952,11 @@ type APIOrganizationsNameSettingsOAuthAppsGetParams struct {
 	Limit  OptInt    `json:",omitempty,omitzero"`
 }
 
+// APIOrganizationsNameSettingsOAuthAppsPostParams is parameters of POST /api/organizations/{name}/settings/oauth-apps operation.
+type APIOrganizationsNameSettingsOAuthAppsPostParams struct {
+	Name string
+}
+
 // APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams is parameters of GET /api/organizations/{name}/settings/publisher/analytics/export operation.
 type APIOrganizationsNameSettingsPublisherAnalyticsExportGetParams struct {
 	Name       string
@@ -1276,7 +1268,6 @@ type APISpacesNamespaceRepoLfsFilesDuplicatePostParams struct {
 type APISpacesNamespaceRepoLfsFilesGetParams struct {
 	Namespace string
 	Repo      string
-	Cursor    OptString                                     `json:",omitempty,omitzero"`
 	Direction OptAPISpacesNamespaceRepoLfsFilesGetDirection `json:",omitempty,omitzero"`
 	Limit     OptInt                                        `json:",omitempty,omitzero"`
 	Sort      OptAPISpacesNamespaceRepoLfsFilesGetSort      `json:",omitempty,omitzero"`

@@ -365,7 +365,7 @@ type Invoker interface {
 	// 	  "value": {
 	// 	    "summary": "string (REQUIRED)",
 	// 	    "description": "string (OPTIONAL - defaults to empty string)",
-	// 	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  }
 	// 	}
 	// 	{
@@ -399,7 +399,7 @@ type Invoker interface {
 	// 	{
 	// 	  "summary": "string (REQUIRED)",
 	// 	  "description": "string (OPTIONAL - defaults to empty string)",
-	// 	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  "files": [
 	// 	    {
 	// 	      "path": "string (REQUIRED)",
@@ -610,12 +610,6 @@ type Invoker interface {
 	//
 	// GET /api/jobs/{namespace}/label-counts
 	APIJobsNamespaceLabelCountsGet(ctx context.Context, params APIJobsNamespaceLabelCountsGetParams, options ...RequestOption) ([]APIJobsNamespaceLabelCountsGetOKItem, error)
-	// APIKernelsNamespaceRepoGet invokes GET /api/kernels/{namespace}/{repo} operation.
-	//
-	// Get kernel.
-	//
-	// GET /api/kernels/{namespace}/{repo}
-	APIKernelsNamespaceRepoGet(ctx context.Context, params APIKernelsNamespaceRepoGetParams, options ...RequestOption) (*APIKernelsNamespaceRepoGetOK, error)
 	// APIKernelsNamespaceRepoLfsFilesDuplicatePost invokes POST /api/kernels/{namespace}/{repo}/lfs-files/duplicate operation.
 	//
 	// Duplicate xet-stored files from this repo (source) into another repo (target) by xet hash, without
@@ -623,12 +617,6 @@ type Invoker interface {
 	//
 	// POST /api/kernels/{namespace}/{repo}/lfs-files/duplicate
 	APIKernelsNamespaceRepoLfsFilesDuplicatePost(ctx context.Context, request OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq, params APIKernelsNamespaceRepoLfsFilesDuplicatePostParams, options ...RequestOption) (APIKernelsNamespaceRepoLfsFilesDuplicatePostRes, error)
-	// APIKernelsNamespaceRepoRevisionRevGet invokes GET /api/kernels/{namespace}/{repo}/revision/{rev} operation.
-	//
-	// Get kernel.
-	//
-	// GET /api/kernels/{namespace}/{repo}/revision/{rev}
-	APIKernelsNamespaceRepoRevisionRevGet(ctx context.Context, params APIKernelsNamespaceRepoRevisionRevGetParams, options ...RequestOption) (*APIKernelsNamespaceRepoRevisionRevGetOK, error)
 	// APIKernelsNamespaceRepoScanGet invokes GET /api/kernels/{namespace}/{repo}/scan operation.
 	//
 	// Get the security status of a repo.
@@ -647,7 +635,7 @@ type Invoker interface {
 	// 	  "value": {
 	// 	    "summary": "string (REQUIRED)",
 	// 	    "description": "string (OPTIONAL - defaults to empty string)",
-	// 	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  }
 	// 	}
 	// 	{
@@ -681,7 +669,7 @@ type Invoker interface {
 	// 	{
 	// 	  "summary": "string (REQUIRED)",
 	// 	  "description": "string (OPTIONAL - defaults to empty string)",
-	// 	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  "files": [
 	// 	    {
 	// 	      "path": "string (REQUIRED)",
@@ -1186,6 +1174,15 @@ type Invoker interface {
 	//
 	// GET /api/organizations/{name}/settings/oauth-apps
 	APIOrganizationsNameSettingsOAuthAppsGet(ctx context.Context, params APIOrganizationsNameSettingsOAuthAppsGetParams, options ...RequestOption) (*APIOrganizationsNameSettingsOAuthAppsGetOKHeaders, error)
+	// APIOrganizationsNameSettingsOAuthAppsPost invokes POST /api/organizations/{name}/settings/oauth-apps operation.
+	//
+	// Turn admin approval of third-party OAuth apps on or off. While it's on, OAuth tokens only get a
+	// member's rights in the organization for apps an admin has approved. Third-party means any app not
+	// made by Hugging Face and not owned by or bound to the organization. That includes the apps of the
+	// organization's own Spaces, because any member who can write to a Space can enable OAuth on it.
+	//
+	// POST /api/organizations/{name}/settings/oauth-apps
+	APIOrganizationsNameSettingsOAuthAppsPost(ctx context.Context, request OptAPIOrganizationsNameSettingsOAuthAppsPostReq, params APIOrganizationsNameSettingsOAuthAppsPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsOAuthAppsPostOK, error)
 	// APIOrganizationsNameSettingsPublisherAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/analytics/export operation.
 	//
 	// Download the daily download counts of the organization's models and datasets as a CSV file, with the
@@ -1482,7 +1479,7 @@ type Invoker interface {
 	// 	  "value": {
 	// 	    "summary": "string (REQUIRED)",
 	// 	    "description": "string (OPTIONAL - defaults to empty string)",
-	// 	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  }
 	// 	}
 	// 	{
@@ -1516,7 +1513,7 @@ type Invoker interface {
 	// 	{
 	// 	  "summary": "string (REQUIRED)",
 	// 	  "description": "string (OPTIONAL - defaults to empty string)",
-	// 	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+	// 	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 	// 	  "files": [
 	// 	    {
 	// 	      "path": "string (REQUIRED)",
@@ -7688,7 +7685,7 @@ func (c *Client) sendAPIDailyPapersGet(ctx context.Context, params APIDailyPaper
 //	  "value": {
 //	    "summary": "string (REQUIRED)",
 //	    "description": "string (OPTIONAL - defaults to empty string)",
-//	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  }
 //	}
 //	{
@@ -7722,7 +7719,7 @@ func (c *Client) sendAPIDailyPapersGet(ctx context.Context, params APIDailyPaper
 //	{
 //	  "summary": "string (REQUIRED)",
 //	  "description": "string (OPTIONAL - defaults to empty string)",
-//	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  "files": [
 //	    {
 //	      "path": "string (REQUIRED)",
@@ -9020,23 +9017,6 @@ func (c *Client) sendAPIDatasetsNamespaceRepoLfsFilesGet(ctx context.Context, pa
 	uri.AddPathParts(u, pathParts[:]...)
 
 	q := uri.NewQueryEncoder()
-	{
-		// Encode "cursor" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "cursor",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Cursor.Get(); ok {
-				return e.EncodeValue(conv.StringToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
 	{
 		// Encode "direction" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
@@ -11900,6 +11880,23 @@ func (c *Client) sendAPIInferenceEndpointsNamespaceAuthCheckPermsPost(ctx contex
 		}
 	}
 	{
+		// Encode "billed_resource_group_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "billed_resource_group_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.BilledResourceGroupID.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
 		// Encode "repo_id" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
 			Name:    "repo_id",
@@ -12155,6 +12152,23 @@ func (c *Client) sendAPIInferenceEndpointsNamespaceEndpointAuthCheckPermsPost(ct
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.ResourceGroupID.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "billed_resource_group_id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "billed_resource_group_id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.BilledResourceGroupID.Get(); ok {
 				return e.EncodeValue(conv.StringToString(val))
 			}
 			return nil
@@ -12918,145 +12932,6 @@ func (c *Client) sendAPIJobsNamespaceLabelCountsGet(ctx context.Context, params 
 	return result, nil
 }
 
-// APIKernelsNamespaceRepoGet invokes GET /api/kernels/{namespace}/{repo} operation.
-//
-// Get kernel.
-//
-// GET /api/kernels/{namespace}/{repo}
-func (c *Client) APIKernelsNamespaceRepoGet(ctx context.Context, params APIKernelsNamespaceRepoGetParams, options ...RequestOption) (*APIKernelsNamespaceRepoGetOK, error) {
-	res, err := c.sendAPIKernelsNamespaceRepoGet(ctx, params, options...)
-	return res, err
-}
-
-func (c *Client) sendAPIKernelsNamespaceRepoGet(ctx context.Context, params APIKernelsNamespaceRepoGetParams, requestOptions ...RequestOption) (res *APIKernelsNamespaceRepoGetOK, err error) {
-
-	var reqCfg requestConfig
-	reqCfg.setDefaults(c.baseClient)
-	for _, o := range requestOptions {
-		o(&reqCfg)
-	}
-
-	u := c.serverURL
-	if override := reqCfg.ServerURL; override != nil {
-		u = override
-	}
-	u = uri.Clone(u)
-	var pathParts [4]string
-	pathParts[0] = "/api/kernels/"
-	{
-		// Encode "namespace" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "namespace",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.Namespace))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/"
-	{
-		// Encode "repo" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "repo",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.Repo))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	{
-		type bitset = [1]uint8
-		var satisfied bitset
-		{
-
-			switch err := c.securityBearerAuth(ctx, APIKernelsNamespaceRepoGetOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 0
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"BearerAuth\"")
-			}
-		}
-
-		if ok := func() bool {
-		nextRequirement:
-			for _, requirement := range []bitset{
-				{0b00000001},
-			} {
-				for i, mask := range requirement {
-					if satisfied[i]&mask != mask {
-						continue nextRequirement
-					}
-				}
-				return true
-			}
-			return false
-		}(); !ok {
-			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
-		}
-	}
-
-	if err := c.onRequest(ctx, r); err != nil {
-		return res, errors.Wrap(err, "client edit request")
-	}
-
-	if err := reqCfg.onRequest(r); err != nil {
-		return res, errors.Wrap(err, "edit request")
-	}
-
-	resp, err := reqCfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	if err := c.onResponse(ctx, resp); err != nil {
-		return res, errors.Wrap(err, "client edit response")
-	}
-
-	if err := reqCfg.onResponse(resp); err != nil {
-		return res, errors.Wrap(err, "edit response")
-	}
-
-	result, err := decodeAPIKernelsNamespaceRepoGetResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
 // APIKernelsNamespaceRepoLfsFilesDuplicatePost invokes POST /api/kernels/{namespace}/{repo}/lfs-files/duplicate operation.
 //
 // Duplicate xet-stored files from this repo (source) into another repo (target) by xet hash, without
@@ -13217,164 +13092,6 @@ func (c *Client) sendAPIKernelsNamespaceRepoLfsFilesDuplicatePost(ctx context.Co
 	return result, nil
 }
 
-// APIKernelsNamespaceRepoRevisionRevGet invokes GET /api/kernels/{namespace}/{repo}/revision/{rev} operation.
-//
-// Get kernel.
-//
-// GET /api/kernels/{namespace}/{repo}/revision/{rev}
-func (c *Client) APIKernelsNamespaceRepoRevisionRevGet(ctx context.Context, params APIKernelsNamespaceRepoRevisionRevGetParams, options ...RequestOption) (*APIKernelsNamespaceRepoRevisionRevGetOK, error) {
-	res, err := c.sendAPIKernelsNamespaceRepoRevisionRevGet(ctx, params, options...)
-	return res, err
-}
-
-func (c *Client) sendAPIKernelsNamespaceRepoRevisionRevGet(ctx context.Context, params APIKernelsNamespaceRepoRevisionRevGetParams, requestOptions ...RequestOption) (res *APIKernelsNamespaceRepoRevisionRevGetOK, err error) {
-
-	var reqCfg requestConfig
-	reqCfg.setDefaults(c.baseClient)
-	for _, o := range requestOptions {
-		o(&reqCfg)
-	}
-
-	u := c.serverURL
-	if override := reqCfg.ServerURL; override != nil {
-		u = override
-	}
-	u = uri.Clone(u)
-	var pathParts [6]string
-	pathParts[0] = "/api/kernels/"
-	{
-		// Encode "namespace" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "namespace",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.Namespace))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/"
-	{
-		// Encode "repo" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "repo",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.Repo))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	pathParts[4] = "/revision/"
-	{
-		// Encode "rev" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "rev",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.StringToString(params.Rev))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[5] = encoded
-	}
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	{
-		type bitset = [1]uint8
-		var satisfied bitset
-		{
-
-			switch err := c.securityBearerAuth(ctx, APIKernelsNamespaceRepoRevisionRevGetOperation, r); {
-			case err == nil: // if NO error
-				satisfied[0] |= 1 << 0
-			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
-				// Skip this security.
-			default:
-				return res, errors.Wrap(err, "security \"BearerAuth\"")
-			}
-		}
-
-		if ok := func() bool {
-		nextRequirement:
-			for _, requirement := range []bitset{
-				{0b00000001},
-			} {
-				for i, mask := range requirement {
-					if satisfied[i]&mask != mask {
-						continue nextRequirement
-					}
-				}
-				return true
-			}
-			return false
-		}(); !ok {
-			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
-		}
-	}
-
-	if err := c.onRequest(ctx, r); err != nil {
-		return res, errors.Wrap(err, "client edit request")
-	}
-
-	if err := reqCfg.onRequest(r); err != nil {
-		return res, errors.Wrap(err, "edit request")
-	}
-
-	resp, err := reqCfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	if err := c.onResponse(ctx, resp); err != nil {
-		return res, errors.Wrap(err, "client edit response")
-	}
-
-	if err := reqCfg.onResponse(resp); err != nil {
-		return res, errors.Wrap(err, "edit response")
-	}
-
-	result, err := decodeAPIKernelsNamespaceRepoRevisionRevGetResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
 // APIKernelsNamespaceRepoScanGet invokes GET /api/kernels/{namespace}/{repo}/scan operation.
 //
 // Get the security status of a repo.
@@ -13527,7 +13244,7 @@ func (c *Client) sendAPIKernelsNamespaceRepoScanGet(ctx context.Context, params 
 //	  "value": {
 //	    "summary": "string (REQUIRED)",
 //	    "description": "string (OPTIONAL - defaults to empty string)",
-//	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  }
 //	}
 //	{
@@ -13561,7 +13278,7 @@ func (c *Client) sendAPIKernelsNamespaceRepoScanGet(ctx context.Context, params 
 //	{
 //	  "summary": "string (REQUIRED)",
 //	  "description": "string (OPTIONAL - defaults to empty string)",
-//	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  "files": [
 //	    {
 //	      "path": "string (REQUIRED)",
@@ -14665,23 +14382,6 @@ func (c *Client) sendAPIModelsNamespaceRepoLfsFilesGet(ctx context.Context, para
 	uri.AddPathParts(u, pathParts[:]...)
 
 	q := uri.NewQueryEncoder()
-	{
-		// Encode "cursor" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "cursor",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Cursor.Get(); ok {
-				return e.EncodeValue(conv.StringToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
 	{
 		// Encode "direction" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
@@ -24975,6 +24675,133 @@ func (c *Client) sendAPIOrganizationsNameSettingsOAuthAppsGet(ctx context.Contex
 	return result, nil
 }
 
+// APIOrganizationsNameSettingsOAuthAppsPost invokes POST /api/organizations/{name}/settings/oauth-apps operation.
+//
+// Turn admin approval of third-party OAuth apps on or off. While it's on, OAuth tokens only get a
+// member's rights in the organization for apps an admin has approved. Third-party means any app not
+// made by Hugging Face and not owned by or bound to the organization. That includes the apps of the
+// organization's own Spaces, because any member who can write to a Space can enable OAuth on it.
+//
+// POST /api/organizations/{name}/settings/oauth-apps
+func (c *Client) APIOrganizationsNameSettingsOAuthAppsPost(ctx context.Context, request OptAPIOrganizationsNameSettingsOAuthAppsPostReq, params APIOrganizationsNameSettingsOAuthAppsPostParams, options ...RequestOption) (*APIOrganizationsNameSettingsOAuthAppsPostOK, error) {
+	res, err := c.sendAPIOrganizationsNameSettingsOAuthAppsPost(ctx, request, params, options...)
+	return res, err
+}
+
+func (c *Client) sendAPIOrganizationsNameSettingsOAuthAppsPost(ctx context.Context, request OptAPIOrganizationsNameSettingsOAuthAppsPostReq, params APIOrganizationsNameSettingsOAuthAppsPostParams, requestOptions ...RequestOption) (res *APIOrganizationsNameSettingsOAuthAppsPostOK, err error) {
+
+	var reqCfg requestConfig
+	reqCfg.setDefaults(c.baseClient)
+	for _, o := range requestOptions {
+		o(&reqCfg)
+	}
+
+	u := c.serverURL
+	if override := reqCfg.ServerURL; override != nil {
+		u = override
+	}
+	u = uri.Clone(u)
+	var pathParts [3]string
+	pathParts[0] = "/api/organizations/"
+	{
+		// Encode "name" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "name",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.Name))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/settings/oauth-apps"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAPIOrganizationsNameSettingsOAuthAppsPostRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, APIOrganizationsNameSettingsOAuthAppsPostOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	if err := c.onRequest(ctx, r); err != nil {
+		return res, errors.Wrap(err, "client edit request")
+	}
+
+	if err := reqCfg.onRequest(r); err != nil {
+		return res, errors.Wrap(err, "edit request")
+	}
+
+	resp, err := reqCfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	if err := c.onResponse(ctx, resp); err != nil {
+		return res, errors.Wrap(err, "client edit response")
+	}
+
+	if err := reqCfg.onResponse(resp); err != nil {
+		return res, errors.Wrap(err, "edit response")
+	}
+
+	result, err := decodeAPIOrganizationsNameSettingsOAuthAppsPostResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // APIOrganizationsNameSettingsPublisherAnalyticsExportGet invokes GET /api/organizations/{name}/settings/publisher/analytics/export operation.
 //
 // Download the daily download counts of the organization's models and datasets as a CSV file, with the
@@ -32041,7 +31868,7 @@ func (c *Client) sendAPISpacesHardwareGet(ctx context.Context, requestOptions ..
 //	  "value": {
 //	    "summary": "string (REQUIRED)",
 //	    "description": "string (OPTIONAL - defaults to empty string)",
-//	    "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	    "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  }
 //	}
 //	{
@@ -32075,7 +31902,7 @@ func (c *Client) sendAPISpacesHardwareGet(ctx context.Context, requestOptions ..
 //	{
 //	  "summary": "string (REQUIRED)",
 //	  "description": "string (OPTIONAL - defaults to empty string)",
-//	  "parentCommit": "string (OPTIONAL - 40-character hex SHA)"
+//	  "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)"
 //	  "files": [
 //	    {
 //	      "path": "string (REQUIRED)",
@@ -33179,23 +33006,6 @@ func (c *Client) sendAPISpacesNamespaceRepoLfsFilesGet(ctx context.Context, para
 	uri.AddPathParts(u, pathParts[:]...)
 
 	q := uri.NewQueryEncoder()
-	{
-		// Encode "cursor" parameter.
-		cfg := uri.QueryParameterEncodingConfig{
-			Name:    "cursor",
-			Style:   uri.QueryStyleForm,
-			Explode: true,
-		}
-
-		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			if val, ok := params.Cursor.Get(); ok {
-				return e.EncodeValue(conv.StringToString(val))
-			}
-			return nil
-		}); err != nil {
-			return res, errors.Wrap(err, "encode query")
-		}
-	}
 	{
 		// Encode "direction" parameter.
 		cfg := uri.QueryParameterEncodingConfig{
