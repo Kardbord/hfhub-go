@@ -4607,20 +4607,27 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Validate() er
 		})
 	}
 	if err := func() error {
-		if err := (validate.String{
-			MinLength:     64,
-			MinLengthSet:  true,
-			MaxLength:     64,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-fA-F]{64}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.SHA256)); err != nil {
-			return errors.Wrap(err, "string")
+		if value, ok := s.SHA256.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     64,
+					MinLengthSet:  true,
+					MaxLength:     64,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^[0-9a-fA-F]{64}$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -8961,20 +8968,27 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Validate() e
 		})
 	}
 	if err := func() error {
-		if err := (validate.String{
-			MinLength:     64,
-			MinLengthSet:  true,
-			MaxLength:     64,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-fA-F]{64}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.SHA256)); err != nil {
-			return errors.Wrap(err, "string")
+		if value, ok := s.SHA256.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     64,
+					MinLengthSet:  true,
+					MaxLength:     64,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^[0-9a-fA-F]{64}$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -10521,6 +10535,8 @@ func (s APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Validate(
 	case "lfs":
 		return nil
 	case "regular":
+		return nil
+	case "xet":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -13162,481 +13178,6 @@ func (s *APIJobsNamespaceLabelCountsGetOKItem) Validate() error {
 	return nil
 }
 
-func (s *APIKernelsNamespaceRepoGetOK) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.Float{}).Validate(float64(s.Downloads)); err != nil {
-			return errors.Wrap(err, "float")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "downloads",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := (validate.Float{}).Validate(float64(s.Likes)); err != nil {
-			return errors.Wrap(err, "float")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "likes",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Gated.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "gated",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.ResourceGroup.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "resourceGroup",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.AuthorData.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "authorData",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		var failures []validate.FieldError
-		for i, elem := range s.SupportedDriverFamilies {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "supportedDriverFamilies",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoGetOKAuthorData) Validate() error {
-	switch s.Type {
-	case APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoGetOKAuthorData0.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoGetOKAuthorData1.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.FollowerCount.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "followerCount",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.Plan.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "plan",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoGetOKAuthorData0Plan) Validate() error {
-	switch s {
-	case "team":
-		return nil
-	case "enterprise":
-		return nil
-	case "plus":
-		return nil
-	case "academia":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.FollowerCount.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "followerCount",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.PrimaryOrg.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "primaryOrg",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if value, ok := s.Plan.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "plan",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.UserRole.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "userRole",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.NumUsers.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "numUsers",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Validate() error {
-	switch s {
-	case "team":
-		return nil
-	case "enterprise":
-		return nil
-	case "plus":
-		return nil
-	case "academia":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Validate() error {
-	switch s {
-	case "admin":
-		return nil
-	case "write":
-		return nil
-	case "contributor":
-		return nil
-	case "read":
-		return nil
-	case "no_access":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s APIKernelsNamespaceRepoGetOKGated) Validate() error {
-	switch s.Type {
-	case BoolAPIKernelsNamespaceRepoGetOKGated:
-		return nil // no validation needed
-	case APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated:
-		if err := s.APIKernelsNamespaceRepoGetOKGated1.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
-}
-
-func (s APIKernelsNamespaceRepoGetOKGated1) Validate() error {
-	switch s {
-	case "auto":
-		return nil
-	case "manual":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.NumUsers.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "numUsers",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) Validate() error {
-	switch s {
-	case "cuda":
-		return nil
-	case "rocm":
-		return nil
-	case "metal":
-		return nil
-	case "xpu":
-		return nil
-	case "cpu":
-		return nil
-	case "webgpu":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -13856,20 +13397,27 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Validate() er
 		})
 	}
 	if err := func() error {
-		if err := (validate.String{
-			MinLength:     64,
-			MinLengthSet:  true,
-			MaxLength:     64,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-fA-F]{64}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.SHA256)); err != nil {
-			return errors.Wrap(err, "string")
+		if value, ok := s.SHA256.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     64,
+					MinLengthSet:  true,
+					MaxLength:     64,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^[0-9a-fA-F]{64}$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -13969,481 +13517,6 @@ func (s APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType) Validate() er
 	case "dataset":
 		return nil
 	case "kernel":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.Float{}).Validate(float64(s.Downloads)); err != nil {
-			return errors.Wrap(err, "float")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "downloads",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := (validate.Float{}).Validate(float64(s.Likes)); err != nil {
-			return errors.Wrap(err, "float")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "likes",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Gated.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "gated",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.ResourceGroup.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "resourceGroup",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.AuthorData.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "authorData",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		var failures []validate.FieldError
-		for i, elem := range s.SupportedDriverFamilies {
-			if err := func() error {
-				if err := elem.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				failures = append(failures, validate.FieldError{
-					Name:  fmt.Sprintf("[%d]", i),
-					Error: err,
-				})
-			}
-		}
-		if len(failures) > 0 {
-			return &validate.Error{Fields: failures}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "supportedDriverFamilies",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Validate() error {
-	switch s.Type {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.Validate(); err != nil {
-			return err
-		}
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.FollowerCount.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "followerCount",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.Plan.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "plan",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Validate() error {
-	switch s {
-	case "team":
-		return nil
-	case "enterprise":
-		return nil
-	case "plus":
-		return nil
-	case "academia":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "_id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.FollowerCount.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "followerCount",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.PrimaryOrg.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "primaryOrg",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if value, ok := s.Plan.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "plan",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.UserRole.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "userRole",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.NumUsers.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "numUsers",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Validate() error {
-	switch s {
-	case "team":
-		return nil
-	case "enterprise":
-		return nil
-	case "plus":
-		return nil
-	case "academia":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Validate() error {
-	switch s {
-	case "admin":
-		return nil
-	case "write":
-		return nil
-	case "contributor":
-		return nil
-	case "read":
-		return nil
-	case "no_access":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) Validate() error {
-	switch s.Type {
-	case BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated:
-		return nil // no validation needed
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated:
-		if err := s.APIKernelsNamespaceRepoRevisionRevGetOKGated1.Validate(); err != nil {
-			return err
-		}
-		return nil
-	default:
-		return errors.Errorf("invalid type %q", s.Type)
-	}
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated1) Validate() error {
-	switch s {
-	case "auto":
-		return nil
-	case "manual":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := (validate.String{
-			MinLength:     24,
-			MinLengthSet:  true,
-			MaxLength:     24,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-f]{24}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.ID)); err != nil {
-			return errors.Wrap(err, "string")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "id",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.NumUsers.Get(); ok {
-			if err := func() error {
-				if err := (validate.Float{}).Validate(float64(value)); err != nil {
-					return errors.Wrap(err, "float")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "numUsers",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) Validate() error {
-	switch s {
-	case "cuda":
-		return nil
-	case "rocm":
-		return nil
-	case "metal":
-		return nil
-	case "xpu":
-		return nil
-	case "cpu":
-		return nil
-	case "webgpu":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -14893,20 +13966,27 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Validate() err
 		})
 	}
 	if err := func() error {
-		if err := (validate.String{
-			MinLength:     64,
-			MinLengthSet:  true,
-			MaxLength:     64,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-fA-F]{64}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.SHA256)); err != nil {
-			return errors.Wrap(err, "string")
+		if value, ok := s.SHA256.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     64,
+					MinLengthSet:  true,
+					MaxLength:     64,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^[0-9a-fA-F]{64}$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -16453,6 +15533,8 @@ func (s APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Validate() 
 	case "lfs":
 		return nil
 	case "regular":
+		return nil
+	case "xet":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -19502,6 +18584,8 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) Validate() error {
 	case "org.settings.resource_groups":
 		return nil
 	case "org.settings.publisher_gating":
+		return nil
+	case "org.settings.gated_repositories":
 		return nil
 	case "org.settings.inference_providers":
 		return nil
@@ -29919,6 +29003,8 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissi
 	case "vps.read":
 		return nil
 	case "vps.write":
+		return nil
+	case "zero-gpu.write":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -41882,20 +40968,27 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) Validate() err
 		})
 	}
 	if err := func() error {
-		if err := (validate.String{
-			MinLength:     64,
-			MinLengthSet:  true,
-			MaxLength:     64,
-			MaxLengthSet:  true,
-			Email:         false,
-			Hostname:      false,
-			Regex:         regexMap["^[0-9a-fA-F]{64}$"],
-			MinNumeric:    0,
-			MinNumericSet: false,
-			MaxNumeric:    0,
-			MaxNumericSet: false,
-		}).Validate(string(s.SHA256)); err != nil {
-			return errors.Wrap(err, "string")
+		if value, ok := s.SHA256.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     64,
+					MinLengthSet:  true,
+					MaxLength:     64,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^[0-9a-fA-F]{64}$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
@@ -43442,6 +42535,8 @@ func (s APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Validate() 
 	case "lfs":
 		return nil
 	case "regular":
+		return nil
+	case "xet":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)

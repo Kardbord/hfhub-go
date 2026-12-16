@@ -4853,150 +4853,6 @@ func TestAPIJobsNamespaceLabelCountsGetOKItem_EncodeDecode(t *testing.T) {
 	var typ2 APIJobsNamespaceLabelCountsGetOKItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestAPIKernelsNamespaceRepoGetOK_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData0_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData0
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData0
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData0Plan_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData0Plan
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData0Plan
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData1_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKGated_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKGated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKGated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKGated1_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKGated1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKGated1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKResourceGroup_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKResourceGroup
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKResourceGroup
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestAPIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus_EncodeDecode(t *testing.T) {
 	var typ APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus
 	typ.SetFake()
@@ -5091,150 +4947,6 @@ func TestAPIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType_EncodeDecode(
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOK_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKGated_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKGated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKGated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKGated1_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKGated1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKGated1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem_EncodeDecode(t *testing.T) {
-	var typ APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIKernelsNamespaceRepoScanGetOK_EncodeDecode(t *testing.T) {
@@ -10325,6 +10037,30 @@ func TestAPIOrganizationsNameSettingsOAuthAppsGetOKItemStatus_EncodeDecode(t *te
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsPostOK_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsPostOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIOrganizationsNameSettingsOAuthAppsPostReq_EncodeDecode(t *testing.T) {
+	var typ APIOrganizationsNameSettingsOAuthAppsPostReq
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIOrganizationsNameSettingsOAuthAppsPostReq
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIOrganizationsNameSettingsRepositoriesGetOKItem_EncodeDecode(t *testing.T) {

@@ -3577,7 +3577,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetF
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -3627,7 +3627,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -3667,7 +3667,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -6114,7 +6114,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Set
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -6164,7 +6164,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -6204,7 +6204,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -7115,6 +7115,11 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) SetFake() {
 			s.Oid.SetFake()
 		}
 	}
+	{
+		{
+			s.XetHash.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -7144,6 +7149,11 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) SetFake() {
 	{
 		{
 			s.GitIgnore.SetFake()
+		}
+	}
+	{
+		{
+			s.SupportsXetUploadMode.SetFake()
 		}
 	}
 }
@@ -8900,345 +8910,6 @@ func (s *APIJobsNamespaceLabelCountsGetOKItem) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOK) SetFake() {
-	{
-		{
-			s.Author = "string"
-		}
-	}
-	{
-		{
-			s.Downloads = float64(0)
-		}
-	}
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.IsLikedByUser = true
-		}
-	}
-	{
-		{
-			s.LastModified = time.Now()
-		}
-	}
-	{
-		{
-			s.Likes = float64(0)
-		}
-	}
-	{
-		{
-			s.Private = true
-		}
-	}
-	{
-		{
-			s.RepoType = "string"
-		}
-	}
-	{
-		{
-			s.Sha = "string"
-		}
-	}
-	{
-		{
-			s.Gated.SetFake()
-		}
-	}
-	{
-		{
-			s.ResourceGroup.SetFake()
-		}
-	}
-	{
-		{
-			s.AuthorData.SetFake()
-		}
-	}
-	{
-		{
-			s.Files = nil
-			for i := 0; i < 0; i++ {
-				var elem string
-				{
-					elem = "string"
-				}
-				s.Files = append(s.Files, elem)
-			}
-		}
-	}
-	{
-		{
-			s.SupportedDriverFamilies = nil
-			for i := 0; i < 0; i++ {
-				var elem APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem
-				{
-					elem.SetFake()
-				}
-				s.SupportedDriverFamilies = append(s.SupportedDriverFamilies, elem)
-			}
-		}
-	}
-	{
-		{
-			s.TrustedPublisher.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData) SetFake() {
-	var variant APIKernelsNamespaceRepoGetOKAuthorData0
-
-	{
-		variant.SetFake()
-	}
-	s.SetAPIKernelsNamespaceRepoGetOKAuthorData0(variant)
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsHfAdmin = true
-		}
-	}
-	{
-		{
-			s.IsMod = true
-		}
-	}
-	{
-		{
-			s.FollowerCount.SetFake()
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.Plan.SetFake()
-		}
-	}
-	{
-		{
-			s.IsUserFollowing.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0Plan) SetFake() {
-	*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsHfAdmin = true
-		}
-	}
-	{
-		{
-			s.IsMod = true
-		}
-	}
-	{
-		{
-			s.FollowerCount.SetFake()
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.IsPro = true
-		}
-	}
-	{
-		{
-			s.IsUserFollowing.SetFake()
-		}
-	}
-	{
-		{
-			s.PrimaryOrg.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetFake() {
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsFollowing.SetFake()
-		}
-	}
-	{
-		{
-			s.Plan.SetFake()
-		}
-	}
-	{
-		{
-			s.Details.SetFake()
-		}
-	}
-	{
-		{
-			s.HasPrivateMembersList.SetFake()
-		}
-	}
-	{
-		{
-			s.UserRole.SetFake()
-		}
-	}
-	{
-		{
-			s.NumUsers.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) SetFake() {
-	*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) SetFake() {
-	*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKGated) SetFake() {
-	var variant bool
-
-	{
-		variant = true
-	}
-	s.SetBool(variant)
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKGated1) SetFake() {
-	*s = APIKernelsNamespaceRepoGetOKGated1Auto
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.NumUsers.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) SetFake() {
-	*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda
-}
-
-// SetFake set fake values.
 func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus) SetFake() {
 	{
 		{
@@ -9278,7 +8949,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetF
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -9328,7 +8999,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -9368,7 +9039,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -9395,345 +9066,6 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTarget) SetFake() {
 // SetFake set fake values.
 func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType) SetFake() {
 	*s = APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetTypeModel
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetFake() {
-	{
-		{
-			s.Author = "string"
-		}
-	}
-	{
-		{
-			s.Downloads = float64(0)
-		}
-	}
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.IsLikedByUser = true
-		}
-	}
-	{
-		{
-			s.LastModified = time.Now()
-		}
-	}
-	{
-		{
-			s.Likes = float64(0)
-		}
-	}
-	{
-		{
-			s.Private = true
-		}
-	}
-	{
-		{
-			s.RepoType = "string"
-		}
-	}
-	{
-		{
-			s.Sha = "string"
-		}
-	}
-	{
-		{
-			s.Gated.SetFake()
-		}
-	}
-	{
-		{
-			s.ResourceGroup.SetFake()
-		}
-	}
-	{
-		{
-			s.AuthorData.SetFake()
-		}
-	}
-	{
-		{
-			s.Files = nil
-			for i := 0; i < 0; i++ {
-				var elem string
-				{
-					elem = "string"
-				}
-				s.Files = append(s.Files, elem)
-			}
-		}
-	}
-	{
-		{
-			s.SupportedDriverFamilies = nil
-			for i := 0; i < 0; i++ {
-				var elem APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem
-				{
-					elem.SetFake()
-				}
-				s.SupportedDriverFamilies = append(s.SupportedDriverFamilies, elem)
-			}
-		}
-	}
-	{
-		{
-			s.TrustedPublisher.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) SetFake() {
-	var variant APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0
-
-	{
-		variant.SetFake()
-	}
-	s.SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0(variant)
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsHfAdmin = true
-		}
-	}
-	{
-		{
-			s.IsMod = true
-		}
-	}
-	{
-		{
-			s.FollowerCount.SetFake()
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.Plan.SetFake()
-		}
-	}
-	{
-		{
-			s.IsUserFollowing.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) SetFake() {
-	*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsHfAdmin = true
-		}
-	}
-	{
-		{
-			s.IsMod = true
-		}
-	}
-	{
-		{
-			s.FollowerCount.SetFake()
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.IsPro = true
-		}
-	}
-	{
-		{
-			s.IsUserFollowing.SetFake()
-		}
-	}
-	{
-		{
-			s.PrimaryOrg.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetFake() {
-	{
-		{
-			s.AvatarUrl = "string"
-		}
-	}
-	{
-		{
-			s.Fullname = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.Type = "string"
-		}
-	}
-	{
-		{
-			s.IsHf = true
-		}
-	}
-	{
-		{
-			s.IsFollowing.SetFake()
-		}
-	}
-	{
-		{
-			s.Plan.SetFake()
-		}
-	}
-	{
-		{
-			s.Details.SetFake()
-		}
-	}
-	{
-		{
-			s.HasPrivateMembersList.SetFake()
-		}
-	}
-	{
-		{
-			s.UserRole.SetFake()
-		}
-	}
-	{
-		{
-			s.NumUsers.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) SetFake() {
-	*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) SetFake() {
-	*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated) SetFake() {
-	var variant bool
-
-	{
-		variant = true
-	}
-	s.SetBool(variant)
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated1) SetFake() {
-	*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetFake() {
-	{
-		{
-			s.ID = "string"
-		}
-	}
-	{
-		{
-			s.Name = "string"
-		}
-	}
-	{
-		{
-			s.NumUsers.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) SetFake() {
-	*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda
 }
 
 // SetFake set fake values.
@@ -9952,7 +9284,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetFa
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -10002,7 +9334,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -10042,7 +9374,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -10953,6 +10285,11 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) SetFake() {
 			s.Oid.SetFake()
 		}
 	}
+	{
+		{
+			s.XetHash.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -10982,6 +10319,11 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostReq) SetFake() {
 	{
 		{
 			s.GitIgnore.SetFake()
+		}
+	}
+	{
+		{
+			s.SupportsXetUploadMode.SetFake()
 		}
 	}
 }
@@ -18563,6 +17905,24 @@ func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetFake() {
 // SetFake set fake values.
 func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) SetFake() {
 	*s = APIOrganizationsNameSettingsOAuthAppsGetOKItemStatusPending
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) SetFake() {
+	{
+		{
+			s.RequiresApproval = true
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) SetFake() {
+	{
+		{
+			s.RequiresApproval = true
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -27364,7 +26724,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetFa
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -27414,7 +26774,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -27454,7 +26814,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetFake() {
 	}
 	{
 		{
-			s.SHA256 = "string"
+			s.SHA256.SetFake()
 		}
 	}
 	{
@@ -28365,6 +27725,11 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) SetFake() {
 			s.Oid.SetFake()
 		}
 	}
+	{
+		{
+			s.XetHash.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -28394,6 +27759,11 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostReq) SetFake() {
 	{
 		{
 			s.GitIgnore.SetFake()
+		}
+	}
+	{
+		{
+			s.SupportsXetUploadMode.SetFake()
 		}
 	}
 }
@@ -35243,116 +34613,8 @@ func (s *OptAPIJobsHardwareGetOKItemAvailability) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKAuthorData
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKAuthorData0Plan
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoGetOKResourceGroup) SetFake() {
-	var elem APIKernelsNamespaceRepoGetOKResourceGroup
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
 func (s *OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) SetFake() {
 	var elem APIKernelsNamespaceRepoLfsFilesDuplicatePostReq
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
-func (s *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetFake() {
-	var elem APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup
 	{
 		elem.SetFake()
 	}
@@ -36037,6 +35299,15 @@ func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemDecidedBy) SetFake() {
 // SetFake set fake values.
 func (s *OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) SetFake() {
 	var elem APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIOrganizationsNameSettingsOAuthAppsPostReq) SetFake() {
+	var elem APIOrganizationsNameSettingsOAuthAppsPostReq
 	{
 		elem.SetFake()
 	}

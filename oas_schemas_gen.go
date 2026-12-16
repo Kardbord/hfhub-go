@@ -9309,8 +9309,8 @@ func (*APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatus) aPIBucketsNamesp
 type APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -9321,7 +9321,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetX
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() string {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -9336,7 +9336,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetX
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val string) {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -9402,8 +9402,8 @@ func (*APIBucketsNamespaceRepoLfsFilesDuplicatePostOK) aPIBucketsNamespaceRepoLf
 type APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -9414,7 +9414,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetXetHash() 
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() string {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -9429,7 +9429,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetXetHash(va
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val string) {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -9465,7 +9465,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReq) SetFiles(val []APIBuck
 
 type APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem struct {
 	XetHash  string    `json:"xetHash"`
-	SHA256   string    `json:"sha256"`
+	SHA256   OptString `json:"sha256"`
 	Filename OptString `json:"filename"`
 }
 
@@ -9475,7 +9475,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetXetHash() 
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() string {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -9490,7 +9490,7 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetXetHash(va
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val string) {
+func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -16177,8 +16177,8 @@ func (*APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatus) aPIDatasetsName
 type APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -16189,7 +16189,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Get
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() string {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -16204,7 +16204,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) Set
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val string) {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -16270,8 +16270,8 @@ func (*APIDatasetsNamespaceRepoLfsFilesDuplicatePostOK) aPIDatasetsNamespaceRepo
 type APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -16282,7 +16282,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetXetHash()
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() string {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -16297,7 +16297,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetXetHash(v
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val string) {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -16333,7 +16333,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReq) SetFiles(val []APIDat
 
 type APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem struct {
 	XetHash  string    `json:"xetHash"`
-	SHA256   string    `json:"sha256"`
+	SHA256   OptString `json:"sha256"`
 	Filename OptString `json:"filename"`
 }
 
@@ -16343,7 +16343,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetXetHash()
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() string {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -16358,7 +16358,7 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetXetHash(v
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val string) {
+func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -19122,6 +19122,8 @@ type APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem struct {
 	// The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the
 	// lfs oid.
 	Oid OptString `json:"oid"`
+	// Xet hash of the large file already at this path, Xet V2 repositories only.
+	XetHash OptString `json:"xetHash"`
 }
 
 // GetPath returns the value of Path.
@@ -19144,6 +19146,11 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) GetOid() OptString
 	return s.Oid
 }
 
+// GetXetHash returns the value of XetHash.
+func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) GetXetHash() OptString {
+	return s.XetHash
+}
+
 // SetPath sets the value of Path.
 func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) SetPath(val string) {
 	s.Path = val
@@ -19164,11 +19171,17 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) SetOid(val OptStri
 	s.Oid = val
 }
 
+// SetXetHash sets the value of XetHash.
+func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItem) SetXetHash(val OptString) {
+	s.XetHash = val
+}
+
 type APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode string
 
 const (
 	APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs     APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "lfs"
 	APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "regular"
+	APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet     APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "xet"
 )
 
 // AllValues returns all APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode values.
@@ -19176,6 +19189,7 @@ func (APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) AllValues()
 	return []APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode{
 		APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs,
 		APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular,
+		APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet,
 	}
 }
 
@@ -19185,6 +19199,8 @@ func (s APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) MarshalTe
 	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs:
 		return []byte(s), nil
 	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
+		return []byte(s), nil
+	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -19199,6 +19215,9 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) Unmarsha
 		return nil
 	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+		return nil
+	case APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APIDatasetsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -19215,6 +19234,10 @@ type APIDatasetsNamespaceRepoPreuploadRevPostReq struct {
 	// Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of
 	// `.gitignore` for the revision.
 	GitIgnore OptString `json:"gitIgnore"`
+	// Set to true to receive `uploadMode: "xet"` for large files in Xet V2 repositories and commit them
+	// with `lfsFile` entries of `algo: "xet"`. Otherwise they get `uploadMode: "lfs"`, upload with Xet,
+	// and commit the sha256.
+	SupportsXetUploadMode OptBool `json:"supportsXetUploadMode"`
 }
 
 // GetFiles returns the value of Files.
@@ -19232,6 +19255,11 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) GetGitIgnore() OptString {
 	return s.GitIgnore
 }
 
+// GetSupportsXetUploadMode returns the value of SupportsXetUploadMode.
+func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) GetSupportsXetUploadMode() OptBool {
+	return s.SupportsXetUploadMode
+}
+
 // SetFiles sets the value of Files.
 func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) SetFiles(val []APIDatasetsNamespaceRepoPreuploadRevPostReqFilesItem) {
 	s.Files = val
@@ -19245,6 +19273,11 @@ func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) SetGitAttributes(val OptSt
 // SetGitIgnore sets the value of GitIgnore.
 func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) SetGitIgnore(val OptString) {
 	s.GitIgnore = val
+}
+
+// SetSupportsXetUploadMode sets the value of SupportsXetUploadMode.
+func (s *APIDatasetsNamespaceRepoPreuploadRevPostReq) SetSupportsXetUploadMode(val OptBool) {
+	s.SupportsXetUploadMode = val
 }
 
 type APIDatasetsNamespaceRepoPreuploadRevPostReqFilesItem struct {
@@ -24845,1016 +24878,6 @@ func (s *APIJobsNamespaceLabelCountsGetOKItem) SetCount(val float64) {
 	s.Count = val
 }
 
-type APIKernelsNamespaceRepoGetOK struct {
-	Author                  string                                                    `json:"author"`
-	Downloads               float64                                                   `json:"downloads"`
-	ID                      string                                                    `json:"id"`
-	IsLikedByUser           bool                                                      `json:"isLikedByUser"`
-	LastModified            time.Time                                                 `json:"lastModified"`
-	Likes                   float64                                                   `json:"likes"`
-	Private                 bool                                                      `json:"private"`
-	RepoType                string                                                    `json:"repoType"`
-	Sha                     string                                                    `json:"sha"`
-	Gated                   APIKernelsNamespaceRepoGetOKGated                         `json:"gated"`
-	ResourceGroup           OptAPIKernelsNamespaceRepoGetOKResourceGroup              `json:"resourceGroup"`
-	AuthorData              OptAPIKernelsNamespaceRepoGetOKAuthorData                 `json:"authorData"`
-	Files                   []string                                                  `json:"files"`
-	SupportedDriverFamilies []APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem `json:"supportedDriverFamilies"`
-	TrustedPublisher        OptBool                                                   `json:"trustedPublisher"`
-}
-
-// GetAuthor returns the value of Author.
-func (s *APIKernelsNamespaceRepoGetOK) GetAuthor() string {
-	return s.Author
-}
-
-// GetDownloads returns the value of Downloads.
-func (s *APIKernelsNamespaceRepoGetOK) GetDownloads() float64 {
-	return s.Downloads
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoGetOK) GetID() string {
-	return s.ID
-}
-
-// GetIsLikedByUser returns the value of IsLikedByUser.
-func (s *APIKernelsNamespaceRepoGetOK) GetIsLikedByUser() bool {
-	return s.IsLikedByUser
-}
-
-// GetLastModified returns the value of LastModified.
-func (s *APIKernelsNamespaceRepoGetOK) GetLastModified() time.Time {
-	return s.LastModified
-}
-
-// GetLikes returns the value of Likes.
-func (s *APIKernelsNamespaceRepoGetOK) GetLikes() float64 {
-	return s.Likes
-}
-
-// GetPrivate returns the value of Private.
-func (s *APIKernelsNamespaceRepoGetOK) GetPrivate() bool {
-	return s.Private
-}
-
-// GetRepoType returns the value of RepoType.
-func (s *APIKernelsNamespaceRepoGetOK) GetRepoType() string {
-	return s.RepoType
-}
-
-// GetSha returns the value of Sha.
-func (s *APIKernelsNamespaceRepoGetOK) GetSha() string {
-	return s.Sha
-}
-
-// GetGated returns the value of Gated.
-func (s *APIKernelsNamespaceRepoGetOK) GetGated() APIKernelsNamespaceRepoGetOKGated {
-	return s.Gated
-}
-
-// GetResourceGroup returns the value of ResourceGroup.
-func (s *APIKernelsNamespaceRepoGetOK) GetResourceGroup() OptAPIKernelsNamespaceRepoGetOKResourceGroup {
-	return s.ResourceGroup
-}
-
-// GetAuthorData returns the value of AuthorData.
-func (s *APIKernelsNamespaceRepoGetOK) GetAuthorData() OptAPIKernelsNamespaceRepoGetOKAuthorData {
-	return s.AuthorData
-}
-
-// GetFiles returns the value of Files.
-func (s *APIKernelsNamespaceRepoGetOK) GetFiles() []string {
-	return s.Files
-}
-
-// GetSupportedDriverFamilies returns the value of SupportedDriverFamilies.
-func (s *APIKernelsNamespaceRepoGetOK) GetSupportedDriverFamilies() []APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem {
-	return s.SupportedDriverFamilies
-}
-
-// GetTrustedPublisher returns the value of TrustedPublisher.
-func (s *APIKernelsNamespaceRepoGetOK) GetTrustedPublisher() OptBool {
-	return s.TrustedPublisher
-}
-
-// SetAuthor sets the value of Author.
-func (s *APIKernelsNamespaceRepoGetOK) SetAuthor(val string) {
-	s.Author = val
-}
-
-// SetDownloads sets the value of Downloads.
-func (s *APIKernelsNamespaceRepoGetOK) SetDownloads(val float64) {
-	s.Downloads = val
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoGetOK) SetID(val string) {
-	s.ID = val
-}
-
-// SetIsLikedByUser sets the value of IsLikedByUser.
-func (s *APIKernelsNamespaceRepoGetOK) SetIsLikedByUser(val bool) {
-	s.IsLikedByUser = val
-}
-
-// SetLastModified sets the value of LastModified.
-func (s *APIKernelsNamespaceRepoGetOK) SetLastModified(val time.Time) {
-	s.LastModified = val
-}
-
-// SetLikes sets the value of Likes.
-func (s *APIKernelsNamespaceRepoGetOK) SetLikes(val float64) {
-	s.Likes = val
-}
-
-// SetPrivate sets the value of Private.
-func (s *APIKernelsNamespaceRepoGetOK) SetPrivate(val bool) {
-	s.Private = val
-}
-
-// SetRepoType sets the value of RepoType.
-func (s *APIKernelsNamespaceRepoGetOK) SetRepoType(val string) {
-	s.RepoType = val
-}
-
-// SetSha sets the value of Sha.
-func (s *APIKernelsNamespaceRepoGetOK) SetSha(val string) {
-	s.Sha = val
-}
-
-// SetGated sets the value of Gated.
-func (s *APIKernelsNamespaceRepoGetOK) SetGated(val APIKernelsNamespaceRepoGetOKGated) {
-	s.Gated = val
-}
-
-// SetResourceGroup sets the value of ResourceGroup.
-func (s *APIKernelsNamespaceRepoGetOK) SetResourceGroup(val OptAPIKernelsNamespaceRepoGetOKResourceGroup) {
-	s.ResourceGroup = val
-}
-
-// SetAuthorData sets the value of AuthorData.
-func (s *APIKernelsNamespaceRepoGetOK) SetAuthorData(val OptAPIKernelsNamespaceRepoGetOKAuthorData) {
-	s.AuthorData = val
-}
-
-// SetFiles sets the value of Files.
-func (s *APIKernelsNamespaceRepoGetOK) SetFiles(val []string) {
-	s.Files = val
-}
-
-// SetSupportedDriverFamilies sets the value of SupportedDriverFamilies.
-func (s *APIKernelsNamespaceRepoGetOK) SetSupportedDriverFamilies(val []APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) {
-	s.SupportedDriverFamilies = val
-}
-
-// SetTrustedPublisher sets the value of TrustedPublisher.
-func (s *APIKernelsNamespaceRepoGetOK) SetTrustedPublisher(val OptBool) {
-	s.TrustedPublisher = val
-}
-
-// APIKernelsNamespaceRepoGetOKAuthorData represents sum type.
-type APIKernelsNamespaceRepoGetOKAuthorData struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                                    APIKernelsNamespaceRepoGetOKAuthorDataType
-	APIKernelsNamespaceRepoGetOKAuthorData0 APIKernelsNamespaceRepoGetOKAuthorData0
-	APIKernelsNamespaceRepoGetOKAuthorData1 APIKernelsNamespaceRepoGetOKAuthorData1
-}
-
-// APIKernelsNamespaceRepoGetOKAuthorDataType is oneOf type of APIKernelsNamespaceRepoGetOKAuthorData.
-type APIKernelsNamespaceRepoGetOKAuthorDataType string
-
-// Possible values for APIKernelsNamespaceRepoGetOKAuthorDataType.
-const (
-	APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData APIKernelsNamespaceRepoGetOKAuthorDataType = "APIKernelsNamespaceRepoGetOKAuthorData0"
-	APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData APIKernelsNamespaceRepoGetOKAuthorDataType = "APIKernelsNamespaceRepoGetOKAuthorData1"
-)
-
-// IsAPIKernelsNamespaceRepoGetOKAuthorData0 reports whether APIKernelsNamespaceRepoGetOKAuthorData is APIKernelsNamespaceRepoGetOKAuthorData0.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) IsAPIKernelsNamespaceRepoGetOKAuthorData0() bool {
-	return s.Type == APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData
-}
-
-// IsAPIKernelsNamespaceRepoGetOKAuthorData1 reports whether APIKernelsNamespaceRepoGetOKAuthorData is APIKernelsNamespaceRepoGetOKAuthorData1.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) IsAPIKernelsNamespaceRepoGetOKAuthorData1() bool {
-	return s.Type == APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData
-}
-
-// SetAPIKernelsNamespaceRepoGetOKAuthorData0 sets APIKernelsNamespaceRepoGetOKAuthorData to APIKernelsNamespaceRepoGetOKAuthorData0.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData) SetAPIKernelsNamespaceRepoGetOKAuthorData0(v APIKernelsNamespaceRepoGetOKAuthorData0) {
-	s.Type = APIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData
-	s.APIKernelsNamespaceRepoGetOKAuthorData0 = v
-}
-
-// GetAPIKernelsNamespaceRepoGetOKAuthorData0 returns APIKernelsNamespaceRepoGetOKAuthorData0 and true boolean if APIKernelsNamespaceRepoGetOKAuthorData is APIKernelsNamespaceRepoGetOKAuthorData0.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) GetAPIKernelsNamespaceRepoGetOKAuthorData0() (v APIKernelsNamespaceRepoGetOKAuthorData0, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoGetOKAuthorData0() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoGetOKAuthorData0, true
-}
-
-// NewAPIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData returns new APIKernelsNamespaceRepoGetOKAuthorData from APIKernelsNamespaceRepoGetOKAuthorData0.
-func NewAPIKernelsNamespaceRepoGetOKAuthorData0APIKernelsNamespaceRepoGetOKAuthorData(v APIKernelsNamespaceRepoGetOKAuthorData0) APIKernelsNamespaceRepoGetOKAuthorData {
-	var s APIKernelsNamespaceRepoGetOKAuthorData
-	s.SetAPIKernelsNamespaceRepoGetOKAuthorData0(v)
-	return s
-}
-
-// SetAPIKernelsNamespaceRepoGetOKAuthorData1 sets APIKernelsNamespaceRepoGetOKAuthorData to APIKernelsNamespaceRepoGetOKAuthorData1.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData) SetAPIKernelsNamespaceRepoGetOKAuthorData1(v APIKernelsNamespaceRepoGetOKAuthorData1) {
-	s.Type = APIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData
-	s.APIKernelsNamespaceRepoGetOKAuthorData1 = v
-}
-
-// GetAPIKernelsNamespaceRepoGetOKAuthorData1 returns APIKernelsNamespaceRepoGetOKAuthorData1 and true boolean if APIKernelsNamespaceRepoGetOKAuthorData is APIKernelsNamespaceRepoGetOKAuthorData1.
-func (s APIKernelsNamespaceRepoGetOKAuthorData) GetAPIKernelsNamespaceRepoGetOKAuthorData1() (v APIKernelsNamespaceRepoGetOKAuthorData1, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoGetOKAuthorData1() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoGetOKAuthorData1, true
-}
-
-// NewAPIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData returns new APIKernelsNamespaceRepoGetOKAuthorData from APIKernelsNamespaceRepoGetOKAuthorData1.
-func NewAPIKernelsNamespaceRepoGetOKAuthorData1APIKernelsNamespaceRepoGetOKAuthorData(v APIKernelsNamespaceRepoGetOKAuthorData1) APIKernelsNamespaceRepoGetOKAuthorData {
-	var s APIKernelsNamespaceRepoGetOKAuthorData
-	s.SetAPIKernelsNamespaceRepoGetOKAuthorData1(v)
-	return s
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData0 struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID              string                                         `json:"_id"`
-	AvatarUrl       string                                         `json:"avatarUrl"`
-	Fullname        string                                         `json:"fullname"`
-	Name            string                                         `json:"name"`
-	IsHf            bool                                           `json:"isHf"`
-	IsHfAdmin       bool                                           `json:"isHfAdmin"`
-	IsMod           bool                                           `json:"isMod"`
-	FollowerCount   OptFloat64                                     `json:"followerCount"`
-	Type            string                                         `json:"type"`
-	Plan            OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan `json:"plan"`
-	IsUserFollowing OptBool                                        `json:"isUserFollowing"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetID() string {
-	return s.ID
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetName() string {
-	return s.Name
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsHfAdmin returns the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetIsHfAdmin() bool {
-	return s.IsHfAdmin
-}
-
-// GetIsMod returns the value of IsMod.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetIsMod() bool {
-	return s.IsMod
-}
-
-// GetFollowerCount returns the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetFollowerCount() OptFloat64 {
-	return s.FollowerCount
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetType() string {
-	return s.Type
-}
-
-// GetPlan returns the value of Plan.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetPlan() OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan {
-	return s.Plan
-}
-
-// GetIsUserFollowing returns the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) GetIsUserFollowing() OptBool {
-	return s.IsUserFollowing
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetID(val string) {
-	s.ID = val
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetName(val string) {
-	s.Name = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsHfAdmin sets the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetIsHfAdmin(val bool) {
-	s.IsHfAdmin = val
-}
-
-// SetIsMod sets the value of IsMod.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetIsMod(val bool) {
-	s.IsMod = val
-}
-
-// SetFollowerCount sets the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetFollowerCount(val OptFloat64) {
-	s.FollowerCount = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetType(val string) {
-	s.Type = val
-}
-
-// SetPlan sets the value of Plan.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetPlan(val OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) {
-	s.Plan = val
-}
-
-// SetIsUserFollowing sets the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0) SetIsUserFollowing(val OptBool) {
-	s.IsUserFollowing = val
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData0Plan string
-
-const (
-	APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam       APIKernelsNamespaceRepoGetOKAuthorData0Plan = "team"
-	APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise APIKernelsNamespaceRepoGetOKAuthorData0Plan = "enterprise"
-	APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus       APIKernelsNamespaceRepoGetOKAuthorData0Plan = "plus"
-	APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia   APIKernelsNamespaceRepoGetOKAuthorData0Plan = "academia"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoGetOKAuthorData0Plan values.
-func (APIKernelsNamespaceRepoGetOKAuthorData0Plan) AllValues() []APIKernelsNamespaceRepoGetOKAuthorData0Plan {
-	return []APIKernelsNamespaceRepoGetOKAuthorData0Plan{
-		APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam,
-		APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise,
-		APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus,
-		APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData0Plan) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData0Plan) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoGetOKAuthorData0Plan(data) {
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanTeam
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanEnterprise
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanPlus
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData0PlanAcademia
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData1 struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID              string                                               `json:"_id"`
-	AvatarUrl       string                                               `json:"avatarUrl"`
-	Fullname        string                                               `json:"fullname"`
-	Name            string                                               `json:"name"`
-	IsHf            bool                                                 `json:"isHf"`
-	IsHfAdmin       bool                                                 `json:"isHfAdmin"`
-	IsMod           bool                                                 `json:"isMod"`
-	FollowerCount   OptFloat64                                           `json:"followerCount"`
-	Type            string                                               `json:"type"`
-	IsPro           bool                                                 `json:"isPro"`
-	IsUserFollowing OptBool                                              `json:"isUserFollowing"`
-	PrimaryOrg      OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg `json:"primaryOrg"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetID() string {
-	return s.ID
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetName() string {
-	return s.Name
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsHfAdmin returns the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetIsHfAdmin() bool {
-	return s.IsHfAdmin
-}
-
-// GetIsMod returns the value of IsMod.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetIsMod() bool {
-	return s.IsMod
-}
-
-// GetFollowerCount returns the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetFollowerCount() OptFloat64 {
-	return s.FollowerCount
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetType() string {
-	return s.Type
-}
-
-// GetIsPro returns the value of IsPro.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetIsPro() bool {
-	return s.IsPro
-}
-
-// GetIsUserFollowing returns the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetIsUserFollowing() OptBool {
-	return s.IsUserFollowing
-}
-
-// GetPrimaryOrg returns the value of PrimaryOrg.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) GetPrimaryOrg() OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg {
-	return s.PrimaryOrg
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetID(val string) {
-	s.ID = val
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetName(val string) {
-	s.Name = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsHfAdmin sets the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetIsHfAdmin(val bool) {
-	s.IsHfAdmin = val
-}
-
-// SetIsMod sets the value of IsMod.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetIsMod(val bool) {
-	s.IsMod = val
-}
-
-// SetFollowerCount sets the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetFollowerCount(val OptFloat64) {
-	s.FollowerCount = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetType(val string) {
-	s.Type = val
-}
-
-// SetIsPro sets the value of IsPro.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetIsPro(val bool) {
-	s.IsPro = val
-}
-
-// SetIsUserFollowing sets the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetIsUserFollowing(val OptBool) {
-	s.IsUserFollowing = val
-}
-
-// SetPrimaryOrg sets the value of PrimaryOrg.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1) SetPrimaryOrg(val OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) {
-	s.PrimaryOrg = val
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg struct {
-	AvatarUrl             string                                                       `json:"avatarUrl"`
-	Fullname              string                                                       `json:"fullname"`
-	Name                  string                                                       `json:"name"`
-	Type                  string                                                       `json:"type"`
-	IsHf                  bool                                                         `json:"isHf"`
-	IsFollowing           OptBool                                                      `json:"isFollowing"`
-	Plan                  OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan     `json:"plan"`
-	Details               OptString                                                    `json:"details"`
-	HasPrivateMembersList OptBool                                                      `json:"hasPrivateMembersList"`
-	UserRole              OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole `json:"userRole"`
-	NumUsers              OptFloat64                                                   `json:"numUsers"`
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetName() string {
-	return s.Name
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetType() string {
-	return s.Type
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsFollowing returns the value of IsFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetIsFollowing() OptBool {
-	return s.IsFollowing
-}
-
-// GetPlan returns the value of Plan.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetPlan() OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan {
-	return s.Plan
-}
-
-// GetDetails returns the value of Details.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetDetails() OptString {
-	return s.Details
-}
-
-// GetHasPrivateMembersList returns the value of HasPrivateMembersList.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetHasPrivateMembersList() OptBool {
-	return s.HasPrivateMembersList
-}
-
-// GetUserRole returns the value of UserRole.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetUserRole() OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole {
-	return s.UserRole
-}
-
-// GetNumUsers returns the value of NumUsers.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) GetNumUsers() OptFloat64 {
-	return s.NumUsers
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetName(val string) {
-	s.Name = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetType(val string) {
-	s.Type = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsFollowing sets the value of IsFollowing.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetIsFollowing(val OptBool) {
-	s.IsFollowing = val
-}
-
-// SetPlan sets the value of Plan.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetPlan(val OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) {
-	s.Plan = val
-}
-
-// SetDetails sets the value of Details.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetDetails(val OptString) {
-	s.Details = val
-}
-
-// SetHasPrivateMembersList sets the value of HasPrivateMembersList.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetHasPrivateMembersList(val OptBool) {
-	s.HasPrivateMembersList = val
-}
-
-// SetUserRole sets the value of UserRole.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetUserRole(val OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) {
-	s.UserRole = val
-}
-
-// SetNumUsers sets the value of NumUsers.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetNumUsers(val OptFloat64) {
-	s.NumUsers = val
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan string
-
-const (
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam       APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan = "team"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan = "enterprise"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus       APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan = "plus"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia   APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan = "academia"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan values.
-func (APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) AllValues() []APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan {
-	return []APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan{
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan(data) {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanTeam
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanEnterprise
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanPlus
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlanAcademia
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole string
-
-const (
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin       APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole = "admin"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite       APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole = "write"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole = "contributor"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead        APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole = "read"
-	APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess    APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole = "no_access"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole values.
-func (APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) AllValues() []APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole {
-	return []APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole{
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead,
-		APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole(data) {
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleAdmin
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleWrite
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleContributor
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleRead
-		return nil
-	case APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		*s = APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRoleNoAccess
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// APIKernelsNamespaceRepoGetOKGated represents sum type.
-type APIKernelsNamespaceRepoGetOKGated struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                               APIKernelsNamespaceRepoGetOKGatedType
-	Bool                               bool
-	APIKernelsNamespaceRepoGetOKGated1 APIKernelsNamespaceRepoGetOKGated1
-}
-
-// APIKernelsNamespaceRepoGetOKGatedType is oneOf type of APIKernelsNamespaceRepoGetOKGated.
-type APIKernelsNamespaceRepoGetOKGatedType string
-
-// Possible values for APIKernelsNamespaceRepoGetOKGatedType.
-const (
-	BoolAPIKernelsNamespaceRepoGetOKGated                               APIKernelsNamespaceRepoGetOKGatedType = "bool"
-	APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated APIKernelsNamespaceRepoGetOKGatedType = "APIKernelsNamespaceRepoGetOKGated1"
-)
-
-// IsBool reports whether APIKernelsNamespaceRepoGetOKGated is bool.
-func (s APIKernelsNamespaceRepoGetOKGated) IsBool() bool {
-	return s.Type == BoolAPIKernelsNamespaceRepoGetOKGated
-}
-
-// IsAPIKernelsNamespaceRepoGetOKGated1 reports whether APIKernelsNamespaceRepoGetOKGated is APIKernelsNamespaceRepoGetOKGated1.
-func (s APIKernelsNamespaceRepoGetOKGated) IsAPIKernelsNamespaceRepoGetOKGated1() bool {
-	return s.Type == APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated
-}
-
-// SetBool sets APIKernelsNamespaceRepoGetOKGated to bool.
-func (s *APIKernelsNamespaceRepoGetOKGated) SetBool(v bool) {
-	s.Type = BoolAPIKernelsNamespaceRepoGetOKGated
-	s.Bool = v
-}
-
-// GetBool returns bool and true boolean if APIKernelsNamespaceRepoGetOKGated is bool.
-func (s APIKernelsNamespaceRepoGetOKGated) GetBool() (v bool, ok bool) {
-	if !s.IsBool() {
-		return v, false
-	}
-	return s.Bool, true
-}
-
-// NewBoolAPIKernelsNamespaceRepoGetOKGated returns new APIKernelsNamespaceRepoGetOKGated from bool.
-func NewBoolAPIKernelsNamespaceRepoGetOKGated(v bool) APIKernelsNamespaceRepoGetOKGated {
-	var s APIKernelsNamespaceRepoGetOKGated
-	s.SetBool(v)
-	return s
-}
-
-// SetAPIKernelsNamespaceRepoGetOKGated1 sets APIKernelsNamespaceRepoGetOKGated to APIKernelsNamespaceRepoGetOKGated1.
-func (s *APIKernelsNamespaceRepoGetOKGated) SetAPIKernelsNamespaceRepoGetOKGated1(v APIKernelsNamespaceRepoGetOKGated1) {
-	s.Type = APIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated
-	s.APIKernelsNamespaceRepoGetOKGated1 = v
-}
-
-// GetAPIKernelsNamespaceRepoGetOKGated1 returns APIKernelsNamespaceRepoGetOKGated1 and true boolean if APIKernelsNamespaceRepoGetOKGated is APIKernelsNamespaceRepoGetOKGated1.
-func (s APIKernelsNamespaceRepoGetOKGated) GetAPIKernelsNamespaceRepoGetOKGated1() (v APIKernelsNamespaceRepoGetOKGated1, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoGetOKGated1() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoGetOKGated1, true
-}
-
-// NewAPIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated returns new APIKernelsNamespaceRepoGetOKGated from APIKernelsNamespaceRepoGetOKGated1.
-func NewAPIKernelsNamespaceRepoGetOKGated1APIKernelsNamespaceRepoGetOKGated(v APIKernelsNamespaceRepoGetOKGated1) APIKernelsNamespaceRepoGetOKGated {
-	var s APIKernelsNamespaceRepoGetOKGated
-	s.SetAPIKernelsNamespaceRepoGetOKGated1(v)
-	return s
-}
-
-type APIKernelsNamespaceRepoGetOKGated1 string
-
-const (
-	APIKernelsNamespaceRepoGetOKGated1Auto   APIKernelsNamespaceRepoGetOKGated1 = "auto"
-	APIKernelsNamespaceRepoGetOKGated1Manual APIKernelsNamespaceRepoGetOKGated1 = "manual"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoGetOKGated1 values.
-func (APIKernelsNamespaceRepoGetOKGated1) AllValues() []APIKernelsNamespaceRepoGetOKGated1 {
-	return []APIKernelsNamespaceRepoGetOKGated1{
-		APIKernelsNamespaceRepoGetOKGated1Auto,
-		APIKernelsNamespaceRepoGetOKGated1Manual,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoGetOKGated1) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoGetOKGated1Auto:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKGated1Manual:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKGated1) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoGetOKGated1(data) {
-	case APIKernelsNamespaceRepoGetOKGated1Auto:
-		*s = APIKernelsNamespaceRepoGetOKGated1Auto
-		return nil
-	case APIKernelsNamespaceRepoGetOKGated1Manual:
-		*s = APIKernelsNamespaceRepoGetOKGated1Manual
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoGetOKResourceGroup struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID       string     `json:"id"`
-	Name     string     `json:"name"`
-	NumUsers OptFloat64 `json:"numUsers"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) GetID() string {
-	return s.ID
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) GetName() string {
-	return s.Name
-}
-
-// GetNumUsers returns the value of NumUsers.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) GetNumUsers() OptFloat64 {
-	return s.NumUsers
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) SetID(val string) {
-	s.ID = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) SetName(val string) {
-	s.Name = val
-}
-
-// SetNumUsers sets the value of NumUsers.
-func (s *APIKernelsNamespaceRepoGetOKResourceGroup) SetNumUsers(val OptFloat64) {
-	s.NumUsers = val
-}
-
-type APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem string
-
-const (
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda   APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "cuda"
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm   APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "rocm"
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal  APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "metal"
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu    APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "xpu"
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU    APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "cpu"
-	APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem = "webgpu"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem values.
-func (APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) AllValues() []APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem {
-	return []APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem{
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda,
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm,
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal,
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu,
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU,
-		APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItem(data) {
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCuda
-		return nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemRocm
-		return nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemMetal
-		return nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemXpu
-		return nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemCPU
-		return nil
-	case APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu:
-		*s = APIKernelsNamespaceRepoGetOKSupportedDriverFamiliesItemWebgpu
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus struct {
 	// True if all requested files were duplicated (or already present).
 	Success bool `json:"success"`
@@ -25912,8 +24935,8 @@ func (*APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus) aPIKernelsNamesp
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -25924,7 +24947,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetX
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() string {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -25939,7 +24962,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetX
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val string) {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -26005,8 +25028,8 @@ func (*APIKernelsNamespaceRepoLfsFilesDuplicatePostOK) aPIKernelsNamespaceRepoLf
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -26017,7 +25040,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetXetHash() 
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() string {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -26032,7 +25055,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetXetHash(va
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val string) {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -26068,7 +25091,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReq) SetFiles(val []APIKern
 
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem struct {
 	XetHash  string    `json:"xetHash"`
-	SHA256   string    `json:"sha256"`
+	SHA256   OptString `json:"sha256"`
 	Filename OptString `json:"filename"`
 }
 
@@ -26078,7 +25101,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetXetHash() 
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() string {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -26093,7 +25116,7 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetXetHash(va
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val string) {
+func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -26176,1016 +25199,6 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetType) UnmarshalTex
 		return nil
 	case APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetTypeKernel:
 		*s = APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTargetTypeKernel
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOK struct {
-	Author                  string                                                               `json:"author"`
-	Downloads               float64                                                              `json:"downloads"`
-	ID                      string                                                               `json:"id"`
-	IsLikedByUser           bool                                                                 `json:"isLikedByUser"`
-	LastModified            time.Time                                                            `json:"lastModified"`
-	Likes                   float64                                                              `json:"likes"`
-	Private                 bool                                                                 `json:"private"`
-	RepoType                string                                                               `json:"repoType"`
-	Sha                     string                                                               `json:"sha"`
-	Gated                   APIKernelsNamespaceRepoRevisionRevGetOKGated                         `json:"gated"`
-	ResourceGroup           OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup              `json:"resourceGroup"`
-	AuthorData              OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData                 `json:"authorData"`
-	Files                   []string                                                             `json:"files"`
-	SupportedDriverFamilies []APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem `json:"supportedDriverFamilies"`
-	TrustedPublisher        OptBool                                                              `json:"trustedPublisher"`
-}
-
-// GetAuthor returns the value of Author.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetAuthor() string {
-	return s.Author
-}
-
-// GetDownloads returns the value of Downloads.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetDownloads() float64 {
-	return s.Downloads
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetID() string {
-	return s.ID
-}
-
-// GetIsLikedByUser returns the value of IsLikedByUser.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetIsLikedByUser() bool {
-	return s.IsLikedByUser
-}
-
-// GetLastModified returns the value of LastModified.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetLastModified() time.Time {
-	return s.LastModified
-}
-
-// GetLikes returns the value of Likes.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetLikes() float64 {
-	return s.Likes
-}
-
-// GetPrivate returns the value of Private.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetPrivate() bool {
-	return s.Private
-}
-
-// GetRepoType returns the value of RepoType.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetRepoType() string {
-	return s.RepoType
-}
-
-// GetSha returns the value of Sha.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetSha() string {
-	return s.Sha
-}
-
-// GetGated returns the value of Gated.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetGated() APIKernelsNamespaceRepoRevisionRevGetOKGated {
-	return s.Gated
-}
-
-// GetResourceGroup returns the value of ResourceGroup.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetResourceGroup() OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup {
-	return s.ResourceGroup
-}
-
-// GetAuthorData returns the value of AuthorData.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetAuthorData() OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData {
-	return s.AuthorData
-}
-
-// GetFiles returns the value of Files.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetFiles() []string {
-	return s.Files
-}
-
-// GetSupportedDriverFamilies returns the value of SupportedDriverFamilies.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetSupportedDriverFamilies() []APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem {
-	return s.SupportedDriverFamilies
-}
-
-// GetTrustedPublisher returns the value of TrustedPublisher.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) GetTrustedPublisher() OptBool {
-	return s.TrustedPublisher
-}
-
-// SetAuthor sets the value of Author.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetAuthor(val string) {
-	s.Author = val
-}
-
-// SetDownloads sets the value of Downloads.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetDownloads(val float64) {
-	s.Downloads = val
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetID(val string) {
-	s.ID = val
-}
-
-// SetIsLikedByUser sets the value of IsLikedByUser.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetIsLikedByUser(val bool) {
-	s.IsLikedByUser = val
-}
-
-// SetLastModified sets the value of LastModified.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetLastModified(val time.Time) {
-	s.LastModified = val
-}
-
-// SetLikes sets the value of Likes.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetLikes(val float64) {
-	s.Likes = val
-}
-
-// SetPrivate sets the value of Private.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetPrivate(val bool) {
-	s.Private = val
-}
-
-// SetRepoType sets the value of RepoType.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetRepoType(val string) {
-	s.RepoType = val
-}
-
-// SetSha sets the value of Sha.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetSha(val string) {
-	s.Sha = val
-}
-
-// SetGated sets the value of Gated.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetGated(val APIKernelsNamespaceRepoRevisionRevGetOKGated) {
-	s.Gated = val
-}
-
-// SetResourceGroup sets the value of ResourceGroup.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetResourceGroup(val OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) {
-	s.ResourceGroup = val
-}
-
-// SetAuthorData sets the value of AuthorData.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetAuthorData(val OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) {
-	s.AuthorData = val
-}
-
-// SetFiles sets the value of Files.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetFiles(val []string) {
-	s.Files = val
-}
-
-// SetSupportedDriverFamilies sets the value of SupportedDriverFamilies.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetSupportedDriverFamilies(val []APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) {
-	s.SupportedDriverFamilies = val
-}
-
-// SetTrustedPublisher sets the value of TrustedPublisher.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOK) SetTrustedPublisher(val OptBool) {
-	s.TrustedPublisher = val
-}
-
-// APIKernelsNamespaceRepoRevisionRevGetOKAuthorData represents sum type.
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                                               APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1
-}
-
-// APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType is oneOf type of APIKernelsNamespaceRepoRevisionRevGetOKAuthorData.
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType string
-
-// Possible values for APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType.
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType = "APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData APIKernelsNamespaceRepoRevisionRevGetOKAuthorDataType = "APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1"
-)
-
-// IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 reports whether APIKernelsNamespaceRepoRevisionRevGetOKAuthorData is APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0() bool {
-	return s.Type == APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-}
-
-// IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 reports whether APIKernelsNamespaceRepoRevisionRevGetOKAuthorData is APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1() bool {
-	return s.Type == APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-}
-
-// SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 sets APIKernelsNamespaceRepoRevisionRevGetOKAuthorData to APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) {
-	s.Type = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 = v
-}
-
-// GetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 returns APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 and true boolean if APIKernelsNamespaceRepoRevisionRevGetOKAuthorData is APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) GetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0, true
-}
-
-// NewAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData returns new APIKernelsNamespaceRepoRevisionRevGetOKAuthorData from APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0.
-func NewAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0APIKernelsNamespaceRepoRevisionRevGetOKAuthorData(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData {
-	var s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	s.SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0(v)
-	return s
-}
-
-// SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 sets APIKernelsNamespaceRepoRevisionRevGetOKAuthorData to APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) {
-	s.Type = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 = v
-}
-
-// GetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 returns APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 and true boolean if APIKernelsNamespaceRepoRevisionRevGetOKAuthorData is APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) GetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1, true
-}
-
-// NewAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData returns new APIKernelsNamespaceRepoRevisionRevGetOKAuthorData from APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1.
-func NewAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1APIKernelsNamespaceRepoRevisionRevGetOKAuthorData(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData {
-	var s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	s.SetAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1(v)
-	return s
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0 struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID              string                                                    `json:"_id"`
-	AvatarUrl       string                                                    `json:"avatarUrl"`
-	Fullname        string                                                    `json:"fullname"`
-	Name            string                                                    `json:"name"`
-	IsHf            bool                                                      `json:"isHf"`
-	IsHfAdmin       bool                                                      `json:"isHfAdmin"`
-	IsMod           bool                                                      `json:"isMod"`
-	FollowerCount   OptFloat64                                                `json:"followerCount"`
-	Type            string                                                    `json:"type"`
-	Plan            OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan `json:"plan"`
-	IsUserFollowing OptBool                                                   `json:"isUserFollowing"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetID() string {
-	return s.ID
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetName() string {
-	return s.Name
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsHfAdmin returns the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetIsHfAdmin() bool {
-	return s.IsHfAdmin
-}
-
-// GetIsMod returns the value of IsMod.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetIsMod() bool {
-	return s.IsMod
-}
-
-// GetFollowerCount returns the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetFollowerCount() OptFloat64 {
-	return s.FollowerCount
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetType() string {
-	return s.Type
-}
-
-// GetPlan returns the value of Plan.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetPlan() OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan {
-	return s.Plan
-}
-
-// GetIsUserFollowing returns the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) GetIsUserFollowing() OptBool {
-	return s.IsUserFollowing
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetID(val string) {
-	s.ID = val
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetName(val string) {
-	s.Name = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsHfAdmin sets the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetIsHfAdmin(val bool) {
-	s.IsHfAdmin = val
-}
-
-// SetIsMod sets the value of IsMod.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetIsMod(val bool) {
-	s.IsMod = val
-}
-
-// SetFollowerCount sets the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetFollowerCount(val OptFloat64) {
-	s.FollowerCount = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetType(val string) {
-	s.Type = val
-}
-
-// SetPlan sets the value of Plan.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetPlan(val OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) {
-	s.Plan = val
-}
-
-// SetIsUserFollowing sets the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0) SetIsUserFollowing(val OptBool) {
-	s.IsUserFollowing = val
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan string
-
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan = "team"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan = "enterprise"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan = "plus"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia   APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan = "academia"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan values.
-func (APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) AllValues() []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan {
-	return []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan{
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan(data) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanTeam
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanEnterprise
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanPlus
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0PlanAcademia
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1 struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID              string                                                          `json:"_id"`
-	AvatarUrl       string                                                          `json:"avatarUrl"`
-	Fullname        string                                                          `json:"fullname"`
-	Name            string                                                          `json:"name"`
-	IsHf            bool                                                            `json:"isHf"`
-	IsHfAdmin       bool                                                            `json:"isHfAdmin"`
-	IsMod           bool                                                            `json:"isMod"`
-	FollowerCount   OptFloat64                                                      `json:"followerCount"`
-	Type            string                                                          `json:"type"`
-	IsPro           bool                                                            `json:"isPro"`
-	IsUserFollowing OptBool                                                         `json:"isUserFollowing"`
-	PrimaryOrg      OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg `json:"primaryOrg"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetID() string {
-	return s.ID
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetName() string {
-	return s.Name
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsHfAdmin returns the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetIsHfAdmin() bool {
-	return s.IsHfAdmin
-}
-
-// GetIsMod returns the value of IsMod.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetIsMod() bool {
-	return s.IsMod
-}
-
-// GetFollowerCount returns the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetFollowerCount() OptFloat64 {
-	return s.FollowerCount
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetType() string {
-	return s.Type
-}
-
-// GetIsPro returns the value of IsPro.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetIsPro() bool {
-	return s.IsPro
-}
-
-// GetIsUserFollowing returns the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetIsUserFollowing() OptBool {
-	return s.IsUserFollowing
-}
-
-// GetPrimaryOrg returns the value of PrimaryOrg.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) GetPrimaryOrg() OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg {
-	return s.PrimaryOrg
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetID(val string) {
-	s.ID = val
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetName(val string) {
-	s.Name = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsHfAdmin sets the value of IsHfAdmin.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetIsHfAdmin(val bool) {
-	s.IsHfAdmin = val
-}
-
-// SetIsMod sets the value of IsMod.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetIsMod(val bool) {
-	s.IsMod = val
-}
-
-// SetFollowerCount sets the value of FollowerCount.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetFollowerCount(val OptFloat64) {
-	s.FollowerCount = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetType(val string) {
-	s.Type = val
-}
-
-// SetIsPro sets the value of IsPro.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetIsPro(val bool) {
-	s.IsPro = val
-}
-
-// SetIsUserFollowing sets the value of IsUserFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetIsUserFollowing(val OptBool) {
-	s.IsUserFollowing = val
-}
-
-// SetPrimaryOrg sets the value of PrimaryOrg.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1) SetPrimaryOrg(val OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) {
-	s.PrimaryOrg = val
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg struct {
-	AvatarUrl             string                                                                  `json:"avatarUrl"`
-	Fullname              string                                                                  `json:"fullname"`
-	Name                  string                                                                  `json:"name"`
-	Type                  string                                                                  `json:"type"`
-	IsHf                  bool                                                                    `json:"isHf"`
-	IsFollowing           OptBool                                                                 `json:"isFollowing"`
-	Plan                  OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan     `json:"plan"`
-	Details               OptString                                                               `json:"details"`
-	HasPrivateMembersList OptBool                                                                 `json:"hasPrivateMembersList"`
-	UserRole              OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole `json:"userRole"`
-	NumUsers              OptFloat64                                                              `json:"numUsers"`
-}
-
-// GetAvatarUrl returns the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetAvatarUrl() string {
-	return s.AvatarUrl
-}
-
-// GetFullname returns the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetFullname() string {
-	return s.Fullname
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetName() string {
-	return s.Name
-}
-
-// GetType returns the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetType() string {
-	return s.Type
-}
-
-// GetIsHf returns the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetIsHf() bool {
-	return s.IsHf
-}
-
-// GetIsFollowing returns the value of IsFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetIsFollowing() OptBool {
-	return s.IsFollowing
-}
-
-// GetPlan returns the value of Plan.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetPlan() OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan {
-	return s.Plan
-}
-
-// GetDetails returns the value of Details.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetDetails() OptString {
-	return s.Details
-}
-
-// GetHasPrivateMembersList returns the value of HasPrivateMembersList.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetHasPrivateMembersList() OptBool {
-	return s.HasPrivateMembersList
-}
-
-// GetUserRole returns the value of UserRole.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetUserRole() OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole {
-	return s.UserRole
-}
-
-// GetNumUsers returns the value of NumUsers.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) GetNumUsers() OptFloat64 {
-	return s.NumUsers
-}
-
-// SetAvatarUrl sets the value of AvatarUrl.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetAvatarUrl(val string) {
-	s.AvatarUrl = val
-}
-
-// SetFullname sets the value of Fullname.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetFullname(val string) {
-	s.Fullname = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetName(val string) {
-	s.Name = val
-}
-
-// SetType sets the value of Type.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetType(val string) {
-	s.Type = val
-}
-
-// SetIsHf sets the value of IsHf.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetIsHf(val bool) {
-	s.IsHf = val
-}
-
-// SetIsFollowing sets the value of IsFollowing.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetIsFollowing(val OptBool) {
-	s.IsFollowing = val
-}
-
-// SetPlan sets the value of Plan.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetPlan(val OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) {
-	s.Plan = val
-}
-
-// SetDetails sets the value of Details.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetDetails(val OptString) {
-	s.Details = val
-}
-
-// SetHasPrivateMembersList sets the value of HasPrivateMembersList.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetHasPrivateMembersList(val OptBool) {
-	s.HasPrivateMembersList = val
-}
-
-// SetUserRole sets the value of UserRole.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetUserRole(val OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) {
-	s.UserRole = val
-}
-
-// SetNumUsers sets the value of NumUsers.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetNumUsers(val OptFloat64) {
-	s.NumUsers = val
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan string
-
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan = "team"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan = "enterprise"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan = "plus"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia   APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan = "academia"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan values.
-func (APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) AllValues() []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan {
-	return []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan{
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan(data) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanTeam
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanEnterprise
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanPlus
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlanAcademia
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole string
-
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole = "admin"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite       APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole = "write"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole = "contributor"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead        APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole = "read"
-	APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess    APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole = "no_access"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole values.
-func (APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) AllValues() []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole {
-	return []APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole{
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead,
-		APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole(data) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleAdmin
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleWrite
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleContributor
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleRead
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRoleNoAccess
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// APIKernelsNamespaceRepoRevisionRevGetOKGated represents sum type.
-type APIKernelsNamespaceRepoRevisionRevGetOKGated struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                                          APIKernelsNamespaceRepoRevisionRevGetOKGatedType
-	Bool                                          bool
-	APIKernelsNamespaceRepoRevisionRevGetOKGated1 APIKernelsNamespaceRepoRevisionRevGetOKGated1
-}
-
-// APIKernelsNamespaceRepoRevisionRevGetOKGatedType is oneOf type of APIKernelsNamespaceRepoRevisionRevGetOKGated.
-type APIKernelsNamespaceRepoRevisionRevGetOKGatedType string
-
-// Possible values for APIKernelsNamespaceRepoRevisionRevGetOKGatedType.
-const (
-	BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated                                          APIKernelsNamespaceRepoRevisionRevGetOKGatedType = "bool"
-	APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated APIKernelsNamespaceRepoRevisionRevGetOKGatedType = "APIKernelsNamespaceRepoRevisionRevGetOKGated1"
-)
-
-// IsBool reports whether APIKernelsNamespaceRepoRevisionRevGetOKGated is bool.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) IsBool() bool {
-	return s.Type == BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated
-}
-
-// IsAPIKernelsNamespaceRepoRevisionRevGetOKGated1 reports whether APIKernelsNamespaceRepoRevisionRevGetOKGated is APIKernelsNamespaceRepoRevisionRevGetOKGated1.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) IsAPIKernelsNamespaceRepoRevisionRevGetOKGated1() bool {
-	return s.Type == APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated
-}
-
-// SetBool sets APIKernelsNamespaceRepoRevisionRevGetOKGated to bool.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated) SetBool(v bool) {
-	s.Type = BoolAPIKernelsNamespaceRepoRevisionRevGetOKGated
-	s.Bool = v
-}
-
-// GetBool returns bool and true boolean if APIKernelsNamespaceRepoRevisionRevGetOKGated is bool.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) GetBool() (v bool, ok bool) {
-	if !s.IsBool() {
-		return v, false
-	}
-	return s.Bool, true
-}
-
-// NewBoolAPIKernelsNamespaceRepoRevisionRevGetOKGated returns new APIKernelsNamespaceRepoRevisionRevGetOKGated from bool.
-func NewBoolAPIKernelsNamespaceRepoRevisionRevGetOKGated(v bool) APIKernelsNamespaceRepoRevisionRevGetOKGated {
-	var s APIKernelsNamespaceRepoRevisionRevGetOKGated
-	s.SetBool(v)
-	return s
-}
-
-// SetAPIKernelsNamespaceRepoRevisionRevGetOKGated1 sets APIKernelsNamespaceRepoRevisionRevGetOKGated to APIKernelsNamespaceRepoRevisionRevGetOKGated1.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated) SetAPIKernelsNamespaceRepoRevisionRevGetOKGated1(v APIKernelsNamespaceRepoRevisionRevGetOKGated1) {
-	s.Type = APIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated
-	s.APIKernelsNamespaceRepoRevisionRevGetOKGated1 = v
-}
-
-// GetAPIKernelsNamespaceRepoRevisionRevGetOKGated1 returns APIKernelsNamespaceRepoRevisionRevGetOKGated1 and true boolean if APIKernelsNamespaceRepoRevisionRevGetOKGated is APIKernelsNamespaceRepoRevisionRevGetOKGated1.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated) GetAPIKernelsNamespaceRepoRevisionRevGetOKGated1() (v APIKernelsNamespaceRepoRevisionRevGetOKGated1, ok bool) {
-	if !s.IsAPIKernelsNamespaceRepoRevisionRevGetOKGated1() {
-		return v, false
-	}
-	return s.APIKernelsNamespaceRepoRevisionRevGetOKGated1, true
-}
-
-// NewAPIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated returns new APIKernelsNamespaceRepoRevisionRevGetOKGated from APIKernelsNamespaceRepoRevisionRevGetOKGated1.
-func NewAPIKernelsNamespaceRepoRevisionRevGetOKGated1APIKernelsNamespaceRepoRevisionRevGetOKGated(v APIKernelsNamespaceRepoRevisionRevGetOKGated1) APIKernelsNamespaceRepoRevisionRevGetOKGated {
-	var s APIKernelsNamespaceRepoRevisionRevGetOKGated
-	s.SetAPIKernelsNamespaceRepoRevisionRevGetOKGated1(v)
-	return s
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKGated1 string
-
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto   APIKernelsNamespaceRepoRevisionRevGetOKGated1 = "auto"
-	APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual APIKernelsNamespaceRepoRevisionRevGetOKGated1 = "manual"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoRevisionRevGetOKGated1 values.
-func (APIKernelsNamespaceRepoRevisionRevGetOKGated1) AllValues() []APIKernelsNamespaceRepoRevisionRevGetOKGated1 {
-	return []APIKernelsNamespaceRepoRevisionRevGetOKGated1{
-		APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto,
-		APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKGated1) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKGated1) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoRevisionRevGetOKGated1(data) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1Auto
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKGated1Manual
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup struct {
-	// A hex string of 24 characters representing an ObjectId.
-	ID       string     `json:"id"`
-	Name     string     `json:"name"`
-	NumUsers OptFloat64 `json:"numUsers"`
-}
-
-// GetID returns the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) GetID() string {
-	return s.ID
-}
-
-// GetName returns the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) GetName() string {
-	return s.Name
-}
-
-// GetNumUsers returns the value of NumUsers.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) GetNumUsers() OptFloat64 {
-	return s.NumUsers
-}
-
-// SetID sets the value of ID.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetID(val string) {
-	s.ID = val
-}
-
-// SetName sets the value of Name.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetName(val string) {
-	s.Name = val
-}
-
-// SetNumUsers sets the value of NumUsers.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetNumUsers(val OptFloat64) {
-	s.NumUsers = val
-}
-
-type APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem string
-
-const (
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda   APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "cuda"
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm   APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "rocm"
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal  APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "metal"
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu    APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "xpu"
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU    APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "cpu"
-	APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem = "webgpu"
-)
-
-// AllValues returns all APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem values.
-func (APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) AllValues() []APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem {
-	return []APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem{
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda,
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm,
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal,
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu,
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU,
-		APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) MarshalText() ([]byte, error) {
-	switch s {
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU:
-		return []byte(s), nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem) UnmarshalText(data []byte) error {
-	switch APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItem(data) {
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCuda
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemRocm
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemMetal
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemXpu
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemCPU
-		return nil
-	case APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu:
-		*s = APIKernelsNamespaceRepoRevisionRevGetOKSupportedDriverFamiliesItemWebgpu
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -27709,8 +25722,8 @@ func (*APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatus) aPIModelsNamespac
 type APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -27721,7 +25734,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetXe
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() string {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -27736,7 +25749,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetXe
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val string) {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -27802,8 +25815,8 @@ func (*APIModelsNamespaceRepoLfsFilesDuplicatePostOK) aPIModelsNamespaceRepoLfsF
 type APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -27814,7 +25827,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetXetHash() s
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() string {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -27829,7 +25842,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetXetHash(val
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val string) {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -27865,7 +25878,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReq) SetFiles(val []APIModel
 
 type APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem struct {
 	XetHash  string    `json:"xetHash"`
-	SHA256   string    `json:"sha256"`
+	SHA256   OptString `json:"sha256"`
 	Filename OptString `json:"filename"`
 }
 
@@ -27875,7 +25888,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetXetHash() s
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() string {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -27890,7 +25903,7 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetXetHash(val
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val string) {
+func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -30654,6 +28667,8 @@ type APIModelsNamespaceRepoPreuploadRevPostOKFilesItem struct {
 	// The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the
 	// lfs oid.
 	Oid OptString `json:"oid"`
+	// Xet hash of the large file already at this path, Xet V2 repositories only.
+	XetHash OptString `json:"xetHash"`
 }
 
 // GetPath returns the value of Path.
@@ -30676,6 +28691,11 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) GetOid() OptString {
 	return s.Oid
 }
 
+// GetXetHash returns the value of XetHash.
+func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) GetXetHash() OptString {
+	return s.XetHash
+}
+
 // SetPath sets the value of Path.
 func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) SetPath(val string) {
 	s.Path = val
@@ -30696,11 +28716,17 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) SetOid(val OptString
 	s.Oid = val
 }
 
+// SetXetHash sets the value of XetHash.
+func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItem) SetXetHash(val OptString) {
+	s.XetHash = val
+}
+
 type APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode string
 
 const (
 	APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs     APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "lfs"
 	APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "regular"
+	APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet     APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "xet"
 )
 
 // AllValues returns all APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode values.
@@ -30708,6 +28734,7 @@ func (APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) AllValues() [
 	return []APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode{
 		APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs,
 		APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular,
+		APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet,
 	}
 }
 
@@ -30717,6 +28744,8 @@ func (s APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) MarshalText
 	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs:
 		return []byte(s), nil
 	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
+		return []byte(s), nil
+	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -30731,6 +28760,9 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) UnmarshalT
 		return nil
 	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+		return nil
+	case APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APIModelsNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -30747,6 +28779,10 @@ type APIModelsNamespaceRepoPreuploadRevPostReq struct {
 	// Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of
 	// `.gitignore` for the revision.
 	GitIgnore OptString `json:"gitIgnore"`
+	// Set to true to receive `uploadMode: "xet"` for large files in Xet V2 repositories and commit them
+	// with `lfsFile` entries of `algo: "xet"`. Otherwise they get `uploadMode: "lfs"`, upload with Xet,
+	// and commit the sha256.
+	SupportsXetUploadMode OptBool `json:"supportsXetUploadMode"`
 }
 
 // GetFiles returns the value of Files.
@@ -30764,6 +28800,11 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostReq) GetGitIgnore() OptString {
 	return s.GitIgnore
 }
 
+// GetSupportsXetUploadMode returns the value of SupportsXetUploadMode.
+func (s *APIModelsNamespaceRepoPreuploadRevPostReq) GetSupportsXetUploadMode() OptBool {
+	return s.SupportsXetUploadMode
+}
+
 // SetFiles sets the value of Files.
 func (s *APIModelsNamespaceRepoPreuploadRevPostReq) SetFiles(val []APIModelsNamespaceRepoPreuploadRevPostReqFilesItem) {
 	s.Files = val
@@ -30777,6 +28818,11 @@ func (s *APIModelsNamespaceRepoPreuploadRevPostReq) SetGitAttributes(val OptStri
 // SetGitIgnore sets the value of GitIgnore.
 func (s *APIModelsNamespaceRepoPreuploadRevPostReq) SetGitIgnore(val OptString) {
 	s.GitIgnore = val
+}
+
+// SetSupportsXetUploadMode sets the value of SupportsXetUploadMode.
+func (s *APIModelsNamespaceRepoPreuploadRevPostReq) SetSupportsXetUploadMode(val OptBool) {
+	s.SupportsXetUploadMode = val
 }
 
 type APIModelsNamespaceRepoPreuploadRevPostReqFilesItem struct {
@@ -35622,6 +33668,7 @@ const (
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsProfile                             APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.profile"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsResourceGroups                      APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.resource_groups"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating                     APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.publisher_gating"
+	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories                   APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.gated_repositories"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders                  APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.inference_providers"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProvidersKeysAdd           APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.inference_providers.keys.add"
 	APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProvidersKeysRemove        APIOrganizationsNameAuditLogExportGetOKItemType = "org.settings.inference_providers.keys.remove"
@@ -35780,6 +33827,7 @@ func (APIOrganizationsNameAuditLogExportGetOKItemType) AllValues() []APIOrganiza
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsProfile,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsResourceGroups,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating,
+		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProvidersKeysAdd,
 		APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProvidersKeysRemove,
@@ -35981,6 +34029,8 @@ func (s APIOrganizationsNameAuditLogExportGetOKItemType) MarshalText() ([]byte, 
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsResourceGroups:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating:
+		return []byte(s), nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories:
 		return []byte(s), nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders:
 		return []byte(s), nil
@@ -36338,6 +34388,9 @@ func (s *APIOrganizationsNameAuditLogExportGetOKItemType) UnmarshalText(data []b
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsPublisherGating
+		return nil
+	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories:
+		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsGatedRepositories
 		return nil
 	case APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders:
 		*s = APIOrganizationsNameAuditLogExportGetOKItemTypeOrgSettingsInferenceProviders
@@ -49882,6 +47935,34 @@ func (s *APIOrganizationsNameSettingsOAuthAppsGetOKItemStatus) UnmarshalText(dat
 	}
 }
 
+type APIOrganizationsNameSettingsOAuthAppsPostOK struct {
+	RequiresApproval bool `json:"requiresApproval"`
+}
+
+// GetRequiresApproval returns the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) GetRequiresApproval() bool {
+	return s.RequiresApproval
+}
+
+// SetRequiresApproval sets the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostOK) SetRequiresApproval(val bool) {
+	s.RequiresApproval = val
+}
+
+type APIOrganizationsNameSettingsOAuthAppsPostReq struct {
+	RequiresApproval bool `json:"requiresApproval"`
+}
+
+// GetRequiresApproval returns the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) GetRequiresApproval() bool {
+	return s.RequiresApproval
+}
+
+// SetRequiresApproval sets the value of RequiresApproval.
+func (s *APIOrganizationsNameSettingsOAuthAppsPostReq) SetRequiresApproval(val bool) {
+	s.RequiresApproval = val
+}
+
 // APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders wraps string with response headers.
 type APIOrganizationsNameSettingsPublisherAnalyticsExportGetOKHeaders struct {
 	ContentDisposition OptString
@@ -50849,6 +48930,7 @@ const (
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite                       APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "job.write"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead                        APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "vps.read"
 	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite                       APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "vps.write"
+	APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite                   APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem = "zero-gpu.write"
 )
 
 // AllValues returns all APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItem values.
@@ -50940,6 +49022,7 @@ func (APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermission
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemJobWrite,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead,
 		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite,
+		APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite,
 	}
 }
 
@@ -51117,6 +49200,8 @@ func (s APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissi
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsRead:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -51383,6 +49468,9 @@ func (s *APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermiss
 		return nil
 	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite:
 		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemVpsWrite
+		return nil
+	case APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite:
+		*s = APIOrganizationsNameSettingsTokensGetOKItemFineGrainedScopedItemPermissionsItemZeroGpuWrite
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -74215,8 +72303,8 @@ func (*APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatus) aPISpacesNamespac
 type APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -74227,7 +72315,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetXe
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() string {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -74242,7 +72330,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetXe
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val string) {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostMultiStatusFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -74308,8 +72396,8 @@ func (*APISpacesNamespaceRepoLfsFilesDuplicatePostOK) aPISpacesNamespaceRepoLfsF
 type APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem struct {
 	// Xet content hash of the file that failed.
 	XetHash string `json:"xetHash"`
-	// Sha256 of the file that failed.
-	SHA256 string `json:"sha256"`
+	// Sha256 of the file that failed, if given.
+	SHA256 OptString `json:"sha256"`
 	// Error message.
 	Error string `json:"error"`
 }
@@ -74320,7 +72408,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetXetHash() s
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() string {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -74335,7 +72423,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetXetHash(val
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val string) {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostOKFailedItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -74371,7 +72459,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReq) SetFiles(val []APISpace
 
 type APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem struct {
 	XetHash  string    `json:"xetHash"`
-	SHA256   string    `json:"sha256"`
+	SHA256   OptString `json:"sha256"`
 	Filename OptString `json:"filename"`
 }
 
@@ -74381,7 +72469,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetXetHash() s
 }
 
 // GetSHA256 returns the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() string {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) GetSHA256() OptString {
 	return s.SHA256
 }
 
@@ -74396,7 +72484,7 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetXetHash(val
 }
 
 // SetSHA256 sets the value of SHA256.
-func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val string) {
+func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqFilesItem) SetSHA256(val OptString) {
 	s.SHA256 = val
 }
 
@@ -77160,6 +75248,8 @@ type APISpacesNamespaceRepoPreuploadRevPostOKFilesItem struct {
 	// The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the
 	// lfs oid.
 	Oid OptString `json:"oid"`
+	// Xet hash of the large file already at this path, Xet V2 repositories only.
+	XetHash OptString `json:"xetHash"`
 }
 
 // GetPath returns the value of Path.
@@ -77182,6 +75272,11 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) GetOid() OptString {
 	return s.Oid
 }
 
+// GetXetHash returns the value of XetHash.
+func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) GetXetHash() OptString {
+	return s.XetHash
+}
+
 // SetPath sets the value of Path.
 func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) SetPath(val string) {
 	s.Path = val
@@ -77202,11 +75297,17 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) SetOid(val OptString
 	s.Oid = val
 }
 
+// SetXetHash sets the value of XetHash.
+func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItem) SetXetHash(val OptString) {
+	s.XetHash = val
+}
+
 type APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode string
 
 const (
 	APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs     APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "lfs"
 	APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "regular"
+	APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet     APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode = "xet"
 )
 
 // AllValues returns all APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode values.
@@ -77214,6 +75315,7 @@ func (APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) AllValues() [
 	return []APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode{
 		APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs,
 		APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular,
+		APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet,
 	}
 }
 
@@ -77223,6 +75325,8 @@ func (s APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) MarshalText
 	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeLfs:
 		return []byte(s), nil
 	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
+		return []byte(s), nil
+	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -77237,6 +75341,9 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadMode) UnmarshalT
 		return nil
 	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular:
 		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeRegular
+		return nil
+	case APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet:
+		*s = APISpacesNamespaceRepoPreuploadRevPostOKFilesItemUploadModeXet
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -77253,6 +75360,10 @@ type APISpacesNamespaceRepoPreuploadRevPostReq struct {
 	// Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of
 	// `.gitignore` for the revision.
 	GitIgnore OptString `json:"gitIgnore"`
+	// Set to true to receive `uploadMode: "xet"` for large files in Xet V2 repositories and commit them
+	// with `lfsFile` entries of `algo: "xet"`. Otherwise they get `uploadMode: "lfs"`, upload with Xet,
+	// and commit the sha256.
+	SupportsXetUploadMode OptBool `json:"supportsXetUploadMode"`
 }
 
 // GetFiles returns the value of Files.
@@ -77270,6 +75381,11 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostReq) GetGitIgnore() OptString {
 	return s.GitIgnore
 }
 
+// GetSupportsXetUploadMode returns the value of SupportsXetUploadMode.
+func (s *APISpacesNamespaceRepoPreuploadRevPostReq) GetSupportsXetUploadMode() OptBool {
+	return s.SupportsXetUploadMode
+}
+
 // SetFiles sets the value of Files.
 func (s *APISpacesNamespaceRepoPreuploadRevPostReq) SetFiles(val []APISpacesNamespaceRepoPreuploadRevPostReqFilesItem) {
 	s.Files = val
@@ -77283,6 +75399,11 @@ func (s *APISpacesNamespaceRepoPreuploadRevPostReq) SetGitAttributes(val OptStri
 // SetGitIgnore sets the value of GitIgnore.
 func (s *APISpacesNamespaceRepoPreuploadRevPostReq) SetGitIgnore(val OptString) {
 	s.GitIgnore = val
+}
+
+// SetSupportsXetUploadMode sets the value of SupportsXetUploadMode.
+func (s *APISpacesNamespaceRepoPreuploadRevPostReq) SetSupportsXetUploadMode(val OptBool) {
+	s.SupportsXetUploadMode = val
 }
 
 type APISpacesNamespaceRepoPreuploadRevPostReqFilesItem struct {
@@ -99010,282 +97131,6 @@ func (o OptAPIJobsNamespaceCountGetStage) Or(d APIJobsNamespaceCountGetStage) AP
 	return d
 }
 
-// NewOptAPIKernelsNamespaceRepoGetOKAuthorData returns new OptAPIKernelsNamespaceRepoGetOKAuthorData with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKAuthorData(v APIKernelsNamespaceRepoGetOKAuthorData) OptAPIKernelsNamespaceRepoGetOKAuthorData {
-	return OptAPIKernelsNamespaceRepoGetOKAuthorData{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKAuthorData is optional APIKernelsNamespaceRepoGetOKAuthorData.
-type OptAPIKernelsNamespaceRepoGetOKAuthorData struct {
-	Value APIKernelsNamespaceRepoGetOKAuthorData
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKAuthorData was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData) Reset() {
-	var v APIKernelsNamespaceRepoGetOKAuthorData
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData) SetTo(v APIKernelsNamespaceRepoGetOKAuthorData) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData) Get() (v APIKernelsNamespaceRepoGetOKAuthorData, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData) Or(d APIKernelsNamespaceRepoGetOKAuthorData) APIKernelsNamespaceRepoGetOKAuthorData {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoGetOKAuthorData0Plan returns new OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKAuthorData0Plan(v APIKernelsNamespaceRepoGetOKAuthorData0Plan) OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan {
-	return OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan is optional APIKernelsNamespaceRepoGetOKAuthorData0Plan.
-type OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan struct {
-	Value APIKernelsNamespaceRepoGetOKAuthorData0Plan
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Reset() {
-	var v APIKernelsNamespaceRepoGetOKAuthorData0Plan
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) SetTo(v APIKernelsNamespaceRepoGetOKAuthorData0Plan) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Get() (v APIKernelsNamespaceRepoGetOKAuthorData0Plan, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData0Plan) Or(d APIKernelsNamespaceRepoGetOKAuthorData0Plan) APIKernelsNamespaceRepoGetOKAuthorData0Plan {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg returns new OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg {
-	return OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg is optional APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg.
-type OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg struct {
-	Value APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Reset() {
-	var v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) SetTo(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Get() (v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) Or(d APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg) APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrg {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan returns new OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan {
-	return OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan is optional APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan.
-type OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan struct {
-	Value APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Reset() {
-	var v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) SetTo(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Get() (v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) Or(d APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan) APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgPlan {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole returns new OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole {
-	return OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole is optional APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole.
-type OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole struct {
-	Value APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Reset() {
-	var v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) SetTo(v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Get() (v APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) Or(d APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole) APIKernelsNamespaceRepoGetOKAuthorData1PrimaryOrgUserRole {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoGetOKResourceGroup returns new OptAPIKernelsNamespaceRepoGetOKResourceGroup with value set to v.
-func NewOptAPIKernelsNamespaceRepoGetOKResourceGroup(v APIKernelsNamespaceRepoGetOKResourceGroup) OptAPIKernelsNamespaceRepoGetOKResourceGroup {
-	return OptAPIKernelsNamespaceRepoGetOKResourceGroup{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoGetOKResourceGroup is optional APIKernelsNamespaceRepoGetOKResourceGroup.
-type OptAPIKernelsNamespaceRepoGetOKResourceGroup struct {
-	Value APIKernelsNamespaceRepoGetOKResourceGroup
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoGetOKResourceGroup was set.
-func (o OptAPIKernelsNamespaceRepoGetOKResourceGroup) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoGetOKResourceGroup) Reset() {
-	var v APIKernelsNamespaceRepoGetOKResourceGroup
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoGetOKResourceGroup) SetTo(v APIKernelsNamespaceRepoGetOKResourceGroup) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoGetOKResourceGroup) Get() (v APIKernelsNamespaceRepoGetOKResourceGroup, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoGetOKResourceGroup) Or(d APIKernelsNamespaceRepoGetOKResourceGroup) APIKernelsNamespaceRepoGetOKResourceGroup {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq returns new OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq with value set to v.
 func NewOptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq(v APIKernelsNamespaceRepoLfsFilesDuplicatePostReq) OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq {
 	return OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq{
@@ -99326,286 +97171,6 @@ func (o OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) Get() (v APIKernelsN
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIKernelsNamespaceRepoLfsFilesDuplicatePostReq) Or(d APIKernelsNamespaceRepoLfsFilesDuplicatePostReq) APIKernelsNamespaceRepoLfsFilesDuplicatePostReq {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData is optional APIKernelsNamespaceRepoRevisionRevGetOKAuthorData.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData) Or(d APIKernelsNamespaceRepoRevisionRevGetOKAuthorData) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan is optional APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) Or(d APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData0Plan {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg is optional APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) Or(d APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrg {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan is optional APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) IsSet() bool {
-	return o.Set
-}
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) Or(d APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgPlan {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole is optional APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) IsSet() bool {
-	return o.Set
-}
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) Or(d APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole) APIKernelsNamespaceRepoRevisionRevGetOKAuthorData1PrimaryOrgUserRole {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup returns new OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup with value set to v.
-func NewOptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup(v APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup {
-	return OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup is optional APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup.
-type OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup struct {
-	Value APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup
-	Set   bool
-}
-
-// IsSet returns true if OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Reset() {
-	var v APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) SetTo(v APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Get() (v APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) Or(d APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup) APIKernelsNamespaceRepoRevisionRevGetOKResourceGroup {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -103440,6 +101005,52 @@ func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Get() (v A
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) Or(d APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy) APIOrganizationsNameSettingsOAuthAppsGetOKItemRequestedBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIOrganizationsNameSettingsOAuthAppsPostReq returns new OptAPIOrganizationsNameSettingsOAuthAppsPostReq with value set to v.
+func NewOptAPIOrganizationsNameSettingsOAuthAppsPostReq(v APIOrganizationsNameSettingsOAuthAppsPostReq) OptAPIOrganizationsNameSettingsOAuthAppsPostReq {
+	return OptAPIOrganizationsNameSettingsOAuthAppsPostReq{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIOrganizationsNameSettingsOAuthAppsPostReq is optional APIOrganizationsNameSettingsOAuthAppsPostReq.
+type OptAPIOrganizationsNameSettingsOAuthAppsPostReq struct {
+	Value APIOrganizationsNameSettingsOAuthAppsPostReq
+	Set   bool
+}
+
+// IsSet returns true if OptAPIOrganizationsNameSettingsOAuthAppsPostReq was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsPostReq) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsPostReq) Reset() {
+	var v APIOrganizationsNameSettingsOAuthAppsPostReq
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIOrganizationsNameSettingsOAuthAppsPostReq) SetTo(v APIOrganizationsNameSettingsOAuthAppsPostReq) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsPostReq) Get() (v APIOrganizationsNameSettingsOAuthAppsPostReq, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIOrganizationsNameSettingsOAuthAppsPostReq) Or(d APIOrganizationsNameSettingsOAuthAppsPostReq) APIOrganizationsNameSettingsOAuthAppsPostReq {
 	if v, ok := o.Get(); ok {
 		return v
 	}

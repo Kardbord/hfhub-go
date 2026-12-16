@@ -4815,7 +4815,8 @@
                                       "job.read",
                                       "job.write",
                                       "vps.read",
-                                      "vps.write"
+                                      "vps.write",
+                                      "zero-gpu.write"
                                     ]
                                   },
                                   "description": "Permissions the token holds on the entity"
@@ -5227,6 +5228,81 @@
               "maximum": 100
             },
             "required": false
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      },
+      "post": {
+        "description": "Turn admin approval of third-party OAuth apps on or off.\nWhile it's on, OAuth tokens only get a member's rights in the organization for apps an admin has approved.\nThird-party means any app not made by Hugging Face and not owned by or bound to the organization.\nThat includes the apps of the organization's own Spaces, because any member who can write to a Space can enable OAuth on it.",
+        "summary": "OAuth app policy",
+        "tags": [
+          "orgs"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "requiresApproval": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "requiresApproval"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "requiresApproval": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "requiresApproval"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The organization's OAuth app policy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "x-badges": [
@@ -5757,6 +5833,7 @@
                           "org.settings.profile",
                           "org.settings.resource_groups",
                           "org.settings.publisher_gating",
+                          "org.settings.gated_repositories",
                           "org.settings.inference_providers",
                           "org.settings.inference_providers.keys.add",
                           "org.settings.inference_providers.keys.remove",
@@ -25622,6 +25699,18 @@
             "required": false
           },
           {
+            "name": "billed_resource_group_id",
+            "in": "query",
+            "schema": {
+              "description": "Resource group the endpoint is billed to, checked against its spend limit when `incur_cost` is set. Unlike `resource_group_id`, it doesn't change the access check.",
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            },
+            "required": false
+          },
+          {
             "name": "repo_id",
             "in": "query",
             "schema": {
@@ -25829,6 +25918,18 @@
             "name": "resource_group_id",
             "in": "query",
             "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            },
+            "required": false
+          },
+          {
+            "name": "billed_resource_group_id",
+            "in": "query",
+            "schema": {
+              "description": "Resource group the endpoint is billed to, checked against its spend limit when `incur_cost` is set. Unlike `resource_group_id`, it doesn't change the access check.",
               "type": "string",
               "minLength": 24,
               "maxLength": 24,
@@ -26603,9 +26704,16 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "type": "string",
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "contentMediaType": "application/json"
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "required": false
           },
@@ -26858,9 +26966,16 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "type": "string",
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "contentMediaType": "application/json"
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "required": false
           },
@@ -27113,9 +27228,16 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "type": "string",
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "contentMediaType": "application/json"
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "required": false
           },
@@ -27228,8 +27350,7 @@
                         }
                       },
                       "required": [
-                        "xetHash",
-                        "sha256"
+                        "xetHash"
                       ]
                     }
                   }
@@ -27276,8 +27397,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27286,7 +27407,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27339,8 +27459,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27349,7 +27469,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27451,8 +27570,7 @@
                         }
                       },
                       "required": [
-                        "xetHash",
-                        "sha256"
+                        "xetHash"
                       ]
                     }
                   }
@@ -27499,8 +27617,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27509,7 +27627,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27562,8 +27679,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27572,7 +27689,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27674,8 +27790,7 @@
                         }
                       },
                       "required": [
-                        "xetHash",
-                        "sha256"
+                        "xetHash"
                       ]
                     }
                   }
@@ -27722,8 +27837,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27732,7 +27847,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27785,8 +27899,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27795,7 +27909,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -27897,8 +28010,7 @@
                         }
                       },
                       "required": [
-                        "xetHash",
-                        "sha256"
+                        "xetHash"
                       ]
                     }
                   }
@@ -27945,8 +28057,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -27955,7 +28067,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -28008,8 +28119,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -28018,7 +28129,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -28120,8 +28230,7 @@
                         }
                       },
                       "required": [
-                        "xetHash",
-                        "sha256"
+                        "xetHash"
                       ]
                     }
                   }
@@ -28168,8 +28277,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -28178,7 +28287,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -28231,8 +28339,8 @@
                             "description": "Xet content hash of the file that failed"
                           },
                           "sha256": {
-                            "type": "string",
-                            "description": "sha256 of the file that failed"
+                            "description": "sha256 of the file that failed, if given",
+                            "type": "string"
                           },
                           "error": {
                             "type": "string",
@@ -28241,7 +28349,6 @@
                         },
                         "required": [
                           "xetHash",
-                          "sha256",
                           "error"
                         ],
                         "additionalProperties": false
@@ -31215,6 +31322,10 @@
                   "gitIgnore": {
                     "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of `.gitignore` for the revision.",
                     "type": "string"
+                  },
+                  "supportsXetUploadMode": {
+                    "description": "Set to true to receive `uploadMode: \"xet\"` for large files in Xet V2 repositories and commit them with `lfsFile` entries of `algo: \"xet\"`. Otherwise they get `uploadMode: \"lfs\"`, upload with Xet, and commit the sha256.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -31244,7 +31355,8 @@
                             "type": "string",
                             "enum": [
                               "lfs",
-                              "regular"
+                              "regular",
+                              "xet"
                             ]
                           },
                           "shouldIgnore": {
@@ -31252,6 +31364,10 @@
                           },
                           "oid": {
                             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the lfs oid.",
+                            "type": "string"
+                          },
+                          "xetHash": {
+                            "description": "Xet hash of the large file already at this path, Xet V2 repositories only.",
                             "type": "string"
                           }
                         },
@@ -31360,6 +31476,10 @@
                   "gitIgnore": {
                     "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of `.gitignore` for the revision.",
                     "type": "string"
+                  },
+                  "supportsXetUploadMode": {
+                    "description": "Set to true to receive `uploadMode: \"xet\"` for large files in Xet V2 repositories and commit them with `lfsFile` entries of `algo: \"xet\"`. Otherwise they get `uploadMode: \"lfs\"`, upload with Xet, and commit the sha256.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -31389,7 +31509,8 @@
                             "type": "string",
                             "enum": [
                               "lfs",
-                              "regular"
+                              "regular",
+                              "xet"
                             ]
                           },
                           "shouldIgnore": {
@@ -31397,6 +31518,10 @@
                           },
                           "oid": {
                             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the lfs oid.",
+                            "type": "string"
+                          },
+                          "xetHash": {
+                            "description": "Xet hash of the large file already at this path, Xet V2 repositories only.",
                             "type": "string"
                           }
                         },
@@ -31505,6 +31630,10 @@
                   "gitIgnore": {
                     "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of `.gitignore` for the revision.",
                     "type": "string"
+                  },
+                  "supportsXetUploadMode": {
+                    "description": "Set to true to receive `uploadMode: \"xet\"` for large files in Xet V2 repositories and commit them with `lfsFile` entries of `algo: \"xet\"`. Otherwise they get `uploadMode: \"lfs\"`, upload with Xet, and commit the sha256.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -31534,7 +31663,8 @@
                             "type": "string",
                             "enum": [
                               "lfs",
-                              "regular"
+                              "regular",
+                              "xet"
                             ]
                           },
                           "shouldIgnore": {
@@ -31542,6 +31672,10 @@
                           },
                           "oid": {
                             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the lfs oid.",
+                            "type": "string"
+                          },
+                          "xetHash": {
+                            "description": "Xet hash of the large file already at this path, Xet V2 repositories only.",
                             "type": "string"
                           }
                         },
@@ -32426,7 +32560,7 @@
     },
     "/api/models/{namespace}/{repo}/commit/{rev}": {
       "post": {
-        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
+        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
         "summary": "Commit",
         "tags": [
           "models"
@@ -32535,7 +32669,7 @@
     },
     "/api/datasets/{namespace}/{repo}/commit/{rev}": {
       "post": {
-        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
+        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
         "summary": "Commit",
         "tags": [
           "datasets"
@@ -32644,7 +32778,7 @@
     },
     "/api/spaces/{namespace}/{repo}/commit/{rev}": {
       "post": {
-        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - 40-character hex SHA)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
+        "description": "For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit.\n\nJSON-lines payload:\n```json\n{\n  \"key\": \"header\",\n  \"value\": {\n    \"summary\": \"string (REQUIRED)\",\n    \"description\": \"string (OPTIONAL - defaults to empty string)\",\n    \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  }\n}\n{\n  \"key\": \"file\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\",\n    \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n    \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n{\n  \"key\": \"deletedEntry\",\n  \"value\": {\n    \"path\": \"string (REQUIRED)\"\n  }\n}\n{\n  \"key\": \"lfsFile\",\n  \"value\": {\n    \"path\": \"string (REQUIRED - max 1000 chars)\",\n    \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n    \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n    \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n    \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n  }\n}\n```\n\nJSON payload:\n```json\n{\n  \"summary\": \"string (REQUIRED)\",\n  \"description\": \"string (OPTIONAL - defaults to empty string)\",\n  \"parentCommit\": \"string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\"\n  \"files\": [\n    {\n      \"path\": \"string (REQUIRED)\",\n      \"content\": \"string (OPTIONAL - required if oldPath not set)\",\n      \"encoding\": \"utf-8 | base64 (OPTIONAL - defaults to utf-8)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ],\n  \"deletedEntries\": [\n    {\n      \"path\": \"string (REQUIRED)\"\n    }\n  ],\n  \"lfsFiles\": [\n    {\n      \"path\": \"string (REQUIRED - max 1000 chars)\",\n      \"oid\": \"string (OPTIONAL - required if oldPath not set, 64 hex chars)\",\n      \"algo\": \"sha256 (OPTIONAL - only sha256 supported)\",\n      \"size\": \"number (OPTIONAL - required if oldPath is set)\",\n      \"oldPath\": \"string (OPTIONAL - for move/rename operations)\"\n    }\n  ]\n}\n```\n",
         "summary": "Commit",
         "tags": [
           "spaces"
@@ -47604,6 +47738,25 @@
                     },
                     "trustedPublisher": {
                       "type": "boolean"
+                    },
+                    "hashAlgorithm": {
+                      "type": "string",
+                      "enum": [
+                        "sha1",
+                        "sha256"
+                      ]
+                    },
+                    "storageVersion": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "const": 1
+                        },
+                        {
+                          "type": "number",
+                          "const": 2
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -47929,6 +48082,25 @@
                     },
                     "trustedPublisher": {
                       "type": "boolean"
+                    },
+                    "hashAlgorithm": {
+                      "type": "string",
+                      "enum": [
+                        "sha1",
+                        "sha256"
+                      ]
+                    },
+                    "storageVersion": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "const": 1
+                        },
+                        {
+                          "type": "number",
+                          "const": 2
+                        }
+                      ]
                     }
                   },
                   "required": [
