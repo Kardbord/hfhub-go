@@ -82,7 +82,6 @@ var operationRolesBearerAuth = map[string][]string{
 	APIJobsNamespaceAuthCheckPermsPostOperation:                                         []string{},
 	APIJobsNamespaceCountGetOperation:                                                   []string{},
 	APIJobsNamespaceJobIdAuthCheckPermsPostOperation:                                    []string{},
-	APIJobsNamespaceLabelCountsGetOperation:                                             []string{},
 	APIKernelsNamespaceRepoLfsFilesDuplicatePostOperation:                               []string{},
 	APIKernelsNamespaceRepoScanGetOperation:                                             []string{},
 	APIModelsNamespaceRepoCommitRevPostOperation:                                        []string{},

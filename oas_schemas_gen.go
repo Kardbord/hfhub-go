@@ -275,6 +275,8 @@ type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 struc
 	IsOrgMember   OptBool                                                                          `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                          `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                       `json:"_id"`
 	AvatarUrl       string                                                                       `json:"avatarUrl"`
@@ -307,6 +309,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetAgent() OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -384,6 +391,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetAgent(val OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -437,6 +449,43 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp struct {
@@ -582,6 +631,8 @@ type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 struc
 	IsOrgMember   OptBool                                                                          `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                          `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                             `json:"_id"`
 	AvatarUrl       string                                                                             `json:"avatarUrl"`
@@ -615,6 +666,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetAgent() OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -697,6 +753,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetAgent(val OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -755,6 +816,43 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp struct {
@@ -2301,6 +2399,8 @@ type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                            `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                            `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                         `json:"_id"`
 	AvatarUrl       string                                                         `json:"avatarUrl"`
@@ -2333,6 +2433,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) GetIsBlockedBy
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) GetAgent() OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -2410,6 +2515,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetOauthApp(va
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetAgent(val OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -2463,6 +2573,43 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetPlan(val Op
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp struct {
@@ -2608,6 +2755,8 @@ type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                            `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                            `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                               `json:"_id"`
 	AvatarUrl       string                                                               `json:"avatarUrl"`
@@ -2641,6 +2790,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) GetIsBlockedBy
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) GetAgent() OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -2723,6 +2877,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetOauthApp(va
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetAgent(val OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -2781,6 +2940,43 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetIsUserFollo
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp struct {
@@ -4449,6 +4645,8 @@ type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                                 `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                 `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                              `json:"_id"`
 	AvatarUrl       string                                                              `json:"avatarUrl"`
@@ -4481,6 +4679,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetIsBloc
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetAgent() OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -4558,6 +4761,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetOauthA
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetAgent(val OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -4611,6 +4819,43 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetPlan(v
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp struct {
@@ -4756,6 +5001,8 @@ type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                                 `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                 `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                    `json:"_id"`
 	AvatarUrl       string                                                                    `json:"avatarUrl"`
@@ -4789,6 +5036,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetIsBloc
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetAgent() OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -4871,6 +5123,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetOauthA
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetAgent(val OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -4929,6 +5186,43 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetIsUser
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp struct {
@@ -6475,6 +6769,8 @@ type APIBlogSlugCommentPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                   `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                   `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                `json:"_id"`
 	AvatarUrl       string                                                `json:"avatarUrl"`
@@ -6507,6 +6803,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) GetIsBlockedByMe() OptB
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) GetAgent() OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -6584,6 +6885,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetOauthApp(val OptAPIB
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetAgent(val OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -6637,6 +6943,43 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetPlan(val OptAPIBlogS
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp struct {
@@ -6782,6 +7125,8 @@ type APIBlogSlugCommentPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                   `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                   `json:"isBlockedByMe"`
 	OauthApp      OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                      `json:"_id"`
 	AvatarUrl       string                                                      `json:"avatarUrl"`
@@ -6815,6 +7160,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) GetIsBlockedByMe() OptB
 // GetOauthApp returns the value of OauthApp.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) GetAgent() OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -6897,6 +7247,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetOauthApp(val OptAPIB
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetAgent(val OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -6955,6 +7310,43 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetIsUserFollowing(val 
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp struct {
@@ -24849,33 +25241,6 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostPerms) UnmarshalText(data []byte
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
-}
-
-type APIJobsNamespaceLabelCountsGetOKItem struct {
-	// The label, formatted as 'key=value'.
-	Label string `json:"label"`
-	// The number of jobs with this label.
-	Count float64 `json:"count"`
-}
-
-// GetLabel returns the value of Label.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) GetLabel() string {
-	return s.Label
-}
-
-// GetCount returns the value of Count.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) GetCount() float64 {
-	return s.Count
-}
-
-// SetLabel sets the value of Label.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) SetLabel(val string) {
-	s.Label = val
-}
-
-// SetCount sets the value of Count.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) SetCount(val float64) {
-	s.Count = val
 }
 
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus struct {
@@ -50273,6 +50638,8 @@ type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                                      `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                      `json:"isBlockedByMe"`
 	OauthApp      OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                   `json:"_id"`
 	AvatarUrl       string                                                                   `json:"avatarUrl"`
@@ -50305,6 +50672,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetI
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetAgent() OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -50382,6 +50754,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetO
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetAgent(val OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -50435,6 +50812,43 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetP
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp struct {
@@ -50580,6 +50994,8 @@ type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                                      `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                      `json:"isBlockedByMe"`
 	OauthApp      OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                         `json:"_id"`
 	AvatarUrl       string                                                                         `json:"avatarUrl"`
@@ -50613,6 +51029,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetI
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetAgent() OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -50695,6 +51116,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetO
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetAgent(val OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -50753,6 +51179,43 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetI
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp struct {
@@ -52299,6 +52762,8 @@ type APIPapersPaperIdCommentPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                        `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                        `json:"isBlockedByMe"`
 	OauthApp      OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                     `json:"_id"`
 	AvatarUrl       string                                                     `json:"avatarUrl"`
@@ -52331,6 +52796,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) GetIsBlockedByMe()
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) GetAgent() OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -52408,6 +52878,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetOauthApp(val Op
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetAgent(val OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -52461,6 +52936,43 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetPlan(val OptAPI
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp struct {
@@ -52606,6 +53118,8 @@ type APIPapersPaperIdCommentPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                        `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                        `json:"isBlockedByMe"`
 	OauthApp      OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                           `json:"_id"`
 	AvatarUrl       string                                                           `json:"avatarUrl"`
@@ -52639,6 +53153,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) GetIsBlockedByMe()
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) GetAgent() OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -52721,6 +53240,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetOauthApp(val Op
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetAgent(val OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -52779,6 +53303,43 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetIsUserFollowing
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp struct {
@@ -54380,6 +54941,8 @@ type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 s
 	IsOrgMember   OptBool                                                                              `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                              `json:"isBlockedByMe"`
 	OauthApp      OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                           `json:"_id"`
 	AvatarUrl       string                                                                           `json:"avatarUrl"`
@@ -54412,6 +54975,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) GetAgent() OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -54489,6 +55057,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetAgent(val OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -54542,6 +55115,43 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp struct {
@@ -54687,6 +55297,8 @@ type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 s
 	IsOrgMember   OptBool                                                                              `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                              `json:"isBlockedByMe"`
 	OauthApp      OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                                 `json:"_id"`
 	AvatarUrl       string                                                                                 `json:"avatarUrl"`
@@ -54720,6 +55332,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) GetAgent() OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -54802,6 +55419,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetAgent(val OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -54860,6 +55482,43 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp struct {
@@ -56406,6 +57065,8 @@ type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0 struct {
 	IsOrgMember   OptBool                                                                `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                `json:"isBlockedByMe"`
 	OauthApp      OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                             `json:"_id"`
 	AvatarUrl       string                                                             `json:"avatarUrl"`
@@ -56438,6 +57099,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) GetIsBlock
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) GetAgent() OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -56515,6 +57181,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetOauthAp
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetAgent(val OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -56568,6 +57239,43 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetPlan(va
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp struct {
@@ -56713,6 +57421,8 @@ type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1 struct {
 	IsOrgMember   OptBool                                                                `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                `json:"isBlockedByMe"`
 	OauthApp      OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                   `json:"_id"`
 	AvatarUrl       string                                                                   `json:"avatarUrl"`
@@ -56746,6 +57456,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) GetIsBlock
 // GetOauthApp returns the value of OauthApp.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) GetAgent() OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -56828,6 +57543,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetOauthAp
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetAgent(val OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -56886,6 +57606,43 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetIsUserF
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp struct {
@@ -59838,6 +60595,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0 s
 	IsOrgMember   OptBool                                                                              `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                              `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                           `json:"_id"`
 	AvatarUrl       string                                                                           `json:"avatarUrl"`
@@ -59870,6 +60629,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -59947,6 +60711,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) SetID(val string) {
 	s.ID = val
@@ -60000,6 +60769,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp struct {
@@ -60145,6 +60951,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1 s
 	IsOrgMember   OptBool                                                                              `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                              `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                                 `json:"_id"`
 	AvatarUrl       string                                                                                 `json:"avatarUrl"`
@@ -60178,6 +60986,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -60260,6 +61073,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) SetID(val string) {
 	s.ID = val
@@ -60318,6 +61136,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) SetPrimaryOrg(val OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp struct {
@@ -61919,6 +62774,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0 struct {
 	IsOrgMember   OptBool                                                                       `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                       `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                    `json:"_id"`
 	AvatarUrl       string                                                                    `json:"avatarUrl"`
@@ -61951,6 +62808,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Get
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -62028,6 +62890,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Set
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) SetID(val string) {
 	s.ID = val
@@ -62081,6 +62948,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Set
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp struct {
@@ -62226,6 +63130,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1 struct {
 	IsOrgMember   OptBool                                                                       `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                       `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                          `json:"_id"`
 	AvatarUrl       string                                                                          `json:"avatarUrl"`
@@ -62259,6 +63165,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Get
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -62341,6 +63252,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Set
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) SetID(val string) {
 	s.ID = val
@@ -62399,6 +63315,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Set
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) SetPrimaryOrg(val OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp struct {
@@ -63154,6 +64107,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0 struct {
 	IsOrgMember   OptBool                                                                     `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                     `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                  `json:"_id"`
 	AvatarUrl       string                                                                  `json:"avatarUrl"`
@@ -63186,6 +64141,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) GetIs
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -63263,6 +64223,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetOa
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetID(val string) {
 	s.ID = val
@@ -63316,6 +64281,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetPl
 // SetIsUserFollowing sets the value of IsUserFollowing.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetIsUserFollowing(val OptBool) {
 	s.IsUserFollowing = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp struct {
@@ -63461,6 +64463,8 @@ type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1 struct {
 	IsOrgMember   OptBool                                                                     `json:"isOrgMember"`
 	IsBlockedByMe OptBool                                                                     `json:"isBlockedByMe"`
 	OauthApp      OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp `json:"oauthApp"`
+	// The agent of the author that wrote the event, shown as ", agent of ".
+	Agent OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent `json:"agent"`
 	// A hex string of 24 characters representing an ObjectId.
 	ID              string                                                                        `json:"_id"`
 	AvatarUrl       string                                                                        `json:"avatarUrl"`
@@ -63494,6 +64498,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) GetIs
 // GetOauthApp returns the value of OauthApp.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) GetOauthApp() OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp {
 	return s.OauthApp
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent {
+	return s.Agent
 }
 
 // GetID returns the value of ID.
@@ -63576,6 +64585,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetOa
 	s.OauthApp = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) {
+	s.Agent = val
+}
+
 // SetID sets the value of ID.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetID(val string) {
 	s.ID = val
@@ -63634,6 +64648,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetIs
 // SetPrimaryOrg sets the value of PrimaryOrg.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetPrimaryOrg(val OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1PrimaryOrg) {
 	s.PrimaryOrg = val
+}
+
+// The agent of the author that wrote the event, shown as ", agent of ".
+type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp struct {
@@ -81243,9 +82294,9 @@ func (s *APIVpsNamespacePostReq) SetLabels(val OptAPIVpsNamespacePostReqLabels) 
 type APIVpsNamespacePostReqDisk struct {
 	// Rounded up to a whole GiB.
 	SizeGb float64 `json:"sizeGb"`
-	// A disk performance tier, or custom IOPS and throughput.
-	Performance OptAPIVpsNamespacePostReqDiskPerformance `json:"performance"`
-	AutoGrow    OptAPIVpsNamespacePostReqDiskAutoGrow    `json:"autoGrow"`
+	// A disk performance tier, from `GET /api/vps/disk-performances`.
+	Performance OptString                             `json:"performance"`
+	AutoGrow    OptAPIVpsNamespacePostReqDiskAutoGrow `json:"autoGrow"`
 }
 
 // GetSizeGb returns the value of SizeGb.
@@ -81254,7 +82305,7 @@ func (s *APIVpsNamespacePostReqDisk) GetSizeGb() float64 {
 }
 
 // GetPerformance returns the value of Performance.
-func (s *APIVpsNamespacePostReqDisk) GetPerformance() OptAPIVpsNamespacePostReqDiskPerformance {
+func (s *APIVpsNamespacePostReqDisk) GetPerformance() OptString {
 	return s.Performance
 }
 
@@ -81269,7 +82320,7 @@ func (s *APIVpsNamespacePostReqDisk) SetSizeGb(val float64) {
 }
 
 // SetPerformance sets the value of Performance.
-func (s *APIVpsNamespacePostReqDisk) SetPerformance(val OptAPIVpsNamespacePostReqDiskPerformance) {
+func (s *APIVpsNamespacePostReqDisk) SetPerformance(val OptString) {
 	s.Performance = val
 }
 
@@ -81315,101 +82366,6 @@ func (s *APIVpsNamespacePostReqDiskAutoGrow) SetStepGb(val OptNilFloat64) {
 // SetThresholdPercent sets the value of ThresholdPercent.
 func (s *APIVpsNamespacePostReqDiskAutoGrow) SetThresholdPercent(val OptInt) {
 	s.ThresholdPercent = val
-}
-
-// A disk performance tier, or custom IOPS and throughput.
-// APIVpsNamespacePostReqDiskPerformance represents sum type.
-type APIVpsNamespacePostReqDiskPerformance struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                                   APIVpsNamespacePostReqDiskPerformanceType
-	String                                 string
-	APIVpsNamespacePostReqDiskPerformance1 APIVpsNamespacePostReqDiskPerformance1
-}
-
-// APIVpsNamespacePostReqDiskPerformanceType is oneOf type of APIVpsNamespacePostReqDiskPerformance.
-type APIVpsNamespacePostReqDiskPerformanceType string
-
-// Possible values for APIVpsNamespacePostReqDiskPerformanceType.
-const (
-	StringAPIVpsNamespacePostReqDiskPerformance                                 APIVpsNamespacePostReqDiskPerformanceType = "string"
-	APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance APIVpsNamespacePostReqDiskPerformanceType = "APIVpsNamespacePostReqDiskPerformance1"
-)
-
-// IsString reports whether APIVpsNamespacePostReqDiskPerformance is string.
-func (s APIVpsNamespacePostReqDiskPerformance) IsString() bool {
-	return s.Type == StringAPIVpsNamespacePostReqDiskPerformance
-}
-
-// IsAPIVpsNamespacePostReqDiskPerformance1 reports whether APIVpsNamespacePostReqDiskPerformance is APIVpsNamespacePostReqDiskPerformance1.
-func (s APIVpsNamespacePostReqDiskPerformance) IsAPIVpsNamespacePostReqDiskPerformance1() bool {
-	return s.Type == APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
-}
-
-// SetString sets APIVpsNamespacePostReqDiskPerformance to string.
-func (s *APIVpsNamespacePostReqDiskPerformance) SetString(v string) {
-	s.Type = StringAPIVpsNamespacePostReqDiskPerformance
-	s.String = v
-}
-
-// GetString returns string and true boolean if APIVpsNamespacePostReqDiskPerformance is string.
-func (s APIVpsNamespacePostReqDiskPerformance) GetString() (v string, ok bool) {
-	if !s.IsString() {
-		return v, false
-	}
-	return s.String, true
-}
-
-// NewStringAPIVpsNamespacePostReqDiskPerformance returns new APIVpsNamespacePostReqDiskPerformance from string.
-func NewStringAPIVpsNamespacePostReqDiskPerformance(v string) APIVpsNamespacePostReqDiskPerformance {
-	var s APIVpsNamespacePostReqDiskPerformance
-	s.SetString(v)
-	return s
-}
-
-// SetAPIVpsNamespacePostReqDiskPerformance1 sets APIVpsNamespacePostReqDiskPerformance to APIVpsNamespacePostReqDiskPerformance1.
-func (s *APIVpsNamespacePostReqDiskPerformance) SetAPIVpsNamespacePostReqDiskPerformance1(v APIVpsNamespacePostReqDiskPerformance1) {
-	s.Type = APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
-	s.APIVpsNamespacePostReqDiskPerformance1 = v
-}
-
-// GetAPIVpsNamespacePostReqDiskPerformance1 returns APIVpsNamespacePostReqDiskPerformance1 and true boolean if APIVpsNamespacePostReqDiskPerformance is APIVpsNamespacePostReqDiskPerformance1.
-func (s APIVpsNamespacePostReqDiskPerformance) GetAPIVpsNamespacePostReqDiskPerformance1() (v APIVpsNamespacePostReqDiskPerformance1, ok bool) {
-	if !s.IsAPIVpsNamespacePostReqDiskPerformance1() {
-		return v, false
-	}
-	return s.APIVpsNamespacePostReqDiskPerformance1, true
-}
-
-// NewAPIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance returns new APIVpsNamespacePostReqDiskPerformance from APIVpsNamespacePostReqDiskPerformance1.
-func NewAPIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance(v APIVpsNamespacePostReqDiskPerformance1) APIVpsNamespacePostReqDiskPerformance {
-	var s APIVpsNamespacePostReqDiskPerformance
-	s.SetAPIVpsNamespacePostReqDiskPerformance1(v)
-	return s
-}
-
-type APIVpsNamespacePostReqDiskPerformance1 struct {
-	Iops           int     `json:"iops"`
-	ThroughputMBps float64 `json:"throughputMBps"`
-}
-
-// GetIops returns the value of Iops.
-func (s *APIVpsNamespacePostReqDiskPerformance1) GetIops() int {
-	return s.Iops
-}
-
-// GetThroughputMBps returns the value of ThroughputMBps.
-func (s *APIVpsNamespacePostReqDiskPerformance1) GetThroughputMBps() float64 {
-	return s.ThroughputMBps
-}
-
-// SetIops sets the value of Iops.
-func (s *APIVpsNamespacePostReqDiskPerformance1) SetIops(val int) {
-	s.Iops = val
-}
-
-// SetThroughputMBps sets the value of ThroughputMBps.
-func (s *APIVpsNamespacePostReqDiskPerformance1) SetThroughputMBps(val float64) {
-	s.ThroughputMBps = val
 }
 
 // At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job.
@@ -83543,7 +84499,7 @@ type APIVpsNamespaceVpsIdPatchReq struct {
 	// `null` turns auto-grow off.
 	AutoGrow OptNilAPIVpsNamespaceVpsIdPatchReqAutoGrow `json:"autoGrow"`
 	// Changes the disk performance live.
-	DiskPerformance OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance `json:"diskPerformance"`
+	DiskPerformance OptString `json:"diskPerformance"`
 }
 
 // GetName returns the value of Name.
@@ -83567,7 +84523,7 @@ func (s *APIVpsNamespaceVpsIdPatchReq) GetAutoGrow() OptNilAPIVpsNamespaceVpsIdP
 }
 
 // GetDiskPerformance returns the value of DiskPerformance.
-func (s *APIVpsNamespaceVpsIdPatchReq) GetDiskPerformance() OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance {
+func (s *APIVpsNamespaceVpsIdPatchReq) GetDiskPerformance() OptString {
 	return s.DiskPerformance
 }
 
@@ -83592,7 +84548,7 @@ func (s *APIVpsNamespaceVpsIdPatchReq) SetAutoGrow(val OptNilAPIVpsNamespaceVpsI
 }
 
 // SetDiskPerformance sets the value of DiskPerformance.
-func (s *APIVpsNamespaceVpsIdPatchReq) SetDiskPerformance(val OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) {
+func (s *APIVpsNamespaceVpsIdPatchReq) SetDiskPerformance(val OptString) {
 	s.DiskPerformance = val
 }
 
@@ -83633,101 +84589,6 @@ func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetStepGb(val OptNilFloat64) {
 // SetThresholdPercent sets the value of ThresholdPercent.
 func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetThresholdPercent(val OptInt) {
 	s.ThresholdPercent = val
-}
-
-// Changes the disk performance live.
-// APIVpsNamespaceVpsIdPatchReqDiskPerformance represents sum type.
-type APIVpsNamespaceVpsIdPatchReqDiskPerformance struct {
-	// Type selects the active sum variant, switch on this field.
-	Type                                         APIVpsNamespaceVpsIdPatchReqDiskPerformanceType
-	String                                       string
-	APIVpsNamespaceVpsIdPatchReqDiskPerformance1 APIVpsNamespaceVpsIdPatchReqDiskPerformance1
-}
-
-// APIVpsNamespaceVpsIdPatchReqDiskPerformanceType is oneOf type of APIVpsNamespaceVpsIdPatchReqDiskPerformance.
-type APIVpsNamespaceVpsIdPatchReqDiskPerformanceType string
-
-// Possible values for APIVpsNamespaceVpsIdPatchReqDiskPerformanceType.
-const (
-	StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance                                       APIVpsNamespaceVpsIdPatchReqDiskPerformanceType = "string"
-	APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance APIVpsNamespaceVpsIdPatchReqDiskPerformanceType = "APIVpsNamespaceVpsIdPatchReqDiskPerformance1"
-)
-
-// IsString reports whether APIVpsNamespaceVpsIdPatchReqDiskPerformance is string.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) IsString() bool {
-	return s.Type == StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
-}
-
-// IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 reports whether APIVpsNamespaceVpsIdPatchReqDiskPerformance is APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() bool {
-	return s.Type == APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
-}
-
-// SetString sets APIVpsNamespaceVpsIdPatchReqDiskPerformance to string.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetString(v string) {
-	s.Type = StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
-	s.String = v
-}
-
-// GetString returns string and true boolean if APIVpsNamespaceVpsIdPatchReqDiskPerformance is string.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) GetString() (v string, ok bool) {
-	if !s.IsString() {
-		return v, false
-	}
-	return s.String, true
-}
-
-// NewStringAPIVpsNamespaceVpsIdPatchReqDiskPerformance returns new APIVpsNamespaceVpsIdPatchReqDiskPerformance from string.
-func NewStringAPIVpsNamespaceVpsIdPatchReqDiskPerformance(v string) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
-	var s APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	s.SetString(v)
-	return s
-}
-
-// SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 sets APIVpsNamespaceVpsIdPatchReqDiskPerformance to APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1(v APIVpsNamespaceVpsIdPatchReqDiskPerformance1) {
-	s.Type = APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1 = v
-}
-
-// GetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 returns APIVpsNamespaceVpsIdPatchReqDiskPerformance1 and true boolean if APIVpsNamespaceVpsIdPatchReqDiskPerformance is APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) GetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() (v APIVpsNamespaceVpsIdPatchReqDiskPerformance1, ok bool) {
-	if !s.IsAPIVpsNamespaceVpsIdPatchReqDiskPerformance1() {
-		return v, false
-	}
-	return s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1, true
-}
-
-// NewAPIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance returns new APIVpsNamespaceVpsIdPatchReqDiskPerformance from APIVpsNamespaceVpsIdPatchReqDiskPerformance1.
-func NewAPIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance(v APIVpsNamespaceVpsIdPatchReqDiskPerformance1) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
-	var s APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	s.SetAPIVpsNamespaceVpsIdPatchReqDiskPerformance1(v)
-	return s
-}
-
-type APIVpsNamespaceVpsIdPatchReqDiskPerformance1 struct {
-	Iops           int     `json:"iops"`
-	ThroughputMBps float64 `json:"throughputMBps"`
-}
-
-// GetIops returns the value of Iops.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) GetIops() int {
-	return s.Iops
-}
-
-// GetThroughputMBps returns the value of ThroughputMBps.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) GetThroughputMBps() float64 {
-	return s.ThroughputMBps
-}
-
-// SetIops sets the value of Iops.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetIops(val int) {
-	s.Iops = val
-}
-
-// SetThroughputMBps sets the value of ThroughputMBps.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetThroughputMBps(val float64) {
-	s.ThroughputMBps = val
 }
 
 // Replaces all the labels; an empty object clears them.
@@ -85665,6 +86526,8 @@ type APIWhoamiV2GetOK0Auth struct {
 	AccessToken OptAPIWhoamiV2GetOK0AuthAccessToken `json:"accessToken"`
 	ExpiresAt   OptDateTime                         `json:"expiresAt"`
 	Resource    OptAPIWhoamiV2GetOK0AuthResource    `json:"resource"`
+	// The agent the OAuth token acts as, on behalf of the user.
+	Agent OptAPIWhoamiV2GetOK0AuthAgent `json:"agent"`
 }
 
 // GetType returns the value of Type.
@@ -85687,6 +86550,11 @@ func (s *APIWhoamiV2GetOK0Auth) GetResource() OptAPIWhoamiV2GetOK0AuthResource {
 	return s.Resource
 }
 
+// GetAgent returns the value of Agent.
+func (s *APIWhoamiV2GetOK0Auth) GetAgent() OptAPIWhoamiV2GetOK0AuthAgent {
+	return s.Agent
+}
+
 // SetType sets the value of Type.
 func (s *APIWhoamiV2GetOK0Auth) SetType(val string) {
 	s.Type = val
@@ -85705,6 +86573,11 @@ func (s *APIWhoamiV2GetOK0Auth) SetExpiresAt(val OptDateTime) {
 // SetResource sets the value of Resource.
 func (s *APIWhoamiV2GetOK0Auth) SetResource(val OptAPIWhoamiV2GetOK0AuthResource) {
 	s.Resource = val
+}
+
+// SetAgent sets the value of Agent.
+func (s *APIWhoamiV2GetOK0Auth) SetAgent(val OptAPIWhoamiV2GetOK0AuthAgent) {
+	s.Agent = val
 }
 
 type APIWhoamiV2GetOK0AuthAccessToken struct {
@@ -86051,6 +86924,32 @@ func (s *APIWhoamiV2GetOK0AuthAccessTokenRole) UnmarshalText(data []byte) error 
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// The agent the OAuth token acts as, on behalf of the user.
+type APIWhoamiV2GetOK0AuthAgent struct {
+	Name     string `json:"name"`
+	Fullname string `json:"fullname"`
+}
+
+// GetName returns the value of Name.
+func (s *APIWhoamiV2GetOK0AuthAgent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIWhoamiV2GetOK0AuthAgent) GetFullname() string {
+	return s.Fullname
+}
+
+// SetName sets the value of Name.
+func (s *APIWhoamiV2GetOK0AuthAgent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIWhoamiV2GetOK0AuthAgent) SetFullname(val string) {
+	s.Fullname = val
 }
 
 type APIWhoamiV2GetOK0AuthResource struct {
@@ -88531,6 +89430,8 @@ func (s *OAuthDevicePostOK) SetExpiresIn(val float64) {
 type OAuthDevicePostReq struct {
 	ClientID string    `json:"client_id"`
 	Scope    OptString `json:"scope"`
+	// Handle of one of the user's agents to preselect on the authorization page.
+	LoginHint OptString `json:"login_hint"`
 }
 
 // GetClientID returns the value of ClientID.
@@ -88543,6 +89444,11 @@ func (s *OAuthDevicePostReq) GetScope() OptString {
 	return s.Scope
 }
 
+// GetLoginHint returns the value of LoginHint.
+func (s *OAuthDevicePostReq) GetLoginHint() OptString {
+	return s.LoginHint
+}
+
 // SetClientID sets the value of ClientID.
 func (s *OAuthDevicePostReq) SetClientID(val string) {
 	s.ClientID = val
@@ -88551,6 +89457,11 @@ func (s *OAuthDevicePostReq) SetClientID(val string) {
 // SetScope sets the value of Scope.
 func (s *OAuthDevicePostReq) SetScope(val OptString) {
 	s.Scope = val
+}
+
+// SetLoginHint sets the value of LoginHint.
+func (s *OAuthDevicePostReq) SetLoginHint(val OptString) {
+	s.LoginHint = val
 }
 
 type OAuthRegisterPostCreated struct {
@@ -88985,6 +89896,8 @@ type OAuthUserinfoGetOK struct {
 	HardwareItems []OAuthUserinfoGetOKHardwareItemsItem `json:"hardwareItems"`
 	// Whether the user is a Pro user.
 	IsPro bool `json:"isPro"`
+	// The agent the OAuth token acts as, on behalf of the user.
+	Agent OptOAuthUserinfoGetOKAgent `json:"agent"`
 	// Whether the user has access to billing. You should check `canPay` first.
 	CanPay OptBool `json:"canPay"`
 	// Whether the user is on prepaid or postpaid billing.
@@ -89043,6 +89956,11 @@ func (s *OAuthUserinfoGetOK) GetHardwareItems() []OAuthUserinfoGetOKHardwareItem
 // GetIsPro returns the value of IsPro.
 func (s *OAuthUserinfoGetOK) GetIsPro() bool {
 	return s.IsPro
+}
+
+// GetAgent returns the value of Agent.
+func (s *OAuthUserinfoGetOK) GetAgent() OptOAuthUserinfoGetOKAgent {
+	return s.Agent
 }
 
 // GetCanPay returns the value of CanPay.
@@ -89115,6 +90033,11 @@ func (s *OAuthUserinfoGetOK) SetIsPro(val bool) {
 	s.IsPro = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *OAuthUserinfoGetOK) SetAgent(val OptOAuthUserinfoGetOKAgent) {
+	s.Agent = val
+}
+
 // SetCanPay sets the value of CanPay.
 func (s *OAuthUserinfoGetOK) SetCanPay(val OptBool) {
 	s.CanPay = val
@@ -89133,6 +90056,46 @@ func (s *OAuthUserinfoGetOK) SetGroups(val []string) {
 // SetOrgs sets the value of Orgs.
 func (s *OAuthUserinfoGetOK) SetOrgs(val []OAuthUserinfoGetOKOrgsItem) {
 	s.Orgs = val
+}
+
+// The agent the OAuth token acts as, on behalf of the user.
+type OAuthUserinfoGetOKAgent struct {
+	// ID of the agent.
+	Sub string `json:"sub"`
+	// Full name of the agent.
+	Name string `json:"name"`
+	// Username of the agent.
+	PreferredUsername string `json:"preferred_username"`
+}
+
+// GetSub returns the value of Sub.
+func (s *OAuthUserinfoGetOKAgent) GetSub() string {
+	return s.Sub
+}
+
+// GetName returns the value of Name.
+func (s *OAuthUserinfoGetOKAgent) GetName() string {
+	return s.Name
+}
+
+// GetPreferredUsername returns the value of PreferredUsername.
+func (s *OAuthUserinfoGetOKAgent) GetPreferredUsername() string {
+	return s.PreferredUsername
+}
+
+// SetSub sets the value of Sub.
+func (s *OAuthUserinfoGetOKAgent) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetName sets the value of Name.
+func (s *OAuthUserinfoGetOKAgent) SetName(val string) {
+	s.Name = val
+}
+
+// SetPreferredUsername sets the value of PreferredUsername.
+func (s *OAuthUserinfoGetOKAgent) SetPreferredUsername(val string) {
+	s.PreferredUsername = val
 }
 
 // Whether the user is on prepaid or postpaid billing.
@@ -89693,6 +90656,8 @@ type OAuthUserinfoPostOK struct {
 	HardwareItems []OAuthUserinfoPostOKHardwareItemsItem `json:"hardwareItems"`
 	// Whether the user is a Pro user.
 	IsPro bool `json:"isPro"`
+	// The agent the OAuth token acts as, on behalf of the user.
+	Agent OptOAuthUserinfoPostOKAgent `json:"agent"`
 	// Whether the user has access to billing. You should check `canPay` first.
 	CanPay OptBool `json:"canPay"`
 	// Whether the user is on prepaid or postpaid billing.
@@ -89751,6 +90716,11 @@ func (s *OAuthUserinfoPostOK) GetHardwareItems() []OAuthUserinfoPostOKHardwareIt
 // GetIsPro returns the value of IsPro.
 func (s *OAuthUserinfoPostOK) GetIsPro() bool {
 	return s.IsPro
+}
+
+// GetAgent returns the value of Agent.
+func (s *OAuthUserinfoPostOK) GetAgent() OptOAuthUserinfoPostOKAgent {
+	return s.Agent
 }
 
 // GetCanPay returns the value of CanPay.
@@ -89823,6 +90793,11 @@ func (s *OAuthUserinfoPostOK) SetIsPro(val bool) {
 	s.IsPro = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *OAuthUserinfoPostOK) SetAgent(val OptOAuthUserinfoPostOKAgent) {
+	s.Agent = val
+}
+
 // SetCanPay sets the value of CanPay.
 func (s *OAuthUserinfoPostOK) SetCanPay(val OptBool) {
 	s.CanPay = val
@@ -89841,6 +90816,46 @@ func (s *OAuthUserinfoPostOK) SetGroups(val []string) {
 // SetOrgs sets the value of Orgs.
 func (s *OAuthUserinfoPostOK) SetOrgs(val []OAuthUserinfoPostOKOrgsItem) {
 	s.Orgs = val
+}
+
+// The agent the OAuth token acts as, on behalf of the user.
+type OAuthUserinfoPostOKAgent struct {
+	// ID of the agent.
+	Sub string `json:"sub"`
+	// Full name of the agent.
+	Name string `json:"name"`
+	// Username of the agent.
+	PreferredUsername string `json:"preferred_username"`
+}
+
+// GetSub returns the value of Sub.
+func (s *OAuthUserinfoPostOKAgent) GetSub() string {
+	return s.Sub
+}
+
+// GetName returns the value of Name.
+func (s *OAuthUserinfoPostOKAgent) GetName() string {
+	return s.Name
+}
+
+// GetPreferredUsername returns the value of PreferredUsername.
+func (s *OAuthUserinfoPostOKAgent) GetPreferredUsername() string {
+	return s.PreferredUsername
+}
+
+// SetSub sets the value of Sub.
+func (s *OAuthUserinfoPostOKAgent) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetName sets the value of Name.
+func (s *OAuthUserinfoPostOKAgent) SetName(val string) {
+	s.Name = val
+}
+
+// SetPreferredUsername sets the value of PreferredUsername.
+func (s *OAuthUserinfoPostOKAgent) SetPreferredUsername(val string) {
+	s.PreferredUsername = val
 }
 
 // Whether the user is on prepaid or postpaid billing.
@@ -90473,6 +91488,54 @@ func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor)
 	return d
 }
 
+// NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent returns new OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent(v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent is optional APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent.
+type OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Value APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetTo(v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Get() (v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Or(d APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp returns new OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp(v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{
@@ -90611,6 +91674,54 @@ func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Or(d APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent returns new OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent(v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent is optional APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent.
+type OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Value APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetTo(v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Get() (v APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Or(d APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -91285,6 +92396,52 @@ func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) Or(d APIBlogN
 	return d
 }
 
+// NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent returns new OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent(v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent is optional APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent.
+type OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Value APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetTo(v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Get() (v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Or(d APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp returns new OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp(v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp{
@@ -91421,6 +92578,52 @@ func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) Get() (v
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) Or(d APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent returns new OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent(v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent is optional APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent.
+type OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Value APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetTo(v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Get() (v APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Or(d APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -92141,6 +93344,54 @@ func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) Or(d API
 	return d
 }
 
+// NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent returns new OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent(v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent is optional APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent.
+type OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Value APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetTo(v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Get() (v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Or(d APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp returns new OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp(v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{
@@ -92279,6 +93530,54 @@ func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Get
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Or(d APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent returns new OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent(v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent is optional APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent.
+type OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Value APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetTo(v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Get() (v APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Or(d APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -92953,6 +94252,52 @@ func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) Or(d APIBlogSlugCommen
 	return d
 }
 
+// NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent returns new OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent(v APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent is optional APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent.
+type OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Value APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetTo(v APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Get() (v APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Or(d APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp returns new OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp(v APIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp{
@@ -93087,6 +94432,52 @@ func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) Get() (v APIBlogS
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) Or(d APIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) APIBlogSlugCommentPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent returns new OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent(v APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent is optional APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent.
+type OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Value APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetTo(v APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Get() (v APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Or(d APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -101567,6 +102958,54 @@ func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) Or(
 	return d
 }
 
+// NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent returns new OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent(v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent is optional APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent.
+type OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Value APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetTo(v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Get() (v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Or(d APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp returns new OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp(v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{
@@ -101705,6 +103144,54 @@ func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Or(d APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent returns new OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent(v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent is optional APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent.
+type OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Value APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetTo(v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Get() (v APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Or(d APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -102379,6 +103866,52 @@ func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) Or(d APIPapersPap
 	return d
 }
 
+// NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent returns new OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent(v APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent {
+	return OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent is optional APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent.
+type OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent struct {
+	Value APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetTo(v APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Get() (v APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Or(d APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp returns new OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp(v APIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp{
@@ -102513,6 +104046,52 @@ func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) Get() (v API
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) Or(d APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent returns new OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent(v APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent {
+	return OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent is optional APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent.
+type OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent struct {
+	Value APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetTo(v APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Get() (v APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Or(d APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -103273,6 +104852,54 @@ func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 	return d
 }
 
+// NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent returns new OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent(v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	return OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent is optional APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent.
+type OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent struct {
+	Value APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetTo(v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Get() (v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Or(d APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp returns new OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp(v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp{
@@ -103411,6 +105038,54 @@ func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Or(d APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent returns new OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent(v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
+	return OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent is optional APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent.
+type OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent struct {
+	Value APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetTo(v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Get() (v APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Or(d APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -104085,6 +105760,54 @@ func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) Or(d APIP
 	return d
 }
 
+// NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent returns new OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent(v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent {
+	return OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent is optional APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent.
+type OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent struct {
+	Value APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetTo(v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Get() (v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Or(d APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp returns new OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp(v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp{
@@ -104223,6 +105946,54 @@ func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) Get(
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) Or(d APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent returns new OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent(v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent {
+	return OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent is optional APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent.
+type OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent struct {
+	Value APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetTo(v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Get() (v APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Or(d APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -105369,6 +107140,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 	return d
 }
 
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent(v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp with value set to v.
 func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp(v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp) OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp {
 	return OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp{
@@ -105507,6 +107326,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) Or(d APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent(v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -106183,6 +108050,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) Or
 	return d
 }
 
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent(v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp with value set to v.
 func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp(v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp) OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp {
 	return OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp{
@@ -106321,6 +108236,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Pla
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) Or(d APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent(v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -106661,6 +108624,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) Or(d
 	return d
 }
 
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent(v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp with value set to v.
 func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp(v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp) OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp {
 	return OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp{
@@ -106799,6 +108810,54 @@ func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan)
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) Or(d APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent returns new OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent(v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent is optional APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) IsSet() bool {
+	return o.Set
+}
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Get() (v APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Or(d APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -111021,52 +113080,6 @@ func (o OptAPIVpsNamespacePostReqDiskAutoGrow) Or(d APIVpsNamespacePostReqDiskAu
 	return d
 }
 
-// NewOptAPIVpsNamespacePostReqDiskPerformance returns new OptAPIVpsNamespacePostReqDiskPerformance with value set to v.
-func NewOptAPIVpsNamespacePostReqDiskPerformance(v APIVpsNamespacePostReqDiskPerformance) OptAPIVpsNamespacePostReqDiskPerformance {
-	return OptAPIVpsNamespacePostReqDiskPerformance{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIVpsNamespacePostReqDiskPerformance is optional APIVpsNamespacePostReqDiskPerformance.
-type OptAPIVpsNamespacePostReqDiskPerformance struct {
-	Value APIVpsNamespacePostReqDiskPerformance
-	Set   bool
-}
-
-// IsSet returns true if OptAPIVpsNamespacePostReqDiskPerformance was set.
-func (o OptAPIVpsNamespacePostReqDiskPerformance) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIVpsNamespacePostReqDiskPerformance) Reset() {
-	var v APIVpsNamespacePostReqDiskPerformance
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIVpsNamespacePostReqDiskPerformance) SetTo(v APIVpsNamespacePostReqDiskPerformance) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIVpsNamespacePostReqDiskPerformance) Get() (v APIVpsNamespacePostReqDiskPerformance, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIVpsNamespacePostReqDiskPerformance) Or(d APIVpsNamespacePostReqDiskPerformance) APIVpsNamespacePostReqDiskPerformance {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptAPIVpsNamespacePostReqLabels returns new OptAPIVpsNamespacePostReqLabels with value set to v.
 func NewOptAPIVpsNamespacePostReqLabels(v APIVpsNamespacePostReqLabels) OptAPIVpsNamespacePostReqLabels {
 	return OptAPIVpsNamespacePostReqLabels{
@@ -111251,52 +113264,6 @@ func (o OptAPIVpsNamespaceVpsIdPatchReq) Or(d APIVpsNamespaceVpsIdPatchReq) APIV
 	return d
 }
 
-// NewOptAPIVpsNamespaceVpsIdPatchReqDiskPerformance returns new OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance with value set to v.
-func NewOptAPIVpsNamespaceVpsIdPatchReqDiskPerformance(v APIVpsNamespaceVpsIdPatchReqDiskPerformance) OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance {
-	return OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance is optional APIVpsNamespaceVpsIdPatchReqDiskPerformance.
-type OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance struct {
-	Value APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	Set   bool
-}
-
-// IsSet returns true if OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance was set.
-func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Reset() {
-	var v APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) SetTo(v APIVpsNamespaceVpsIdPatchReqDiskPerformance) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Get() (v APIVpsNamespaceVpsIdPatchReqDiskPerformance, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Or(d APIVpsNamespaceVpsIdPatchReqDiskPerformance) APIVpsNamespaceVpsIdPatchReqDiskPerformance {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptAPIVpsNamespaceVpsIdPatchReqLabels returns new OptAPIVpsNamespaceVpsIdPatchReqLabels with value set to v.
 func NewOptAPIVpsNamespaceVpsIdPatchReqLabels(v APIVpsNamespaceVpsIdPatchReqLabels) OptAPIVpsNamespaceVpsIdPatchReqLabels {
 	return OptAPIVpsNamespaceVpsIdPatchReqLabels{
@@ -111429,6 +113396,52 @@ func (o OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) Get() (v APIWhoamiV2GetO
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) Or(d APIWhoamiV2GetOK0AuthAccessTokenFineGrained) APIWhoamiV2GetOK0AuthAccessTokenFineGrained {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIWhoamiV2GetOK0AuthAgent returns new OptAPIWhoamiV2GetOK0AuthAgent with value set to v.
+func NewOptAPIWhoamiV2GetOK0AuthAgent(v APIWhoamiV2GetOK0AuthAgent) OptAPIWhoamiV2GetOK0AuthAgent {
+	return OptAPIWhoamiV2GetOK0AuthAgent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIWhoamiV2GetOK0AuthAgent is optional APIWhoamiV2GetOK0AuthAgent.
+type OptAPIWhoamiV2GetOK0AuthAgent struct {
+	Value APIWhoamiV2GetOK0AuthAgent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIWhoamiV2GetOK0AuthAgent was set.
+func (o OptAPIWhoamiV2GetOK0AuthAgent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIWhoamiV2GetOK0AuthAgent) Reset() {
+	var v APIWhoamiV2GetOK0AuthAgent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIWhoamiV2GetOK0AuthAgent) SetTo(v APIWhoamiV2GetOK0AuthAgent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIWhoamiV2GetOK0AuthAgent) Get() (v APIWhoamiV2GetOK0AuthAgent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIWhoamiV2GetOK0AuthAgent) Or(d APIWhoamiV2GetOK0AuthAgent) APIWhoamiV2GetOK0AuthAgent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -112511,6 +114524,52 @@ func (o OptOAuthRegisterPostReqTokenEndpointAuthMethod) Or(d OAuthRegisterPostRe
 	return d
 }
 
+// NewOptOAuthUserinfoGetOKAgent returns new OptOAuthUserinfoGetOKAgent with value set to v.
+func NewOptOAuthUserinfoGetOKAgent(v OAuthUserinfoGetOKAgent) OptOAuthUserinfoGetOKAgent {
+	return OptOAuthUserinfoGetOKAgent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptOAuthUserinfoGetOKAgent is optional OAuthUserinfoGetOKAgent.
+type OptOAuthUserinfoGetOKAgent struct {
+	Value OAuthUserinfoGetOKAgent
+	Set   bool
+}
+
+// IsSet returns true if OptOAuthUserinfoGetOKAgent was set.
+func (o OptOAuthUserinfoGetOKAgent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptOAuthUserinfoGetOKAgent) Reset() {
+	var v OAuthUserinfoGetOKAgent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptOAuthUserinfoGetOKAgent) SetTo(v OAuthUserinfoGetOKAgent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptOAuthUserinfoGetOKAgent) Get() (v OAuthUserinfoGetOKAgent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptOAuthUserinfoGetOKAgent) Or(d OAuthUserinfoGetOKAgent) OAuthUserinfoGetOKAgent {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptOAuthUserinfoGetOKBillingMode returns new OptOAuthUserinfoGetOKBillingMode with value set to v.
 func NewOptOAuthUserinfoGetOKBillingMode(v OAuthUserinfoGetOKBillingMode) OptOAuthUserinfoGetOKBillingMode {
 	return OptOAuthUserinfoGetOKBillingMode{
@@ -112689,6 +114748,52 @@ func (o OptOAuthUserinfoGetOKOrgsItemRoleInOrg) Get() (v OAuthUserinfoGetOKOrgsI
 
 // Or returns value if set, or given parameter if does not.
 func (o OptOAuthUserinfoGetOKOrgsItemRoleInOrg) Or(d OAuthUserinfoGetOKOrgsItemRoleInOrg) OAuthUserinfoGetOKOrgsItemRoleInOrg {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptOAuthUserinfoPostOKAgent returns new OptOAuthUserinfoPostOKAgent with value set to v.
+func NewOptOAuthUserinfoPostOKAgent(v OAuthUserinfoPostOKAgent) OptOAuthUserinfoPostOKAgent {
+	return OptOAuthUserinfoPostOKAgent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptOAuthUserinfoPostOKAgent is optional OAuthUserinfoPostOKAgent.
+type OptOAuthUserinfoPostOKAgent struct {
+	Value OAuthUserinfoPostOKAgent
+	Set   bool
+}
+
+// IsSet returns true if OptOAuthUserinfoPostOKAgent was set.
+func (o OptOAuthUserinfoPostOKAgent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptOAuthUserinfoPostOKAgent) Reset() {
+	var v OAuthUserinfoPostOKAgent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptOAuthUserinfoPostOKAgent) SetTo(v OAuthUserinfoPostOKAgent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptOAuthUserinfoPostOKAgent) Get() (v OAuthUserinfoPostOKAgent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptOAuthUserinfoPostOKAgent) Or(d OAuthUserinfoPostOKAgent) OAuthUserinfoPostOKAgent {
 	if v, ok := o.Get(); ok {
 		return v
 	}

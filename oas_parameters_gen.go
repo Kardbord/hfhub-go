@@ -455,11 +455,6 @@ type APIJobsNamespaceJobIdAuthCheckPermsPostParams struct {
 	Perms     APIJobsNamespaceJobIdAuthCheckPermsPostPerms
 }
 
-// APIJobsNamespaceLabelCountsGetParams is parameters of GET /api/jobs/{namespace}/label-counts operation.
-type APIJobsNamespaceLabelCountsGetParams struct {
-	Namespace string
-}
-
 // APIKernelsNamespaceRepoLfsFilesDuplicatePostParams is parameters of POST /api/kernels/{namespace}/{repo}/lfs-files/duplicate operation.
 type APIKernelsNamespaceRepoLfsFilesDuplicatePostParams struct {
 	Namespace string

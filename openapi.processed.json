@@ -19319,6 +19319,11 @@
                   },
                   "scope": {
                     "type": "string"
+                  },
+                  "login_hint": {
+                    "description": "Handle of one of the user's agents to preselect on the authorization page",
+                    "type": "string",
+                    "maxLength": 256
                   }
                 },
                 "required": [
@@ -19463,6 +19468,30 @@
                     "isPro": {
                       "type": "boolean",
                       "description": "Whether the user is a Pro user"
+                    },
+                    "agent": {
+                      "description": "The agent the OAuth token acts as, on behalf of the user",
+                      "type": "object",
+                      "properties": {
+                        "sub": {
+                          "type": "string",
+                          "description": "ID of the agent"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Full name of the agent"
+                        },
+                        "preferred_username": {
+                          "type": "string",
+                          "description": "Username of the agent"
+                        }
+                      },
+                      "required": [
+                        "sub",
+                        "name",
+                        "preferred_username"
+                      ],
+                      "additionalProperties": false
                     },
                     "canPay": {
                       "description": "Whether the user has access to billing. You should check `canPay` first.",
@@ -19701,6 +19730,30 @@
                     "isPro": {
                       "type": "boolean",
                       "description": "Whether the user is a Pro user"
+                    },
+                    "agent": {
+                      "description": "The agent the OAuth token acts as, on behalf of the user",
+                      "type": "object",
+                      "properties": {
+                        "sub": {
+                          "type": "string",
+                          "description": "ID of the agent"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Full name of the agent"
+                        },
+                        "preferred_username": {
+                          "type": "string",
+                          "description": "Username of the agent"
+                        }
+                      },
+                      "required": [
+                        "sub",
+                        "name",
+                        "preferred_username"
+                      ],
+                      "additionalProperties": false
                     },
                     "canPay": {
                       "description": "Whether the user has access to billing. You should check `canPay` first.",
@@ -20022,6 +20075,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -20126,6 +20200,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -20692,6 +20787,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -20796,6 +20912,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -21370,6 +21507,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -21474,6 +21632,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -22048,6 +22227,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -22152,6 +22352,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -23299,6 +23520,23 @@
                               },
                               "required": [
                                 "sub"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "agent": {
+                              "description": "The agent the OAuth token acts as, on behalf of the user",
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "fullname": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "fullname"
                               ],
                               "additionalProperties": false
                             }
@@ -38612,6 +38850,27 @@
                             }
                           ]
                         },
+                        "agent": {
+                          "description": "The agent of the author that opened the discussion",
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "fullname": {
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "fullname",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        },
                         "org": {
                           "type": "object",
                           "properties": {
@@ -38749,6 +39008,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -38853,6 +39133,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -39362,6 +39663,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -39466,6 +39788,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -39680,6 +40023,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -39784,6 +40148,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -39993,6 +40378,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -40097,6 +40503,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -40306,6 +40733,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -40410,6 +40858,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -40615,6 +41084,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -40719,6 +41209,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -40924,6 +41435,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -41028,6 +41560,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -41233,6 +41786,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -41337,6 +41911,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -41535,6 +42130,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -41639,6 +42255,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -42019,6 +42656,27 @@
                             }
                           ]
                         },
+                        "agent": {
+                          "description": "The agent of the author that opened the discussion",
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "fullname": {
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "fullname",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        },
                         "org": {
                           "type": "object",
                           "properties": {
@@ -42156,6 +42814,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -42260,6 +42939,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -42769,6 +43469,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -42873,6 +43594,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -43087,6 +43829,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -43191,6 +43954,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -43400,6 +44184,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -43504,6 +44309,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -43713,6 +44539,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -43817,6 +44664,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -44022,6 +44890,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -44126,6 +45015,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -44331,6 +45241,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -44435,6 +45366,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -44640,6 +45592,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -44744,6 +45717,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -44942,6 +45936,27 @@
                                             ],
                                             "additionalProperties": false
                                           },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "_id": {
                                             "type": "string",
                                             "minLength": 24,
@@ -45046,6 +46061,27 @@
                                             },
                                             "required": [
                                               "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "agent": {
+                                            "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "fullname": {
+                                                "type": "string"
+                                              },
+                                              "avatarUrl": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "fullname",
+                                              "avatarUrl"
                                             ],
                                             "additionalProperties": false
                                           },
@@ -45408,6 +46444,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -45512,6 +46569,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -46114,6 +47192,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -46218,6 +47317,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -46520,6 +47640,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -46624,6 +47765,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -49556,6 +50718,19 @@
                                     ],
                                     "additionalProperties": false
                                   },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                                  },
                                   "isBenchmark": {
                                     "type": "boolean"
                                   },
@@ -49847,6 +51022,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "numParameters": {
                                     "type": "number"
@@ -50579,6 +51767,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "tags": {
                                     "type": "array",
@@ -56319,6 +57520,19 @@
                             ],
                             "additionalProperties": false
                           },
+                          "agent": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false,
+                            "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                          },
                           "numParameters": {
                             "type": "number"
                           },
@@ -56689,6 +57903,19 @@
                             ],
                             "additionalProperties": false
                           },
+                          "agent": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false,
+                            "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                          },
                           "isBenchmark": {
                             "type": "boolean"
                           },
@@ -56815,6 +58042,27 @@
                                     ],
                                     "additionalProperties": false
                                   },
+                                  "agent": {
+                                    "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "fullname": {
+                                        "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "fullname",
+                                      "avatarUrl"
+                                    ],
+                                    "additionalProperties": false
+                                  },
                                   "_id": {
                                     "type": "string",
                                     "minLength": 24,
@@ -56919,6 +58167,27 @@
                                     },
                                     "required": [
                                       "name"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "fullname": {
+                                        "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "fullname",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false
                                   },
@@ -57524,6 +58793,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -57628,6 +58918,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -58194,6 +59505,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -58298,6 +59630,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -59010,6 +60363,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -59114,6 +60488,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -59688,6 +61083,27 @@
                                   ],
                                   "additionalProperties": false
                                 },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "_id": {
                                   "type": "string",
                                   "minLength": 24,
@@ -59792,6 +61208,27 @@
                                   },
                                   "required": [
                                     "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "agent": {
+                                  "description": "The agent of the author that wrote the event, shown as \"<agent>, agent of <author>\"",
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fullname": {
+                                      "type": "string"
+                                    },
+                                    "avatarUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fullname",
+                                    "avatarUrl"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -60860,6 +62297,19 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                              },
                               "isBenchmark": {
                                 "type": "boolean"
                               },
@@ -61169,6 +62619,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "numParameters": {
                                 "type": "number"
@@ -61919,6 +63382,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "tags": {
                                 "type": "array",
@@ -63453,6 +64929,19 @@
                                     ],
                                     "additionalProperties": false
                                   },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                                  },
                                   "isBenchmark": {
                                     "type": "boolean"
                                   },
@@ -63762,6 +65251,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "numParameters": {
                                     "type": "number"
@@ -64512,6 +66014,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "tags": {
                                     "type": "array",
@@ -65885,6 +67400,19 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                              },
                               "isBenchmark": {
                                 "type": "boolean"
                               },
@@ -66194,6 +67722,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "numParameters": {
                                 "type": "number"
@@ -66944,6 +68485,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "tags": {
                                 "type": "array",
@@ -68470,6 +70024,19 @@
                                     ],
                                     "additionalProperties": false
                                   },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                                  },
                                   "isBenchmark": {
                                     "type": "boolean"
                                   },
@@ -68779,6 +70346,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "numParameters": {
                                     "type": "number"
@@ -69529,6 +71109,19 @@
                                       "name"
                                     ],
                                     "additionalProperties": false
+                                  },
+                                  "agent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                   },
                                   "tags": {
                                     "type": "array",
@@ -70937,6 +72530,19 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                              },
                               "isBenchmark": {
                                 "type": "boolean"
                               },
@@ -71246,6 +72852,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "numParameters": {
                                 "type": "number"
@@ -71996,6 +73615,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "tags": {
                                 "type": "array",
@@ -73405,6 +75037,19 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                              },
                               "isBenchmark": {
                                 "type": "boolean"
                               },
@@ -73714,6 +75359,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "numParameters": {
                                 "type": "number"
@@ -74464,6 +76122,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "tags": {
                                 "type": "array",
@@ -75884,6 +77555,19 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                              },
                               "isBenchmark": {
                                 "type": "boolean"
                               },
@@ -76193,6 +77877,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "numParameters": {
                                 "type": "number"
@@ -76943,6 +78640,19 @@
                                   "name"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "agent": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "The agent that created the repository, while the repository remains under the agent's owner"
                               },
                               "tags": {
                                 "type": "array",
@@ -78302,6 +80012,19 @@
                                       ],
                                       "additionalProperties": false
                                     },
+                                    "agent": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name"
+                                      ],
+                                      "additionalProperties": false,
+                                      "description": "The agent that created the repository, while the repository remains under the agent's owner"
+                                    },
                                     "isBenchmark": {
                                       "type": "boolean"
                                     },
@@ -78611,6 +80334,19 @@
                                         "name"
                                       ],
                                       "additionalProperties": false
+                                    },
+                                    "agent": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name"
+                                      ],
+                                      "additionalProperties": false,
+                                      "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                     },
                                     "numParameters": {
                                       "type": "number"
@@ -79361,6 +81097,19 @@
                                         "name"
                                       ],
                                       "additionalProperties": false
+                                    },
+                                    "agent": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name"
+                                      ],
+                                      "additionalProperties": false,
+                                      "description": "The agent that created the repository, while the repository remains under the agent's owner"
                                     },
                                     "tags": {
                                       "type": "array",
@@ -84993,56 +86742,6 @@
               ]
             },
             "required": false
-          }
-        ]
-      }
-    },
-    "/api/jobs/{namespace}/label-counts": {
-      "get": {
-        "description": "List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first.",
-        "summary": "List job labels",
-        "tags": [
-          "jobs"
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "label": {
-                        "type": "string",
-                        "description": "The label, formatted as 'key=value'"
-                      },
-                      "count": {
-                        "type": "number",
-                        "description": "The number of jobs with this label"
-                      }
-                    },
-                    "required": [
-                      "label",
-                      "count"
-                    ],
-                    "additionalProperties": false
-                  }
-                }
-              }
-            },
-            "description": "The labels and their job counts"
-          }
-        },
-        "parameters": [
-          {
-            "name": "namespace",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
           }
         ]
       }
@@ -91624,33 +93323,8 @@
                         "minimum": 0
                       },
                       "performance": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "iops": {
-                                "type": "integer",
-                                "exclusiveMinimum": true,
-                                "maximum": 9007199254740991,
-                                "minimum": 0
-                              },
-                              "throughputMBps": {
-                                "type": "number",
-                                "exclusiveMinimum": true,
-                                "minimum": 0
-                              }
-                            },
-                            "required": [
-                              "iops",
-                              "throughputMBps"
-                            ]
-                          }
-                        ],
-                        "description": "A disk performance tier, or custom IOPS and throughput"
+                        "type": "string",
+                        "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
                       },
                       "autoGrow": {
                         "type": "object",
@@ -92387,32 +94061,7 @@
                   },
                   "diskPerformance": {
                     "description": "Changes the disk performance live",
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
-                      },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "iops": {
-                            "type": "integer",
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991,
-                            "minimum": 0
-                          },
-                          "throughputMBps": {
-                            "type": "number",
-                            "exclusiveMinimum": true,
-                            "minimum": 0
-                          }
-                        },
-                        "required": [
-                          "iops",
-                          "throughputMBps"
-                        ]
-                      }
-                    ]
+                    "type": "string"
                   }
                 }
               }

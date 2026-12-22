@@ -71,7 +71,6 @@ const (
 	APIJobsNamespaceAuthCheckPermsPostOperation                                         OperationName = "APIJobsNamespaceAuthCheckPermsPost"
 	APIJobsNamespaceCountGetOperation                                                   OperationName = "APIJobsNamespaceCountGet"
 	APIJobsNamespaceJobIdAuthCheckPermsPostOperation                                    OperationName = "APIJobsNamespaceJobIdAuthCheckPermsPost"
-	APIJobsNamespaceLabelCountsGetOperation                                             OperationName = "APIJobsNamespaceLabelCountsGet"
 	APIKernelsNamespaceRepoLfsFilesDuplicatePostOperation                               OperationName = "APIKernelsNamespaceRepoLfsFilesDuplicatePost"
 	APIKernelsNamespaceRepoScanGetOperation                                             OperationName = "APIKernelsNamespaceRepoScanGet"
 	APIModelsNamespaceRepoCommitRevPostOperation                                        OperationName = "APIModelsNamespaceRepoCommitRevPost"

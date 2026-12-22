@@ -810,6 +810,12 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -861,22 +867,23 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 	}
 }
 
-var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 from json.
@@ -928,8 +935,18 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -941,7 +958,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -953,7 +970,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -965,7 +982,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -977,7 +994,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -989,7 +1006,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -1001,7 +1018,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -1023,7 +1040,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -1064,8 +1081,8 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1107,6 +1124,136 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -1466,6 +1613,12 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -1521,23 +1674,24 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	}
 }
 
-var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 from json.
@@ -1545,7 +1699,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -1589,8 +1743,18 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -1602,7 +1766,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -1614,7 +1778,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -1626,7 +1790,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -1638,7 +1802,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -1650,7 +1814,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -1662,7 +1826,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -1684,7 +1848,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -1696,7 +1860,7 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -1736,9 +1900,10 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1780,6 +1945,136 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -4815,6 +5110,12 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) encodeFields(e
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -4866,22 +5167,23 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) encodeFields(e
 	}
 }
 
-var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0 from json.
@@ -4933,8 +5235,18 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -4946,7 +5258,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -4958,7 +5270,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -4970,7 +5282,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -4982,7 +5294,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -4994,7 +5306,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -5006,7 +5318,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -5028,7 +5340,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -5069,8 +5381,8 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -5112,6 +5424,136 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -5471,6 +5913,12 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) encodeFields(e
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -5526,23 +5974,24 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) encodeFields(e
 	}
 }
 
-var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1 from json.
@@ -5550,7 +5999,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -5594,8 +6043,18 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -5607,7 +6066,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -5619,7 +6078,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -5631,7 +6090,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -5643,7 +6102,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -5655,7 +6114,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -5667,7 +6126,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -5689,7 +6148,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -5701,7 +6160,7 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -5741,9 +6200,10 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.D
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -5785,6 +6245,136 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -9223,6 +9813,12 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) encodeFie
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -9274,22 +9870,23 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) encodeFie
 	}
 }
 
-var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 from json.
@@ -9341,8 +9938,18 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -9354,7 +9961,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -9366,7 +9973,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -9378,7 +9985,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -9390,7 +9997,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -9402,7 +10009,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -9414,7 +10021,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -9436,7 +10043,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -9477,8 +10084,8 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) Decode(d 
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -9520,6 +10127,136 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -9879,6 +10616,12 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) encodeFie
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -9934,23 +10677,24 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) encodeFie
 	}
 }
 
-var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 from json.
@@ -9958,7 +10702,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -10002,8 +10746,18 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -10015,7 +10769,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -10027,7 +10781,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -10039,7 +10793,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -10051,7 +10805,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -10063,7 +10817,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -10075,7 +10829,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -10097,7 +10851,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -10109,7 +10863,7 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -10149,9 +10903,10 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) Decode(d 
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -10193,6 +10948,136 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -13228,6 +14113,12 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) encodeFields(e *jx.Enco
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -13279,22 +14170,23 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) encodeFields(e *jx.Enco
 	}
 }
 
-var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor0 from json.
@@ -13346,8 +14238,18 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -13359,7 +14261,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -13371,7 +14273,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -13383,7 +14285,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -13395,7 +14297,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -13407,7 +14309,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -13419,7 +14321,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -13441,7 +14343,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -13482,8 +14384,8 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decoder) e
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -13525,6 +14427,136 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -13884,6 +14916,12 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) encodeFields(e *jx.Enco
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -13939,23 +14977,24 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) encodeFields(e *jx.Enco
 	}
 }
 
-var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor1 from json.
@@ -13963,7 +15002,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 	if s == nil {
 		return errors.New("invalid: unable to decode APIBlogSlugCommentPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -14007,8 +15046,18 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -14020,7 +15069,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -14032,7 +15081,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -14044,7 +15093,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -14056,7 +15105,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -14068,7 +15117,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -14080,7 +15129,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -14102,7 +15151,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -14114,7 +15163,7 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -14154,9 +15203,10 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decoder) e
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -14198,6 +15248,136 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -50213,119 +51393,6 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostOKUser) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIJobsNamespaceJobIdAuthCheckPermsPostOKUser) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("label")
-		e.Str(s.Label)
-	}
-	{
-		e.FieldStart("count")
-		e.Float64(s.Count)
-	}
-}
-
-var jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem = [2]string{
-	0: "label",
-	1: "count",
-}
-
-// Decode decodes APIJobsNamespaceLabelCountsGetOKItem from json.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIJobsNamespaceLabelCountsGetOKItem to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "label":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Label = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"label\"")
-			}
-		case "count":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Float64()
-				s.Count = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"count\"")
-			}
-		default:
-			return errors.Errorf("unexpected field %q", k)
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIJobsNamespaceLabelCountsGetOKItem")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem) {
-					name = jsonFieldsNameOfAPIJobsNamespaceLabelCountsGetOKItem[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -104853,6 +105920,12 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) enco
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -104904,22 +105977,23 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) enco
 	}
 }
 
-var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0 from json.
@@ -104971,8 +106045,18 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -104984,7 +106068,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -104996,7 +106080,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -105008,7 +106092,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -105020,7 +106104,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -105032,7 +106116,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -105044,7 +106128,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -105066,7 +106150,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -105107,8 +106191,8 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Deco
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -105150,6 +106234,136 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -105509,6 +106723,12 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) enco
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -105564,23 +106784,24 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) enco
 	}
 }
 
-var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1 from json.
@@ -105588,7 +106809,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 	if s == nil {
 		return errors.New("invalid: unable to decode APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -105632,8 +106853,18 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -105645,7 +106876,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -105657,7 +106888,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -105669,7 +106900,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -105681,7 +106912,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -105693,7 +106924,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -105705,7 +106936,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -105727,7 +106958,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -105739,7 +106970,7 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -105779,9 +107010,10 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Deco
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -105823,6 +107055,136 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) Mars
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -108858,6 +110220,12 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) encodeFields(e *jx
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -108909,22 +110277,23 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) encodeFields(e *jx
 	}
 }
 
-var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor0 from json.
@@ -108976,8 +110345,18 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -108989,7 +110368,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -109001,7 +110380,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -109013,7 +110392,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -109025,7 +110404,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -109037,7 +110416,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -109049,7 +110428,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -109071,7 +110450,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -109112,8 +110491,8 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) Decode(d *jx.Decod
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -109155,6 +110534,136 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -109514,6 +111023,12 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) encodeFields(e *jx
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -109569,23 +111084,24 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) encodeFields(e *jx
 	}
 }
 
-var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor1 from json.
@@ -109593,7 +111109,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 	if s == nil {
 		return errors.New("invalid: unable to decode APIPapersPaperIdCommentPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -109637,8 +111153,18 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -109650,7 +111176,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -109662,7 +111188,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -109674,7 +111200,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -109686,7 +111212,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -109698,7 +111224,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -109710,7 +111236,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -109732,7 +111258,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -109744,7 +111270,7 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -109784,9 +111310,10 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) Decode(d *jx.Decod
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -109828,6 +111355,136 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -113156,6 +114813,12 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -113207,22 +114870,23 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	}
 }
 
-var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0 from json.
@@ -113274,8 +114938,18 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -113287,7 +114961,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -113299,7 +114973,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -113311,7 +114985,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -113323,7 +114997,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -113335,7 +115009,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -113347,7 +115021,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -113369,7 +115043,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -113410,8 +115084,8 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -113453,6 +115127,136 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -113812,6 +115616,12 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -113867,23 +115677,24 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	}
 }
 
-var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 from json.
@@ -113891,7 +115702,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	if s == nil {
 		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -113935,8 +115746,18 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -113948,7 +115769,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -113960,7 +115781,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -113972,7 +115793,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -113984,7 +115805,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -113996,7 +115817,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -114008,7 +115829,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -114030,7 +115851,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -114042,7 +115863,7 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -114082,9 +115903,10 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -114126,6 +115948,136 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -117161,6 +119113,12 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) encodeFiel
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -117212,22 +119170,23 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) encodeFiel
 	}
 }
 
-var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0 from json.
@@ -117279,8 +119238,18 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -117292,7 +119261,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -117304,7 +119273,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -117316,7 +119285,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -117328,7 +119297,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -117340,7 +119309,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -117352,7 +119321,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -117374,7 +119343,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -117415,8 +119384,8 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) Decode(d *
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -117458,6 +119427,136 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -117817,6 +119916,12 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) encodeFiel
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -117872,23 +119977,24 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) encodeFiel
 	}
 }
 
-var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1 from json.
@@ -117896,7 +120002,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 	if s == nil {
 		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -117940,8 +120046,18 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -117953,7 +120069,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -117965,7 +120081,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -117977,7 +120093,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -117989,7 +120105,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -118001,7 +120117,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -118013,7 +120129,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -118035,7 +120151,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -118047,7 +120163,7 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -118087,9 +120203,10 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) Decode(d *
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -118131,6 +120248,136 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -123221,6 +125468,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -123272,22 +125525,23 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0 = [15]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0 from json.
@@ -123339,8 +125593,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -123352,7 +125616,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -123364,7 +125628,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -123376,7 +125640,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -123388,7 +125652,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -123400,7 +125664,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -123412,7 +125676,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -123434,7 +125698,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -123475,8 +125739,8 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -123518,6 +125782,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -123877,6 +126271,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -123932,23 +126332,24 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1 = [16]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1 from json.
@@ -123956,7 +126357,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	if s == nil {
 		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -124000,8 +126401,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -124013,7 +126424,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -124025,7 +126436,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -124037,7 +126448,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -124049,7 +126460,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -124061,7 +126472,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -124073,7 +126484,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -124095,7 +126506,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -124107,7 +126518,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -124147,9 +126558,10 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -124191,6 +126603,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -127226,6 +129768,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) enc
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -127277,22 +129825,23 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) enc
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0 = [15]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0 from json.
@@ -127344,8 +129893,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -127357,7 +129916,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -127369,7 +129928,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -127381,7 +129940,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -127393,7 +129952,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -127405,7 +129964,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -127417,7 +129976,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -127439,7 +129998,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -127480,8 +130039,8 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Dec
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -127523,6 +130082,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -127882,6 +130571,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) enc
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -127937,23 +130632,24 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) enc
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1 = [16]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1 from json.
@@ -127961,7 +130657,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 	if s == nil {
 		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -128005,8 +130701,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -128018,7 +130724,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -128030,7 +130736,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -128042,7 +130748,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -128054,7 +130760,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -128066,7 +130772,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -128078,7 +130784,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -128100,7 +130806,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -128112,7 +130818,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -128152,9 +130858,10 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Dec
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -128196,6 +130903,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Mar
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -129652,6 +132489,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) encod
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -129703,22 +132546,23 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) encod
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0 = [15]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0 = [16]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "plan",
-	14: "isUserFollowing",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "plan",
+	15: "isUserFollowing",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0 from json.
@@ -129770,8 +132614,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -129783,7 +132637,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -129795,7 +132649,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -129807,7 +132661,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -129819,7 +132673,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -129831,7 +132685,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -129843,7 +132697,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -129865,7 +132719,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -129906,8 +132760,8 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Decod
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00010111,
+		0b11100000,
+		0b00101111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -129949,6 +132803,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -130308,6 +133292,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) encod
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("_id")
 		e.Str(s.ID)
 	}
@@ -130363,23 +133353,24 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) encod
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1 = [16]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1 = [17]string{
 	0:  "isOwner",
 	1:  "isOrgMember",
 	2:  "isBlockedByMe",
 	3:  "oauthApp",
-	4:  "_id",
-	5:  "avatarUrl",
-	6:  "fullname",
-	7:  "name",
-	8:  "isHf",
-	9:  "isHfAdmin",
-	10: "isMod",
-	11: "followerCount",
-	12: "type",
-	13: "isPro",
-	14: "isUserFollowing",
-	15: "primaryOrg",
+	4:  "agent",
+	5:  "_id",
+	6:  "avatarUrl",
+	7:  "fullname",
+	8:  "name",
+	9:  "isHf",
+	10: "isHfAdmin",
+	11: "isMod",
+	12: "followerCount",
+	13: "type",
+	14: "isPro",
+	15: "isUserFollowing",
+	16: "primaryOrg",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1 from json.
@@ -130387,7 +133378,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 	if s == nil {
 		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1 to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -130431,8 +133422,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"oauthApp\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "_id":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -130444,7 +133445,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"_id\"")
 			}
 		case "avatarUrl":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				v, err := d.Str()
 				s.AvatarUrl = string(v)
@@ -130456,7 +133457,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"avatarUrl\"")
 			}
 		case "fullname":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				v, err := d.Str()
 				s.Fullname = string(v)
@@ -130468,7 +133469,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"fullname\"")
 			}
 		case "name":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Name = string(v)
@@ -130480,7 +133481,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"name\"")
 			}
 		case "isHf":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHf = bool(v)
@@ -130492,7 +133493,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"isHf\"")
 			}
 		case "isHfAdmin":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsHfAdmin = bool(v)
@@ -130504,7 +133505,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"isHfAdmin\"")
 			}
 		case "isMod":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsMod = bool(v)
@@ -130526,7 +133527,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"followerCount\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -130538,7 +133539,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "isPro":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPro = bool(v)
@@ -130578,9 +133579,10 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Decod
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b11110000,
-		0b00110111,
+	for i, mask := range [3]uint8{
+		0b11100000,
+		0b01101111,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -130622,6 +133624,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) Marsh
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -169047,167 +172179,6 @@ func (s *APIVpsNamespacePostReqDiskAutoGrow) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes APIVpsNamespacePostReqDiskPerformance as json.
-func (s APIVpsNamespacePostReqDiskPerformance) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case StringAPIVpsNamespacePostReqDiskPerformance:
-		e.Str(s.String)
-	case APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance:
-		s.APIVpsNamespacePostReqDiskPerformance1.Encode(e)
-	}
-}
-
-// Decode decodes APIVpsNamespacePostReqDiskPerformance from json.
-func (s *APIVpsNamespacePostReqDiskPerformance) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDiskPerformance to nil")
-	}
-	// Sum type type_discriminator.
-	switch t := d.Next(); t {
-	case jx.Object:
-		if err := s.APIVpsNamespacePostReqDiskPerformance1.Decode(d); err != nil {
-			return err
-		}
-		s.Type = APIVpsNamespacePostReqDiskPerformance1APIVpsNamespacePostReqDiskPerformance
-	case jx.String:
-		v, err := d.Str()
-		s.String = string(v)
-		if err != nil {
-			return err
-		}
-		s.Type = StringAPIVpsNamespacePostReqDiskPerformance
-	default:
-		return errors.Errorf("unexpected json type %q", t)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIVpsNamespacePostReqDiskPerformance) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIVpsNamespacePostReqDiskPerformance) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIVpsNamespacePostReqDiskPerformance1) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIVpsNamespacePostReqDiskPerformance1) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("iops")
-		e.Int(s.Iops)
-	}
-	{
-		e.FieldStart("throughputMBps")
-		e.Float64(s.ThroughputMBps)
-	}
-}
-
-var jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1 = [2]string{
-	0: "iops",
-	1: "throughputMBps",
-}
-
-// Decode decodes APIVpsNamespacePostReqDiskPerformance1 from json.
-func (s *APIVpsNamespacePostReqDiskPerformance1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIVpsNamespacePostReqDiskPerformance1 to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "iops":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Int()
-				s.Iops = int(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"iops\"")
-			}
-		case "throughputMBps":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Float64()
-				s.ThroughputMBps = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"throughputMBps\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIVpsNamespacePostReqDiskPerformance1")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1) {
-					name = jsonFieldsNameOfAPIVpsNamespacePostReqDiskPerformance1[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIVpsNamespacePostReqDiskPerformance1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIVpsNamespacePostReqDiskPerformance1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode implements json.Marshaler.
 func (s APIVpsNamespacePostReqLabels) Encode(e *jx.Encoder) {
 	e.ObjStart()
@@ -174727,167 +177698,6 @@ func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) UnmarshalJSON(data []byte) error 
 	return s.Decode(d)
 }
 
-// Encode encodes APIVpsNamespaceVpsIdPatchReqDiskPerformance as json.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance:
-		e.Str(s.String)
-	case APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance:
-		s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1.Encode(e)
-	}
-}
-
-// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance from json.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqDiskPerformance to nil")
-	}
-	// Sum type type_discriminator.
-	switch t := d.Next(); t {
-	case jx.Object:
-		if err := s.APIVpsNamespaceVpsIdPatchReqDiskPerformance1.Decode(d); err != nil {
-			return err
-		}
-		s.Type = APIVpsNamespaceVpsIdPatchReqDiskPerformance1APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	case jx.String:
-		v, err := d.Str()
-		s.String = string(v)
-		if err != nil {
-			return err
-		}
-		s.Type = StringAPIVpsNamespaceVpsIdPatchReqDiskPerformance
-	default:
-		return errors.Errorf("unexpected json type %q", t)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s APIVpsNamespaceVpsIdPatchReqDiskPerformance) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("iops")
-		e.Int(s.Iops)
-	}
-	{
-		e.FieldStart("throughputMBps")
-		e.Float64(s.ThroughputMBps)
-	}
-}
-
-var jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1 = [2]string{
-	0: "iops",
-	1: "throughputMBps",
-}
-
-// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance1 from json.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode APIVpsNamespaceVpsIdPatchReqDiskPerformance1 to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "iops":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Int()
-				s.Iops = int(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"iops\"")
-			}
-		case "throughputMBps":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
-				v, err := d.Float64()
-				s.ThroughputMBps = float64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"throughputMBps\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode APIVpsNamespaceVpsIdPatchReqDiskPerformance1")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000011,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1) {
-					name = jsonFieldsNameOfAPIVpsNamespaceVpsIdPatchReqDiskPerformance1[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode implements json.Marshaler.
 func (s APIVpsNamespaceVpsIdPatchReqLabels) Encode(e *jx.Encoder) {
 	e.ObjStart()
@@ -179574,13 +182384,20 @@ func (s *APIWhoamiV2GetOK0Auth) encodeFields(e *jx.Encoder) {
 			s.Resource.Encode(e)
 		}
 	}
+	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfAPIWhoamiV2GetOK0Auth = [4]string{
+var jsonFieldsNameOfAPIWhoamiV2GetOK0Auth = [5]string{
 	0: "type",
 	1: "accessToken",
 	2: "expiresAt",
 	3: "resource",
+	4: "agent",
 }
 
 // Decode decodes APIWhoamiV2GetOK0Auth from json.
@@ -179633,6 +182450,16 @@ func (s *APIWhoamiV2GetOK0Auth) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"resource\"")
+			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
@@ -180375,6 +183202,119 @@ func (s APIWhoamiV2GetOK0AuthAccessTokenRole) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIWhoamiV2GetOK0AuthAccessTokenRole) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIWhoamiV2GetOK0AuthAgent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIWhoamiV2GetOK0AuthAgent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+}
+
+var jsonFieldsNameOfAPIWhoamiV2GetOK0AuthAgent = [2]string{
+	0: "name",
+	1: "fullname",
+}
+
+// Decode decodes APIWhoamiV2GetOK0AuthAgent from json.
+func (s *APIWhoamiV2GetOK0AuthAgent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIWhoamiV2GetOK0AuthAgent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIWhoamiV2GetOK0AuthAgent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIWhoamiV2GetOK0AuthAgent) {
+					name = jsonFieldsNameOfAPIWhoamiV2GetOK0AuthAgent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIWhoamiV2GetOK0AuthAgent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIWhoamiV2GetOK0AuthAgent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -184319,11 +187259,18 @@ func (s *OAuthDevicePostReq) encodeFields(e *jx.Encoder) {
 			s.Scope.Encode(e)
 		}
 	}
+	{
+		if s.LoginHint.Set {
+			e.FieldStart("login_hint")
+			s.LoginHint.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfOAuthDevicePostReq = [2]string{
+var jsonFieldsNameOfOAuthDevicePostReq = [3]string{
 	0: "client_id",
 	1: "scope",
+	2: "login_hint",
 }
 
 // Decode decodes OAuthDevicePostReq from json.
@@ -184356,6 +187303,16 @@ func (s *OAuthDevicePostReq) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"scope\"")
+			}
+		case "login_hint":
+			if err := func() error {
+				s.LoginHint.Reset()
+				if err := s.LoginHint.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"login_hint\"")
 			}
 		default:
 			return d.Skip()
@@ -185189,6 +188146,12 @@ func (s *OAuthUserinfoGetOK) encodeFields(e *jx.Encoder) {
 		e.Bool(s.IsPro)
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		if s.CanPay.Set {
 			e.FieldStart("canPay")
 			s.CanPay.Encode(e)
@@ -185218,7 +188181,7 @@ func (s *OAuthUserinfoGetOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfOAuthUserinfoGetOK = [14]string{
+var jsonFieldsNameOfOAuthUserinfoGetOK = [15]string{
 	0:  "sub",
 	1:  "name",
 	2:  "preferred_username",
@@ -185229,10 +188192,11 @@ var jsonFieldsNameOfOAuthUserinfoGetOK = [14]string{
 	7:  "email_verified",
 	8:  "hardwareItems",
 	9:  "isPro",
-	10: "canPay",
-	11: "billingMode",
-	12: "groups",
-	13: "orgs",
+	10: "agent",
+	11: "canPay",
+	12: "billingMode",
+	13: "groups",
+	14: "orgs",
 }
 
 // Decode decodes OAuthUserinfoGetOK from json.
@@ -185355,6 +188319,16 @@ func (s *OAuthUserinfoGetOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"isPro\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "canPay":
 			if err := func() error {
 				s.CanPay.Reset()
@@ -185376,7 +188350,7 @@ func (s *OAuthUserinfoGetOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"billingMode\"")
 			}
 		case "groups":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				s.Groups = make([]string, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -185396,7 +188370,7 @@ func (s *OAuthUserinfoGetOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"groups\"")
 			}
 		case "orgs":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				s.Orgs = make([]OAuthUserinfoGetOKOrgsItem, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -185424,7 +188398,7 @@ func (s *OAuthUserinfoGetOK) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b00000001,
-		0b00110010,
+		0b01100010,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -185466,6 +188440,136 @@ func (s *OAuthUserinfoGetOK) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OAuthUserinfoGetOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *OAuthUserinfoGetOKAgent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *OAuthUserinfoGetOKAgent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("preferred_username")
+		e.Str(s.PreferredUsername)
+	}
+}
+
+var jsonFieldsNameOfOAuthUserinfoGetOKAgent = [3]string{
+	0: "sub",
+	1: "name",
+	2: "preferred_username",
+}
+
+// Decode decodes OAuthUserinfoGetOKAgent from json.
+func (s *OAuthUserinfoGetOKAgent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode OAuthUserinfoGetOKAgent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "preferred_username":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.PreferredUsername = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"preferred_username\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode OAuthUserinfoGetOKAgent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfOAuthUserinfoGetOKAgent) {
+					name = jsonFieldsNameOfOAuthUserinfoGetOKAgent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *OAuthUserinfoGetOKAgent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OAuthUserinfoGetOKAgent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -186363,6 +189467,12 @@ func (s *OAuthUserinfoPostOK) encodeFields(e *jx.Encoder) {
 		e.Bool(s.IsPro)
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		if s.CanPay.Set {
 			e.FieldStart("canPay")
 			s.CanPay.Encode(e)
@@ -186392,7 +189502,7 @@ func (s *OAuthUserinfoPostOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfOAuthUserinfoPostOK = [14]string{
+var jsonFieldsNameOfOAuthUserinfoPostOK = [15]string{
 	0:  "sub",
 	1:  "name",
 	2:  "preferred_username",
@@ -186403,10 +189513,11 @@ var jsonFieldsNameOfOAuthUserinfoPostOK = [14]string{
 	7:  "email_verified",
 	8:  "hardwareItems",
 	9:  "isPro",
-	10: "canPay",
-	11: "billingMode",
-	12: "groups",
-	13: "orgs",
+	10: "agent",
+	11: "canPay",
+	12: "billingMode",
+	13: "groups",
+	14: "orgs",
 }
 
 // Decode decodes OAuthUserinfoPostOK from json.
@@ -186529,6 +189640,16 @@ func (s *OAuthUserinfoPostOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"isPro\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "canPay":
 			if err := func() error {
 				s.CanPay.Reset()
@@ -186550,7 +189671,7 @@ func (s *OAuthUserinfoPostOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"billingMode\"")
 			}
 		case "groups":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				s.Groups = make([]string, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -186570,7 +189691,7 @@ func (s *OAuthUserinfoPostOK) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"groups\"")
 			}
 		case "orgs":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				s.Orgs = make([]OAuthUserinfoPostOKOrgsItem, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -186598,7 +189719,7 @@ func (s *OAuthUserinfoPostOK) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b00000001,
-		0b00110010,
+		0b01100010,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -186640,6 +189761,136 @@ func (s *OAuthUserinfoPostOK) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OAuthUserinfoPostOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *OAuthUserinfoPostOKAgent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *OAuthUserinfoPostOKAgent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("preferred_username")
+		e.Str(s.PreferredUsername)
+	}
+}
+
+var jsonFieldsNameOfOAuthUserinfoPostOKAgent = [3]string{
+	0: "sub",
+	1: "name",
+	2: "preferred_username",
+}
+
+// Decode decodes OAuthUserinfoPostOKAgent from json.
+func (s *OAuthUserinfoPostOKAgent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode OAuthUserinfoPostOKAgent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "preferred_username":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.PreferredUsername = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"preferred_username\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode OAuthUserinfoPostOKAgent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfOAuthUserinfoPostOKAgent) {
+					name = jsonFieldsNameOfOAuthUserinfoPostOKAgent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *OAuthUserinfoPostOKAgent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OAuthUserinfoPostOKAgent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -187548,6 +190799,46 @@ func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 	return s.Decode(d)
 }
 
+// Encode encodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -187662,6 +190953,46 @@ func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -188228,6 +191559,46 @@ func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) UnmarshalJSO
 	return s.Decode(d)
 }
 
+// Encode encodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -188342,6 +191713,46 @@ func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJ
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -188948,6 +192359,46 @@ func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) Unmarsh
 	return s.Decode(d)
 }
 
+// Encode encodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -189062,6 +192513,46 @@ func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) Mar
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -189628,6 +193119,46 @@ func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) UnmarshalJSON(data []
 	return s.Decode(d)
 }
 
+// Encode encodes APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -189742,6 +193273,46 @@ func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON() ([]
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -196228,6 +199799,46 @@ func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) Un
 	return s.Decode(d)
 }
 
+// Encode encodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -196342,6 +199953,46 @@ func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -196908,6 +200559,46 @@ func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) UnmarshalJSON(da
 	return s.Decode(d)
 }
 
+// Encode encodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -197022,6 +200713,46 @@ func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) MarshalJSON(
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -197668,6 +201399,46 @@ func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 	return s.Decode(d)
 }
 
+// Encode encodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -197782,6 +201553,46 @@ func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAut
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -198348,6 +202159,46 @@ func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) Unmarsha
 	return s.Decode(d)
 }
 
+// Encode encodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -198462,6 +202313,46 @@ func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) Mars
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -199268,6 +203159,46 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 	return s.Decode(d)
 }
 
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp as json.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -199382,6 +203313,46 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAut
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -199948,6 +203919,46 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) U
 	return s.Decode(d)
 }
 
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp as json.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -200062,6 +204073,46 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Pla
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -200348,6 +204399,46 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) Unm
 	return s.Decode(d)
 }
 
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp as json.
 func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -200462,6 +204553,46 @@ func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan)
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -203912,46 +208043,6 @@ func (s *OptAPIVpsNamespacePostReqDiskAutoGrow) UnmarshalJSON(data []byte) error
 	return s.Decode(d)
 }
 
-// Encode encodes APIVpsNamespacePostReqDiskPerformance as json.
-func (o OptAPIVpsNamespacePostReqDiskPerformance) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIVpsNamespacePostReqDiskPerformance from json.
-func (o *OptAPIVpsNamespacePostReqDiskPerformance) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIVpsNamespacePostReqDiskPerformance to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIVpsNamespacePostReqDiskPerformance) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIVpsNamespacePostReqDiskPerformance) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIVpsNamespacePostReqDiskPerformance{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes APIVpsNamespacePostReqLabels as json.
 func (o OptAPIVpsNamespacePostReqLabels) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -204073,46 +208164,6 @@ func (s *OptAPIVpsNamespaceVpsIdPatchReq) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes APIVpsNamespaceVpsIdPatchReqDiskPerformance as json.
-func (o OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes APIVpsNamespaceVpsIdPatchReqDiskPerformance from json.
-func (o *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes APIVpsNamespaceVpsIdPatchReqLabels as json.
 func (o OptAPIVpsNamespaceVpsIdPatchReqLabels) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -204228,6 +208279,46 @@ func (s OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) MarshalJSON() ([]byte, e
 func (s *OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIWhoamiV2GetOK0AuthAgent as json.
+func (o OptAPIWhoamiV2GetOK0AuthAgent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIWhoamiV2GetOK0AuthAgent from json.
+func (o *OptAPIWhoamiV2GetOK0AuthAgent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIWhoamiV2GetOK0AuthAgent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIWhoamiV2GetOK0AuthAgent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIWhoamiV2GetOK0AuthAgent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIWhoamiV2GetOK0AuthAgent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -205112,6 +209203,46 @@ func (s *OptOAuthRegisterPostReqTokenEndpointAuthMethod) UnmarshalJSON(data []by
 	return s.Decode(d)
 }
 
+// Encode encodes OAuthUserinfoGetOKAgent as json.
+func (o OptOAuthUserinfoGetOKAgent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes OAuthUserinfoGetOKAgent from json.
+func (o *OptOAuthUserinfoGetOKAgent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptOAuthUserinfoGetOKAgent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptOAuthUserinfoGetOKAgent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptOAuthUserinfoGetOKAgent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoGetOKAgent{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes OAuthUserinfoGetOKBillingMode as json.
 func (o OptOAuthUserinfoGetOKBillingMode) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -205266,6 +209397,46 @@ func (s OptOAuthUserinfoGetOKOrgsItemRoleInOrg) MarshalJSON() ([]byte, error) {
 func (s *OptOAuthUserinfoGetOKOrgsItemRoleInOrg) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptOAuthUserinfoGetOKOrgsItemRoleInOrg{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes OAuthUserinfoPostOKAgent as json.
+func (o OptOAuthUserinfoPostOKAgent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes OAuthUserinfoPostOKAgent from json.
+func (o *OptOAuthUserinfoPostOKAgent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptOAuthUserinfoPostOKAgent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptOAuthUserinfoPostOKAgent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptOAuthUserinfoPostOKAgent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOAuthUserinfoPostOKAgent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

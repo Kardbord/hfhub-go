@@ -111,6 +111,18 @@ func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0_E
 	var typ2 APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -157,6 +169,18 @@ func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1_E
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -435,6 +459,18 @@ func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0_EncodeDecode(t 
 	var typ2 APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -481,6 +517,18 @@ func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1_EncodeDecode(t 
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -795,6 +843,18 @@ func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0_EncodeDeco
 	var typ2 APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -841,6 +901,18 @@ func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1_EncodeDeco
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -1119,6 +1191,18 @@ func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor0_EncodeDecode(t *testing.
 	var typ2 APIBlogSlugCommentPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -1165,6 +1249,18 @@ func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor1_EncodeDecode(t *testing.
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIBlogSlugCommentPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIBlogSlugCommentPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -4839,18 +4935,6 @@ func TestAPIJobsNamespaceJobIdAuthCheckPermsPostOKUser_EncodeDecode(t *testing.T
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIJobsNamespaceJobIdAuthCheckPermsPostOKUser
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIJobsNamespaceLabelCountsGetOKItem_EncodeDecode(t *testing.T) {
-	var typ APIJobsNamespaceLabelCountsGetOKItem
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIJobsNamespaceLabelCountsGetOKItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIKernelsNamespaceRepoLfsFilesDuplicatePostMultiStatus_EncodeDecode(t *testing.T) {
@@ -10399,6 +10483,18 @@ func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0_Encod
 	var typ2 APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -10445,6 +10541,18 @@ func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1_Encod
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -10723,6 +10831,18 @@ func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0_EncodeDecode(t *tes
 	var typ2 APIPapersPaperIdCommentPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -10769,6 +10889,18 @@ func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1_EncodeDecode(t *tes
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIPapersPaperIdCommentPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -11095,6 +11227,18 @@ func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	var typ2 APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -11141,6 +11285,18 @@ func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -11419,6 +11575,18 @@ func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0_EncodeDecod
 	var typ2 APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -11465,6 +11633,18 @@ func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1_EncodeDecod
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -11923,6 +12103,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp
 	typ.SetFake()
@@ -11969,6 +12161,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -12247,6 +12451,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0_Enco
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp
 	typ.SetFake()
@@ -12293,6 +12509,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1_Enco
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -12463,6 +12691,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0_Encode
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp_EncodeDecode(t *testing.T) {
 	var typ APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp
 	typ.SetFake()
@@ -12509,6 +12749,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1_Encode
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1OauthApp_EncodeDecode(t *testing.T) {
@@ -16401,30 +16653,6 @@ func TestAPIVpsNamespacePostReqDiskAutoGrow_EncodeDecode(t *testing.T) {
 	var typ2 APIVpsNamespacePostReqDiskAutoGrow
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestAPIVpsNamespacePostReqDiskPerformance_EncodeDecode(t *testing.T) {
-	var typ APIVpsNamespacePostReqDiskPerformance
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIVpsNamespacePostReqDiskPerformance
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIVpsNamespacePostReqDiskPerformance1_EncodeDecode(t *testing.T) {
-	var typ APIVpsNamespacePostReqDiskPerformance1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIVpsNamespacePostReqDiskPerformance1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestAPIVpsNamespacePostReqLabels_EncodeDecode(t *testing.T) {
 	var typ APIVpsNamespacePostReqLabels
 	typ = make(APIVpsNamespacePostReqLabels)
@@ -16995,30 +17223,6 @@ func TestAPIVpsNamespaceVpsIdPatchReqAutoGrow_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 APIVpsNamespaceVpsIdPatchReqAutoGrow
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIVpsNamespaceVpsIdPatchReqDiskPerformance_EncodeDecode(t *testing.T) {
-	var typ APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAPIVpsNamespaceVpsIdPatchReqDiskPerformance1_EncodeDecode(t *testing.T) {
-	var typ APIVpsNamespaceVpsIdPatchReqDiskPerformance1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 APIVpsNamespaceVpsIdPatchReqDiskPerformance1
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAPIVpsNamespaceVpsIdPatchReqLabels_EncodeDecode(t *testing.T) {
@@ -17593,6 +17797,18 @@ func TestAPIWhoamiV2GetOK0AuthAccessTokenRole_EncodeDecode(t *testing.T) {
 	var typ2 APIWhoamiV2GetOK0AuthAccessTokenRole
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIWhoamiV2GetOK0AuthAgent_EncodeDecode(t *testing.T) {
+	var typ APIWhoamiV2GetOK0AuthAgent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIWhoamiV2GetOK0AuthAgent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIWhoamiV2GetOK0AuthResource_EncodeDecode(t *testing.T) {
 	var typ APIWhoamiV2GetOK0AuthResource
 	typ.SetFake()
@@ -18017,6 +18233,18 @@ func TestOAuthUserinfoGetOK_EncodeDecode(t *testing.T) {
 	var typ2 OAuthUserinfoGetOK
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestOAuthUserinfoGetOKAgent_EncodeDecode(t *testing.T) {
+	var typ OAuthUserinfoGetOKAgent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 OAuthUserinfoGetOKAgent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestOAuthUserinfoGetOKBillingMode_EncodeDecode(t *testing.T) {
 	var typ OAuthUserinfoGetOKBillingMode
 	typ.SetFake()
@@ -18135,6 +18363,18 @@ func TestOAuthUserinfoPostOK_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 OAuthUserinfoPostOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestOAuthUserinfoPostOKAgent_EncodeDecode(t *testing.T) {
+	var typ OAuthUserinfoPostOKAgent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 OAuthUserinfoPostOKAgent
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestOAuthUserinfoPostOKBillingMode_EncodeDecode(t *testing.T) {
