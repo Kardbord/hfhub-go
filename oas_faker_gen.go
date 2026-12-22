@@ -154,6 +154,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -205,6 +210,25 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) 
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -281,6 +305,11 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -337,6 +366,25 @@ func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) 
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -905,6 +953,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -956,6 +1009,25 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0) SetFake() {
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -1032,6 +1104,11 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -1088,6 +1165,25 @@ func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1) SetFake() {
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -1718,6 +1814,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetFake()
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -1769,6 +1870,25 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetFake()
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -1845,6 +1965,11 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetFake()
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -1901,6 +2026,25 @@ func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetFake()
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -2469,6 +2613,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -2520,6 +2669,25 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0) SetFake() {
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -2596,6 +2764,11 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -2652,6 +2825,25 @@ func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1) SetFake() {
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -8891,20 +9083,6 @@ func (s *APIJobsNamespaceJobIdAuthCheckPermsPostOKUser) SetFake() {
 	{
 		{
 			s.Name = "string"
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *APIJobsNamespaceLabelCountsGetOKItem) SetFake() {
-	{
-		{
-			s.Label = "string"
-		}
-	}
-	{
-		{
-			s.Count = float64(0)
 		}
 	}
 }
@@ -18510,6 +18688,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetF
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -18561,6 +18744,25 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0) SetF
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -18637,6 +18839,11 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetF
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -18693,6 +18900,25 @@ func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1) SetF
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -19261,6 +19487,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -19312,6 +19543,25 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0) SetFake() {
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -19388,6 +19638,11 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -19444,6 +19699,25 @@ func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1) SetFake() {
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -20055,6 +20329,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -20106,6 +20385,25 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -20182,6 +20480,11 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -20238,6 +20541,25 @@ func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAutho
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -20806,6 +21128,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetFake() 
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -20857,6 +21184,25 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0) SetFake() 
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -20933,6 +21279,11 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetFake() 
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -20989,6 +21340,25 @@ func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1) SetFake() 
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -21943,6 +22313,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -21994,6 +22369,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -22070,6 +22464,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -22126,6 +22525,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAutho
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -22694,6 +23112,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Set
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -22745,6 +23168,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0) Set
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -22821,6 +23263,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Set
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -22877,6 +23324,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1) Set
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -23117,6 +23583,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetFa
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -23168,6 +23639,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0) SetFa
 	{
 		{
 			s.IsUserFollowing.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -23244,6 +23734,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetFa
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.ID = "string"
 		}
 	}
@@ -23300,6 +23795,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1) SetFa
 	{
 		{
 			s.PrimaryOrg.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -30137,30 +30651,6 @@ func (s *APIVpsNamespacePostReqDiskAutoGrow) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *APIVpsNamespacePostReqDiskPerformance) SetFake() {
-	var variant string
-
-	{
-		variant = "string"
-	}
-	s.SetString(variant)
-}
-
-// SetFake set fake values.
-func (s *APIVpsNamespacePostReqDiskPerformance1) SetFake() {
-	{
-		{
-			s.Iops = int(0)
-		}
-	}
-	{
-		{
-			s.ThroughputMBps = float64(0)
-		}
-	}
-}
-
-// SetFake set fake values.
 func (s *APIVpsNamespacePostReqLabels) SetFake() {
 	var (
 		elem string
@@ -31119,30 +31609,6 @@ func (s *APIVpsNamespaceVpsIdPatchReqAutoGrow) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance) SetFake() {
-	var variant string
-
-	{
-		variant = "string"
-	}
-	s.SetString(variant)
-}
-
-// SetFake set fake values.
-func (s *APIVpsNamespaceVpsIdPatchReqDiskPerformance1) SetFake() {
-	{
-		{
-			s.Iops = int(0)
-		}
-	}
-	{
-		{
-			s.ThroughputMBps = float64(0)
-		}
-	}
-}
-
-// SetFake set fake values.
 func (s *APIVpsNamespaceVpsIdPatchReqLabels) SetFake() {
 	var (
 		elem string
@@ -32017,6 +32483,11 @@ func (s *APIWhoamiV2GetOK0Auth) SetFake() {
 			s.Resource.SetFake()
 		}
 	}
+	{
+		{
+			s.Agent.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -32129,6 +32600,20 @@ func (s *APIWhoamiV2GetOK0AuthAccessTokenFineGrainedScopedItemEntityType) SetFak
 // SetFake set fake values.
 func (s *APIWhoamiV2GetOK0AuthAccessTokenRole) SetFake() {
 	*s = APIWhoamiV2GetOK0AuthAccessTokenRoleRead
+}
+
+// SetFake set fake values.
+func (s *APIWhoamiV2GetOK0AuthAgent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -32754,6 +33239,11 @@ func (s *OAuthDevicePostReq) SetFake() {
 			s.Scope.SetFake()
 		}
 	}
+	{
+		{
+			s.LoginHint.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -32990,6 +33480,11 @@ func (s *OAuthUserinfoGetOK) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.CanPay.SetFake()
 		}
 	}
@@ -33020,6 +33515,25 @@ func (s *OAuthUserinfoGetOK) SetFake() {
 				}
 				s.Orgs = append(s.Orgs, elem)
 			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *OAuthUserinfoGetOKAgent) SetFake() {
+	{
+		{
+			s.Sub = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.PreferredUsername = "string"
 		}
 	}
 }
@@ -33233,6 +33747,11 @@ func (s *OAuthUserinfoPostOK) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.CanPay.SetFake()
 		}
 	}
@@ -33263,6 +33782,25 @@ func (s *OAuthUserinfoPostOK) SetFake() {
 				}
 				s.Orgs = append(s.Orgs, elem)
 			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *OAuthUserinfoPostOKAgent) SetFake() {
+	{
+		{
+			s.Sub = "string"
+		}
+	}
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.PreferredUsername = "string"
 		}
 	}
 }
@@ -33434,6 +33972,15 @@ func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 }
 
 // SetFake set fake values.
+func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -33454,6 +34001,15 @@ func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor
 // SetFake set fake values.
 func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIBlogNamespaceSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -33587,6 +34143,15 @@ func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -33607,6 +34172,15 @@ func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0OauthAppImage
 // SetFake set fake values.
 func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIBlogNamespaceSlugCommentPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -33749,6 +34323,15 @@ func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor) SetFake
 }
 
 // SetFake set fake values.
+func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -33769,6 +34352,15 @@ func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 // SetFake set fake values.
 func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIBlogSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -33902,6 +34494,15 @@ func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIBlogSlugCommentPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIBlogSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -33922,6 +34523,15 @@ func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0OauthAppImageData) Set
 // SetFake set fake values.
 func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIBlogSlugCommentPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIBlogSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIBlogSlugCommentPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -35387,6 +35997,15 @@ func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor) Se
 }
 
 // SetFake set fake values.
+func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -35407,6 +36026,15 @@ func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Oau
 // SetFake set fake values.
 func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIPapersPaperIdCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -35540,6 +36168,15 @@ func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -35560,6 +36197,15 @@ func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0OauthAppImageData
 // SetFake set fake values.
 func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIPapersPaperIdCommentPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIPapersPaperIdCommentPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -35711,6 +36357,15 @@ func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 }
 
 // SetFake set fake values.
+func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -35731,6 +36386,15 @@ func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAu
 // SetFake set fake values.
 func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIPostsUsernamePostSlugCommentCommentIdReplyPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -35864,6 +36528,15 @@ func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor) SetFake(
 }
 
 // SetFake set fake values.
+func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -35884,6 +36557,15 @@ func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0OauthAppI
 // SetFake set fake values.
 func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIPostsUsernamePostSlugCommentPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -36071,6 +36753,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 }
 
 // SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0OauthApp
 	{
@@ -36091,6 +36782,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAu
 // SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumCommentPostCreatedNewMessageAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -36224,6 +36924,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor) S
 }
 
 // SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0OauthApp
 	{
@@ -36244,6 +36953,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Oa
 // SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumStatusPostOKNewStatusAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -36314,6 +37032,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor) Set
 }
 
 // SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Agent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0OauthApp
 	{
@@ -36334,6 +37061,15 @@ func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Oaut
 // SetFake set fake values.
 func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan) SetFake() {
 	var elem APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor0Plan
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsNumTitlePostOKNewTitleAuthor1Agent
 	{
 		elem.SetFake()
 	}
@@ -37115,15 +37851,6 @@ func (s *OptAPIVpsNamespacePostReqDiskAutoGrow) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *OptAPIVpsNamespacePostReqDiskPerformance) SetFake() {
-	var elem APIVpsNamespacePostReqDiskPerformance
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
 func (s *OptAPIVpsNamespacePostReqLabels) SetFake() {
 	var elem APIVpsNamespacePostReqLabels
 	{
@@ -37151,15 +37878,6 @@ func (s *OptAPIVpsNamespaceVpsIdPatchReq) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *OptAPIVpsNamespaceVpsIdPatchReqDiskPerformance) SetFake() {
-	var elem APIVpsNamespaceVpsIdPatchReqDiskPerformance
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
 func (s *OptAPIVpsNamespaceVpsIdPatchReqLabels) SetFake() {
 	var elem APIVpsNamespaceVpsIdPatchReqLabels
 	{
@@ -37180,6 +37898,15 @@ func (s *OptAPIWhoamiV2GetOK0AuthAccessToken) SetFake() {
 // SetFake set fake values.
 func (s *OptAPIWhoamiV2GetOK0AuthAccessTokenFineGrained) SetFake() {
 	var elem APIWhoamiV2GetOK0AuthAccessTokenFineGrained
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIWhoamiV2GetOK0AuthAgent) SetFake() {
+	var elem APIWhoamiV2GetOK0AuthAgent
 	{
 		elem.SetFake()
 	}
@@ -37352,6 +38079,15 @@ func (s *OptOAuthRegisterPostReqTokenEndpointAuthMethod) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *OptOAuthUserinfoGetOKAgent) SetFake() {
+	var elem OAuthUserinfoGetOKAgent
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
 func (s *OptOAuthUserinfoGetOKBillingMode) SetFake() {
 	var elem OAuthUserinfoGetOKBillingMode
 	{
@@ -37381,6 +38117,15 @@ func (s *OptOAuthUserinfoGetOKOrgsItemPlan) SetFake() {
 // SetFake set fake values.
 func (s *OptOAuthUserinfoGetOKOrgsItemRoleInOrg) SetFake() {
 	var elem OAuthUserinfoGetOKOrgsItemRoleInOrg
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptOAuthUserinfoPostOKAgent) SetFake() {
+	var elem OAuthUserinfoPostOKAgent
 	{
 		elem.SetFake()
 	}
