@@ -11911,6 +11911,18 @@ func TestAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem_EncodeDecode(t 
 	var typ2 APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent_EncodeDecode(t *testing.T) {
+	var typ APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor_EncodeDecode(t *testing.T) {
 	var typ APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor
 	typ.SetFake()

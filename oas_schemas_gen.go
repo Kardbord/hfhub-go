@@ -48563,9 +48563,10 @@ func (s *APIOrganizationsNameSettingsRepositoriesGetOKItemType) UnmarshalText(da
 type APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility string
 
 const (
-	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPublic    APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "public"
-	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPrivate   APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "private"
-	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "protected"
+	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPublic          APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "public"
+	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPrivate         APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "private"
+	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected       APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "protected"
+	APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility = "protected-listed"
 )
 
 // AllValues returns all APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility values.
@@ -48574,6 +48575,7 @@ func (APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility) AllValues() [
 		APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPublic,
 		APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPrivate,
 		APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected,
+		APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed,
 	}
 }
 
@@ -48585,6 +48587,8 @@ func (s APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility) MarshalText
 	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPrivate:
 		return []byte(s), nil
 	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected:
+		return []byte(s), nil
+	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -48602,6 +48606,9 @@ func (s *APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility) UnmarshalT
 		return nil
 	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected:
 		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected
+		return nil
+	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed:
+		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -59211,8 +59218,10 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOK) SetNumClosedDiscussions(val O
 }
 
 type APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem struct {
-	Num              float64                                                                   `json:"num"`
-	Author           OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor          `json:"author"`
+	Num    float64                                                          `json:"num"`
+	Author OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor `json:"author"`
+	// The agent of the author that opened the discussion.
+	Agent            OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent           `json:"agent"`
 	Repo             RepoId                                                                    `json:"repo"`
 	Title            string                                                                    `json:"title"`
 	CreatedAt        time.Time                                                                 `json:"createdAt"`
@@ -59233,6 +59242,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) GetNum() float
 // GetAuthor returns the value of Author.
 func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) GetAuthor() OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor {
 	return s.Author
+}
+
+// GetAgent returns the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) GetAgent() OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent {
+	return s.Agent
 }
 
 // GetRepo returns the value of Repo.
@@ -59295,6 +59309,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetAuthor(val 
 	s.Author = val
 }
 
+// SetAgent sets the value of Agent.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetAgent(val OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) {
+	s.Agent = val
+}
+
 // SetRepo sets the value of Repo.
 func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetRepo(val RepoId) {
 	s.Repo = val
@@ -59343,6 +59362,43 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetPinned(val 
 // SetRepoOwner sets the value of RepoOwner.
 func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetRepoOwner(val OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemRepoOwner) {
 	s.RepoOwner = val
+}
+
+// The agent of the author that opened the discussion.
+type APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent struct {
+	Name      string `json:"name"`
+	Fullname  string `json:"fullname"`
+	AvatarUrl string `json:"avatarUrl"`
+}
+
+// GetName returns the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) GetName() string {
+	return s.Name
+}
+
+// GetFullname returns the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) GetFullname() string {
+	return s.Fullname
+}
+
+// GetAvatarUrl returns the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) GetAvatarUrl() string {
+	return s.AvatarUrl
+}
+
+// SetName sets the value of Name.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetName(val string) {
+	s.Name = val
+}
+
+// SetFullname sets the value of Fullname.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetFullname(val string) {
+	s.Fullname = val
+}
+
+// SetAvatarUrl sets the value of AvatarUrl.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetAvatarUrl(val string) {
+	s.AvatarUrl = val
 }
 
 // APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAuthor represents sum type.
@@ -65813,28 +65869,32 @@ func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVariablesItem) SetValue(val str
 type APIRepoTypeNamespaceRepoDuplicatePostReqVisibility string
 
 const (
-	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate   APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "private"
-	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic    APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "public"
-	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "protected"
+	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic          APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "public"
+	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate         APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "private"
+	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected       APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "protected"
+	APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed APIRepoTypeNamespaceRepoDuplicatePostReqVisibility = "protected-listed"
 )
 
 // AllValues returns all APIRepoTypeNamespaceRepoDuplicatePostReqVisibility values.
 func (APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) AllValues() []APIRepoTypeNamespaceRepoDuplicatePostReqVisibility {
 	return []APIRepoTypeNamespaceRepoDuplicatePostReqVisibility{
-		APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate,
 		APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic,
+		APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate,
 		APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected,
+		APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed,
 	}
 }
 
 // MarshalText implements encoding.TextMarshaler.
 func (s APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) MarshalText() ([]byte, error) {
 	switch s {
-	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
-		return []byte(s), nil
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic:
 		return []byte(s), nil
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
+		return []byte(s), nil
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected:
+		return []byte(s), nil
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -65844,14 +65904,17 @@ func (s APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) MarshalText() ([]byt
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) UnmarshalText(data []byte) error {
 	switch APIRepoTypeNamespaceRepoDuplicatePostReqVisibility(data) {
-	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
-		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate
-		return nil
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic:
 		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic
 		return nil
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
+		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate
+		return nil
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected:
 		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected
+		return nil
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed:
+		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -65866,8 +65929,7 @@ type APIRepoTypeNamespaceRepoDuplicatePostReqVolumesItem struct {
 	MountPath string `json:"mountPath"`
 	// Git revision (only for repos, defaults to 'main').
 	Revision OptString `json:"revision"`
-	// Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a
-	// push credential), `false` by default for buckets.
+	// Read-only mount: the default for repos, `false` by default for buckets.
 	ReadOnly OptBool `json:"readOnly"`
 	// Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir'.
 	Path OptString `json:"path"`
@@ -72558,9 +72620,10 @@ func (s *APISettingsRepositoriesGetOKItemType) UnmarshalText(data []byte) error 
 type APISettingsRepositoriesGetOKItemVisibility string
 
 const (
-	APISettingsRepositoriesGetOKItemVisibilityPublic    APISettingsRepositoriesGetOKItemVisibility = "public"
-	APISettingsRepositoriesGetOKItemVisibilityPrivate   APISettingsRepositoriesGetOKItemVisibility = "private"
-	APISettingsRepositoriesGetOKItemVisibilityProtected APISettingsRepositoriesGetOKItemVisibility = "protected"
+	APISettingsRepositoriesGetOKItemVisibilityPublic          APISettingsRepositoriesGetOKItemVisibility = "public"
+	APISettingsRepositoriesGetOKItemVisibilityPrivate         APISettingsRepositoriesGetOKItemVisibility = "private"
+	APISettingsRepositoriesGetOKItemVisibilityProtected       APISettingsRepositoriesGetOKItemVisibility = "protected"
+	APISettingsRepositoriesGetOKItemVisibilityProtectedListed APISettingsRepositoriesGetOKItemVisibility = "protected-listed"
 )
 
 // AllValues returns all APISettingsRepositoriesGetOKItemVisibility values.
@@ -72569,6 +72632,7 @@ func (APISettingsRepositoriesGetOKItemVisibility) AllValues() []APISettingsRepos
 		APISettingsRepositoriesGetOKItemVisibilityPublic,
 		APISettingsRepositoriesGetOKItemVisibilityPrivate,
 		APISettingsRepositoriesGetOKItemVisibilityProtected,
+		APISettingsRepositoriesGetOKItemVisibilityProtectedListed,
 	}
 }
 
@@ -72580,6 +72644,8 @@ func (s APISettingsRepositoriesGetOKItemVisibility) MarshalText() ([]byte, error
 	case APISettingsRepositoriesGetOKItemVisibilityPrivate:
 		return []byte(s), nil
 	case APISettingsRepositoriesGetOKItemVisibilityProtected:
+		return []byte(s), nil
+	case APISettingsRepositoriesGetOKItemVisibilityProtectedListed:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -72597,6 +72663,9 @@ func (s *APISettingsRepositoriesGetOKItemVisibility) UnmarshalText(data []byte) 
 		return nil
 	case APISettingsRepositoriesGetOKItemVisibilityProtected:
 		*s = APISettingsRepositoriesGetOKItemVisibilityProtected
+		return nil
+	case APISettingsRepositoriesGetOKItemVisibilityProtectedListed:
+		*s = APISettingsRepositoriesGetOKItemVisibilityProtectedListed
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -106662,6 +106731,52 @@ func (o OptAPIRegistryTokenGetScope) Get() (v APIRegistryTokenGetScope, ok bool)
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAPIRegistryTokenGetScope) Or(d APIRegistryTokenGetScope) APIRegistryTokenGetScope {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent returns new OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent with value set to v.
+func NewOptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent(v APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent {
+	return OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent is optional APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent.
+type OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent struct {
+	Value APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent
+	Set   bool
+}
+
+// IsSet returns true if OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Reset() {
+	var v APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetTo(v APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Get() (v APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Or(d APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent {
 	if v, ok := o.Get(); ok {
 		return v
 	}
