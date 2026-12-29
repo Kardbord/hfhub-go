@@ -102625,6 +102625,8 @@ func (s *APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility) Decode(d *
 		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityPrivate
 	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected:
 		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtected
+	case APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed:
+		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibilityProtectedListed
 	default:
 		*s = APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility(v)
 	}
@@ -123338,6 +123340,12 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) encodeFields(e
 		}
 	}
 	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("repo")
 		s.Repo.Encode(e)
 	}
@@ -123385,19 +123393,20 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) encodeFields(e
 	}
 }
 
-var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem = [12]string{
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem = [13]string{
 	0:  "num",
 	1:  "author",
-	2:  "repo",
-	3:  "title",
-	4:  "createdAt",
-	5:  "topReactions",
-	6:  "status",
-	7:  "isPullRequest",
-	8:  "numComments",
-	9:  "numReactionUsers",
-	10: "pinned",
-	11: "repoOwner",
+	2:  "agent",
+	3:  "repo",
+	4:  "title",
+	5:  "createdAt",
+	6:  "topReactions",
+	7:  "status",
+	8:  "isPullRequest",
+	9:  "numComments",
+	10: "numReactionUsers",
+	11: "pinned",
+	12: "repoOwner",
 }
 
 // Decode decodes APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem from json.
@@ -123431,8 +123440,18 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"author\"")
 			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
 		case "repo":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				if err := s.Repo.Decode(d); err != nil {
 					return err
@@ -123442,7 +123461,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"repo\"")
 			}
 		case "title":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				v, err := d.Str()
 				s.Title = string(v)
@@ -123454,7 +123473,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"title\"")
 			}
 		case "createdAt":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
@@ -123466,7 +123485,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"createdAt\"")
 			}
 		case "topReactions":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				s.TopReactions = make([]APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemTopReactionsItem, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -123484,7 +123503,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"topReactions\"")
 			}
 		case "status":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				if err := s.Status.Decode(d); err != nil {
 					return err
@@ -123494,7 +123513,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"status\"")
 			}
 		case "isPullRequest":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Bool()
 				s.IsPullRequest = bool(v)
@@ -123506,7 +123525,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"isPullRequest\"")
 			}
 		case "numComments":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Float64()
 				s.NumComments = float64(v)
@@ -123518,7 +123537,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"numComments\"")
 			}
 		case "numReactionUsers":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				v, err := d.Float64()
 				s.NumReactionUsers = float64(v)
@@ -123530,7 +123549,7 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 				return errors.Wrap(err, "decode field \"numReactionUsers\"")
 			}
 		case "pinned":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Bool()
 				s.Pinned = bool(v)
@@ -123561,8 +123580,8 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) Decode(d *jx.D
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
-		0b11111101,
-		0b00000111,
+		0b11111001,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -123604,6 +123623,136 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("fullname")
+		e.Str(s.Fullname)
+	}
+	{
+		e.FieldStart("avatarUrl")
+		e.Str(s.AvatarUrl)
+	}
+}
+
+var jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent = [3]string{
+	0: "name",
+	1: "fullname",
+	2: "avatarUrl",
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent from json.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "fullname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Fullname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fullname\"")
+			}
+		case "avatarUrl":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.AvatarUrl = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"avatarUrl\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) {
+					name = jsonFieldsNameOfAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -135799,12 +135948,14 @@ func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) Decode(d *jx.Decode
 	}
 	// Try to use constant string.
 	switch APIRepoTypeNamespaceRepoDuplicatePostReqVisibility(v) {
-	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
-		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic:
 		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate:
+		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate
 	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected:
 		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtected
+	case APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed:
+		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityProtectedListed
 	default:
 		*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibility(v)
 	}
@@ -151070,6 +151221,8 @@ func (s *APISettingsRepositoriesGetOKItemVisibility) Decode(d *jx.Decoder) error
 		*s = APISettingsRepositoriesGetOKItemVisibilityPrivate
 	case APISettingsRepositoriesGetOKItemVisibilityProtected:
 		*s = APISettingsRepositoriesGetOKItemVisibilityProtected
+	case APISettingsRepositoriesGetOKItemVisibilityProtectedListed:
+		*s = APISettingsRepositoriesGetOKItemVisibilityProtectedListed
 	default:
 		*s = APISettingsRepositoriesGetOKItemVisibility(v)
 	}
@@ -202873,6 +203026,46 @@ func (s OptAPIPostsUsernamePostSlugCommentPostReq) MarshalJSON() ([]byte, error)
 func (s *OptAPIPostsUsernamePostSlugCommentPostReq) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptAPIPostsUsernamePostSlugCommentPostReq{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent as json.
+func (o OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent from json.
+func (o *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

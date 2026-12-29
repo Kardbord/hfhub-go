@@ -4691,13 +4691,13 @@ func (s *APIBucketsNamespaceRepoLfsFilesDuplicatePostReqTarget) Validate() error
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:     1,
-			MinLengthSet:  true,
-			MaxLength:     0,
-			MaxLengthSet:  false,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
 			Email:         false,
 			Hostname:      false,
-			Regex:         nil,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
 			MinNumeric:    0,
 			MinNumericSet: false,
 			MaxNumeric:    0,
@@ -9052,13 +9052,13 @@ func (s *APIDatasetsNamespaceRepoLfsFilesDuplicatePostReqTarget) Validate() erro
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:     1,
-			MinLengthSet:  true,
-			MaxLength:     0,
-			MaxLengthSet:  false,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
 			Email:         false,
 			Hostname:      false,
-			Regex:         nil,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
 			MinNumeric:    0,
 			MinNumericSet: false,
 			MaxNumeric:    0,
@@ -13458,13 +13458,13 @@ func (s *APIKernelsNamespaceRepoLfsFilesDuplicatePostReqTarget) Validate() error
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:     1,
-			MinLengthSet:  true,
-			MaxLength:     0,
-			MaxLengthSet:  false,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
 			Email:         false,
 			Hostname:      false,
-			Regex:         nil,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
 			MinNumeric:    0,
 			MinNumericSet: false,
 			MaxNumeric:    0,
@@ -14027,13 +14027,13 @@ func (s *APIModelsNamespaceRepoLfsFilesDuplicatePostReqTarget) Validate() error 
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:     1,
-			MinLengthSet:  true,
-			MaxLength:     0,
-			MaxLengthSet:  false,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
 			Email:         false,
 			Hostname:      false,
-			Regex:         nil,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
 			MinNumeric:    0,
 			MinNumericSet: false,
 			MaxNumeric:    0,
@@ -28433,6 +28433,8 @@ func (s APIOrganizationsNameSettingsRepositoriesGetOKItemVisibility) Validate() 
 		return nil
 	case "protected":
 		return nil
+	case "protected-listed":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -35822,11 +35824,13 @@ func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVariablesItem) Validate() error
 
 func (s APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) Validate() error {
 	switch s {
-	case "private":
-		return nil
 	case "public":
 		return nil
+	case "private":
+		return nil
 	case "protected":
+		return nil
+	case "protected-listed":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -35847,6 +35851,29 @@ func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVolumesItem) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "type",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Source)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "source",
 			Error: err,
 		})
 	}
@@ -40420,6 +40447,8 @@ func (s APISettingsRepositoriesGetOKItemVisibility) Validate() error {
 		return nil
 	case "protected":
 		return nil
+	case "protected-listed":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -41029,13 +41058,13 @@ func (s *APISpacesNamespaceRepoLfsFilesDuplicatePostReqTarget) Validate() error 
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:     1,
-			MinLengthSet:  true,
-			MaxLength:     0,
-			MaxLengthSet:  false,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     200,
+			MaxLengthSet:  true,
 			Email:         false,
 			Hostname:      false,
-			Regex:         nil,
+			Regex:         regexMap["^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"],
 			MinNumeric:    0,
 			MinNumericSet: false,
 			MaxNumeric:    0,

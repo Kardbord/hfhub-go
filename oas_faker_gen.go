@@ -21924,6 +21924,11 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetFake() {
 	}
 	{
 		{
+			s.Agent.SetFake()
+		}
+	}
+	{
+		{
 			s.Repo.SetFake()
 		}
 	}
@@ -21977,6 +21982,25 @@ func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItem) SetFake() {
 	{
 		{
 			s.RepoOwner.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetFake() {
+	{
+		{
+			s.Name = "string"
+		}
+	}
+	{
+		{
+			s.Fullname = "string"
+		}
+	}
+	{
+		{
+			s.AvatarUrl = "string"
 		}
 	}
 }
@@ -24149,7 +24173,7 @@ func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVariablesItem) SetFake() {
 
 // SetFake set fake values.
 func (s *APIRepoTypeNamespaceRepoDuplicatePostReqVisibility) SetFake() {
-	*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPrivate
+	*s = APIRepoTypeNamespaceRepoDuplicatePostReqVisibilityPublic
 }
 
 // SetFake set fake values.
@@ -36683,6 +36707,15 @@ func (s *OptAPIPostsUsernamePostSlugCommentPostCreatedNewMessageDataLatestAuthor
 // SetFake set fake values.
 func (s *OptAPIPostsUsernamePostSlugCommentPostReq) SetFake() {
 	var elem APIPostsUsernamePostSlugCommentPostReq
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptAPIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent) SetFake() {
+	var elem APIRepoTypeNamespaceRepoDiscussionsGetOKDiscussionsItemAgent
 	{
 		elem.SetFake()
 	}
